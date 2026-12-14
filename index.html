@@ -255,6 +255,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(47,158,68,.14);bo
 @media(prefers-reduced-motion:reduce){.hero::before{animation:none}}
 .hero{padding-bottom:clamp(90px,16vh,170px)}.hero>*:not(.sky){z-index:1}
 @media(max-width:860px){.hero{padding-bottom:64px}.hero .sky{height:70px}}
+.otree{overflow-x:auto;padding:8px 0 4px}.otree ul{list-style:none;margin:0;padding:0 22px 0 0;position:relative}.otree>ul{padding:0}.otree li{position:relative;padding:6px 0}.otree ul ul li::before{content:'';position:absolute;right:-14px;top:0;bottom:0;border-right:2px solid var(--line)}.otree ul ul li:last-child::before{bottom:calc(100% - 24px)}.otree ul ul li::after{content:'';position:absolute;right:-14px;top:24px;width:12px;border-top:2px solid var(--line)}.otree ul.lf{display:flex;flex-wrap:wrap;gap:8px;padding:6px 22px 0 0;border-right:2px solid var(--line);margin-right:-14px}.otree ul.lf li{padding:0}.otree ul.lf li::before,.otree ul.lf li::after{display:none}.otree ul.lf .onode{min-width:9em}.onode{display:inline-flex;flex-direction:column;gap:2px;min-width:12em;padding:8px 12px;border:1px solid var(--line);border-right:4px solid var(--g);border-radius:12px;background:#fff;box-shadow:0 8px 20px -16px rgba(15,61,34,.35)}.onode small{color:var(--mute)}.onode em{font-style:normal;font-size:12px;color:var(--gold,#a8823f)}
 </style>
 </head>
 <body>
@@ -417,14 +418,14 @@ const VIEWS = [
   ['bank', 'مطابقة البنك', ['bank']], ['attendance', 'الحضور والتأخير', ['attendance']], ['pt', 'التدريب الشخصي', ['pt_all', 'pt_own']],
   ['classes', 'الكلاسات', ['classes_run', 'classes_all']], ['schedule', 'جدول الكلاسات', ['schedule', 'classes_all', 'classes_run']], ['class_stats', 'تحليل الكلاسات', ['classes_stats']],
   ['dues', 'مستحقات المدربات', ['dues']], ['payroll', 'مسيرات الرواتب', ['payroll']], ['employees', 'ملفات الموظف', ['employees']], ['evals', 'تقييم الموظفات', ['evals', 'evals_approve']],
-  ['profile', 'ملفي', ['profile']], ['hr', 'الموارد البشرية', null], ['meetings', 'الاجتماعات والمحاضر', null], ['notices', 'التعاميم والإشعارات', null], ['leaves', 'الإجازات', ['leaves_own', 'leaves_manage']], ['ops', 'البلاغات والصيانة', ['ops_report', 'ops_manage']], ['surveys', 'الاستبيانات والرضا', ['surveys']], ['spend', 'طلبات الصرف', ['spend_request', 'spend_approve', 'expenses']], ['expenses', 'المصروفات', ['expenses']], ['members', 'المشتركات', ['members']],
+  ['profile', 'ملفي', ['profile']], ['hr', 'الموارد البشرية', null], ['meetings', 'الاجتماعات والمحاضر', null], ['notices', 'التعاميم والإشعارات', null], ['leaves', 'الإجازات', ['leaves_own', 'leaves_manage']], ['ops', 'البلاغات والصيانة', ['ops_report', 'ops_manage']], ['surveys', 'الاستبيانات والرضا', ['surveys']], ['spend', 'طلبات الصرف', ['spend_request', 'spend_approve', 'expenses']], ['finance', 'المالية والحسابات', ['finance']], ['prices', 'الأسعار والعروض', ['prices', 'prices_edit']], ['events', 'الفعاليات والمناسبات', ['events']], ['marketing', 'التسويق والتصوير', ['marketing']], ['gifts', 'هدايا المشتركات', ['gifts']], ['org', 'الهيكل التنظيمي', null], ['expenses', 'المصروفات', ['expenses']], ['members', 'المشتركات', ['members']],
   ['users', 'المستخدمون', ['users']], ['log', 'سجل النشاط', ['log']], ['settings', 'الإعدادات والمزامنة', ['settings']]
 ];
 const allowed = () => VIEWS.filter(v => !v[2] || v[2].some(p => ME.perms.includes(p)));
-const ICON = {hr: 'briefcase', meetings: 'users-group', notices: 'speakerphone', today: 'sun', dashboard: 'chart-bar', goals: 'target-arrow', shift: 'cash', review: 'checks', bank: 'building-bank', attendance: 'clock-hour-4', pt: 'barbell', classes: 'qrcode', class_stats: 'chart-dots', dues: 'coins', payroll: 'report-money', employees: 'id-badge-2', profile: 'user-circle', leaves: 'calendar-off', ops: 'tool', expenses: 'receipt', spend: 'file-invoice', schedule: 'calendar-week', evals: 'award', surveys: 'mood-smile', members: 'users-group', users: 'user-cog', log: 'history', settings: 'settings'};
-const GROUPS = [['', ['today']], ['الإدارة والأهداف', ['goals', 'dashboard']], ['التشغيل اليومي', ['shift', 'review', 'ops', 'surveys', 'members']], ['التدريب والكلاسات', ['classes', 'schedule', 'class_stats', 'pt']], ['الموظفات', ['hr', 'profile', 'notices', 'meetings', 'leaves', 'attendance', 'employees', 'evals']], ['المالية', ['spend', 'bank', 'expenses', 'payroll', 'dues']], ['النظام', ['users', 'log', 'settings']]];
+const ICON = {finance: 'chart-pie', prices: 'tag', events: 'calendar-event', marketing: 'camera', gifts: 'gift', org: 'hierarchy-2', hr: 'briefcase', meetings: 'users-group', notices: 'speakerphone', today: 'sun', dashboard: 'chart-bar', goals: 'target-arrow', shift: 'cash', review: 'checks', bank: 'building-bank', attendance: 'clock-hour-4', pt: 'barbell', classes: 'qrcode', class_stats: 'chart-dots', dues: 'coins', payroll: 'report-money', employees: 'id-badge-2', profile: 'user-circle', leaves: 'calendar-off', ops: 'tool', expenses: 'receipt', spend: 'file-invoice', schedule: 'calendar-week', evals: 'award', surveys: 'mood-smile', members: 'users-group', users: 'user-cog', log: 'history', settings: 'settings'};
+const GROUPS = [['', ['today']], ['الإدارة والأهداف', ['goals', 'dashboard']], ['التسويق والفعاليات', ['prices', 'events', 'marketing', 'gifts']], ['التشغيل اليومي', ['shift', 'review', 'ops', 'surveys', 'members']], ['التدريب والكلاسات', ['classes', 'schedule', 'class_stats', 'pt']], ['الموظفات', ['hr', 'profile', 'notices', 'meetings', 'leaves', 'attendance', 'employees', 'evals', 'org']], ['المالية', ['finance', 'spend', 'bank', 'expenses', 'payroll', 'dues']], ['النظام', ['users', 'log', 'settings']]];
 const BPRI = ['classes', 'shift', 'goals', 'review', 'hr', 'ops', 'leaves', 'pt', 'profile', 'dashboard'];
-const BADGE = {}, SHORT = {hr: 'الموارد', meetings: 'الاجتماعات', notices: 'التعاميم', today: 'اليوم', shift: 'الوردية', classes: 'الكلاسات', goals: 'الأهداف', review: 'المطابقة', ops: 'البلاغات', leaves: 'الإجازات', pt: 'التدريب', profile: 'ملفي', dashboard: 'اللوحة', spend: 'الصرف', schedule: 'الجدول', surveys: 'الرضا', evals: 'التقييم'};
+const BADGE = {}, SHORT = {finance: 'المالية', prices: 'الأسعار', events: 'الفعاليات', marketing: 'التسويق', gifts: 'الهدايا', org: 'الهيكل', hr: 'الموارد', meetings: 'الاجتماعات', notices: 'التعاميم', today: 'اليوم', shift: 'الوردية', classes: 'الكلاسات', goals: 'الأهداف', review: 'المطابقة', ops: 'البلاغات', leaves: 'الإجازات', pt: 'التدريب', profile: 'ملفي', dashboard: 'اللوحة', spend: 'الصرف', schedule: 'الجدول', surveys: 'الرضا', evals: 'التقييم'};
 const navItem = v => `<a data-v="${v[0]}"><i class="ti ti-${ICON[v[0]] || 'point'}" aria-hidden="true"></i><span>${v[1]}</span>${BADGE[v[0]] ? `<span class="bdg">${BADGE[v[0]]}</span>` : ''}</a>`;
 function renderNav() {
   const list = allowed(), byId = Object.fromEntries(list.map(v => [v[0], v])), seen = new Set();
@@ -1288,6 +1289,237 @@ function meetView(d, m) {
 /* ================= التعاميم والإشعارات والإنذارات ================= */
 const NK = {circular: ['', 'تعميم'], notice: ['w', 'إشعار'], warning: ['m', 'إنذار']};
 const nTag = (k, w) => '<span class="tag ' + (NK[k] || ['', k])[0] + '">' + (NK[k] || ['', k])[1] + (w ? ' رقم ' + w : '') + '</span>';
+/* ================= الأسعار ونوافذ العروض ================= */
+const W100 = 'width:100%;box-sizing:border-box';
+const fld = (lab, inner, full) => '<label' + (full ? ' style="display:block;margin-top:8px"' : '') + '>' + lab + inner + '</label>';
+const PST = {approved: ['معتمد', ''], proposed: ['مقترح', 'a'], archived: ['مؤرشف', 'm']};
+const dshort = iso => iso ? +iso.slice(8, 10) + ' ' + AR_MON[+iso.slice(5, 7) - 1] : '';
+V.prices = async () => {
+  const d = await call('prices_get'), L = d.list;
+  const msg = w => 'عروض ستون دقيقة: ' + w.name + '\n' + d.pkg.filter(p => w.items[p[0]]).map(p => '• ' + p[1] + ': ' + fmt(w.items[p[0]]) + ' ريال').join('\n') + (w.extras ? '\n' + w.extras : '') + '\nالعرض ساري حتى ' + dshort(w.to);
+  let h = '<div class="top"><div><h1>الأسعار ونوافذ العروض</h1><p class="lede">نوافذ العروض المعتمدة للسنة، وأسعار كل باقة. ما فيه عرض عام خارج النوافذ المعتمدة، والاعتماد للمالك.</p></div>'
+    + (d.canEdit ? '<div class="row"><button class="btn" id="pNew">نافذة جديدة</button></div>' : '') + '</div>';
+  h += '<div class="kpis"><div class="kpi lead"><small>السارية اليوم</small><b>' + (d.live ? esc(d.live.name) : 'ما فيه') + '</b><em>' + (d.live ? 'حتى ' + dshort(d.live.to) : 'لازم تعتمد نافذة') + '</em></div>'
+    + '<div class="kpi"><small>النافذة الجاية</small><b>' + (d.next ? esc(d.next.name) : '—') + '</b><em>' + (d.next ? 'تبدأ ' + dshort(d.next.from) : '') + '</em></div>'
+    + '<div class="kpi"><small>سعر السنة الحالي</small><b>' + (d.live && d.live.items.m12 ? fmt(d.live.items.m12) : '—') + '</b><em>الحد الأدنى ' + fmt(d.rules.m12) + '</em></div></div>';
+  if (d.live) h += '<div class="row" style="margin-bottom:10px"><button class="btn ghost sm" id="pMsg"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> نسخ رسالة الأسعار للاستقبال والواتساب</button></div>';
+  h += '<div class="scroll"><table><thead><tr><th>النافذة</th><th>الفترة</th><th>الحالة</th>' + d.pkg.map(p => '<th class="n">' + p[1] + '</th>').join('') + (d.canEdit ? '<th></th>' : '') + '</tr></thead><tbody>'
+    + L.map((w, i) => '<tr' + (w.live ? ' style="background:var(--gsoft)"' : '') + '><td><b>' + esc(w.name) + '</b>' + (w.live ? ' <span class="tag">سارية الآن</span>' : '') + (w.extras ? '<br><span class="note">' + esc(w.extras) + '</span>' : '') + (w.notes ? '<br><span class="note">' + esc(w.notes) + '</span>' : '')
+      + (w.warn && w.warn.length ? '<br><span class="neg note">' + w.warn.map(esc).join('، ') + '</span>' : '') + '</td><td class="ltr" style="white-space:nowrap">' + dshort(w.from) + ' ← ' + dshort(w.to) + '</td><td><span class="tag ' + PST[w.status][1] + '">' + PST[w.status][0] + '</span></td>'
+      + d.pkg.map(p => '<td class="n">' + (w.items[p[0]] ? fmt(w.items[p[0]]) : '—') + '</td>').join('') + (d.canEdit ? '<td><button class="btn ghost sm" data-pe="' + i + '">تعديل</button></td>' : '') + '</tr>').join('')
+    + '</tbody></table></div>' + (L.length ? '' : '<p class="note">ما فيه نوافذ سارية.</p>');
+  page(h);
+  const save = (list, ok) => call('prices_save', {list}).then(() => { closeModal(); toast(ok); V.prices(); }).catch(fail);
+  const edit = i => {
+    const w = i == null ? {name: '', from: d.today, to: d.today, status: 'proposed', items: {}, extras: '', notes: ''} : L[i];
+    modal('<h2 style="margin-top:0">' + (i == null ? 'نافذة عروض جديدة' : 'تعديل: ' + esc(w.name)) + '</h2><div class="split">' + fld('اسم النافذة<input id="wN" value="' + esc(w.name) + '">') + fld('من<input type="date" id="wF" value="' + w.from + '">') + fld('إلى<input type="date" id="wT" value="' + w.to + '">')
+      + fld('الحالة<select id="wS">' + Object.entries(PST).map(([k, v]) => '<option value="' + k + '"' + (k === w.status ? ' selected' : '') + (k === 'approved' && !d.owner && w.status !== 'approved' ? ' disabled' : '') + '>' + v[0] + '</option>').join('') + '</select>') + '</div>'
+      + '<h3>الأسعار (ريال)</h3><div class="split">' + d.pkg.map(p => fld(p[1] + '<input type="number" min="0" data-pk="' + p[0] + '" value="' + (w.items[p[0]] || '') + '">')).join('') + '</div>'
+      + fld('مزايا مع العرض (اختياري)<input id="wX" style="' + W100 + '" value="' + esc(w.extras || '') + '" placeholder="مثال: أسبوع مجاني ودعوة صديقة">', '', 1) + fld('ملاحظات<input id="wO" style="' + W100 + '" value="' + esc(w.notes || '') + '">', '', 1)
+      + '<p class="note">حدود الاستراتيجية: السنة ما تنزل عن ' + fmt(d.rules.m12) + '، و10 أشهر ما تنزل عن ' + fmt(d.rules.m10) + '. ' + (d.owner ? '' : 'الاعتماد للمالك.') + '</p>'
+      + '<div class="row" style="margin-top:12px"><button class="btn" id="wGo">حفظ</button>' + (i != null ? '<button class="btn ghost" id="wDel">حذف النافذة</button>' : '') + '<button class="btn ghost" data-x>إلغاء</button></div>', m => {
+      $('#wGo').onclick = () => {
+        const items = {}; m.querySelectorAll('[data-pk]').forEach(x => { if (+x.value > 0) items[x.dataset.pk] = +x.value; });
+        const nw = {id: w.id, name: $('#wN').value, from: $('#wF').value, to: $('#wT').value, status: $('#wS').value, items, extras: $('#wX').value, notes: $('#wO').value};
+        const list = L.map(x => ({id: x.id, name: x.name, from: x.from, to: x.to, status: x.status, items: x.items, extras: x.extras, notes: x.notes}));
+        if (i == null) list.push(nw); else list[i] = nw; save(list, 'انحفظت الأسعار');
+      };
+      if ($('#wDel')) $('#wDel').onclick = () => { if (w.status === 'approved' && !d.owner) return toast('النافذة المعتمدة يحذفها المالك بس', true); if (confirm('تحذف نافذة «' + w.name + '»؟ الأفضل تخليها مؤرشفة.')) save(L.filter((x, j) => j !== i), 'انحذفت النافذة'); };
+    });
+  };
+  if ($('#pNew')) $('#pNew').onclick = () => edit(null);
+  $$('[data-pe]').forEach(b => b.onclick = () => edit(+b.dataset.pe));
+  if ($('#pMsg')) $('#pMsg').onclick = () => { const t = msg(d.live); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('انتسخت الرسالة')).catch(() => modal('<h2 style="margin-top:0">رسالة الأسعار</h2><textarea rows="10" style="' + W100 + '">' + esc(t) + '</textarea><div class="row"><button class="btn ghost" data-x>إغلاق</button></div>')); };
+};
+
+/* ================= الفعاليات والمناسبات ================= */
+const EST = {late: 'w', done: '', progress: 'a', todo: 'm', cancelled: 'm'};
+V.events = async () => {
+  const d = await call('events_list'), all = d.list.concat(d.past);
+  const card = e => '<div class="panel" style="margin-bottom:10px"><div class="top" style="margin:0"><div><b style="font-size:16px">' + esc(e.title) + '</b> <span class="tag ' + EST[e.status] + '">' + e.statusName + '</span><br><span class="note">' + arDate(e.date) + (e.time ? ' · ' + esc(e.time) : '') + (e.place ? ' · ' + esc(e.place) : '') + ' · ' + esc(e.typeName) + (e.owner ? ' · المسؤولة: ' + esc(e.owner) : '') + '</span></div>'
+    + '<div class="row"><button class="btn ghost sm" data-ee="' + e.id + '">تعديل</button></div></div>'
+    + (e.checklist.length ? '<div class="bar" style="margin:10px 0 6px"><i style="width:' + Math.round(e.done / e.checklist.length * 100) + '%"></i></div><p class="note" style="margin:0 0 6px">' + e.done + ' من ' + e.checklist.length + ' بند</p>'
+      + e.checklist.map((c, i) => '<label class="inline" style="display:flex;margin:3px 0"><input type="checkbox" data-ec="' + e.id + '|' + i + '"' + (c.done ? ' checked' : '') + (e.cancelled ? ' disabled' : '') + '> <span' + (c.done ? ' style="text-decoration:line-through;color:var(--mute)"' : '') + '>' + esc(c.t) + '</span>' + (c.done && c.by ? ' <span class="note">(' + esc(c.by) + ')</span>' : '') + '</label>').join('') : '')
+    + ((e.budget || e.gifts || e.kpi || e.result) ? '<p class="note" style="margin:8px 0 0">' + [e.budget ? 'الميزانية ' + fmt(e.budget) + ' ريال' : '', e.gifts ? 'تكلفة الهدايا ' + fmt(e.gifts) + ' ريال' : '', e.kpi ? 'المؤشر: ' + esc(e.kpi) : '', e.result ? 'النتيجة: ' + esc(e.result) : ''].filter(Boolean).join(' · ') + '</p>' : '') + '</div>';
+  let h = '<div class="top"><div><h1>الفعاليات والمناسبات</h1><p class="lede">تقويم الفعاليات للسنة، ولكل فعالية قائمة مهام جاهزة حسب نوعها. اللي يخلص بند يأشّر عليه ويطلع اسمه.</p></div><div class="row"><button class="btn" id="eNew">فعالية جديدة</button></div></div>';
+  const late = d.list.filter(e => e.status === 'late'), soon = d.list.filter(e => e.status !== 'late');
+  h += '<div class="kpis"><div class="kpi lead"><small>الجاية</small><b>' + soon.filter(e => !e.cancelled).length + '</b></div><div class="kpi' + (late.length ? ' bad' : '') + '"><small>فات موعدها وفيها بنود مفتوحة</small><b>' + late.length + '</b></div><div class="kpi"><small>تكلفة الهدايا في الفعاليات</small><b>' + fmt(all.reduce((a, e) => a + e.gifts, 0)) + '</b></div></div>';
+  if (late.length) h += '<h2>متأخرة</h2>' + late.map(card).join('');
+  h += '<h2>الجاية</h2>' + (soon.length ? soon.map(card).join('') : '<p class="note">ما فيه فعاليات جاية.</p>');
+  if (d.past.length) h += '<details><summary>الفعاليات السابقة (' + d.past.length + ')</summary>' + d.past.map(card).join('') + '</details>';
+  page(h);
+  $$('[data-ec]').forEach(c => c.onchange = () => { const [id, i] = c.dataset.ec.split('|'); call('event_check', {id, i: +i, done: c.checked}).then(() => V.events()).catch(e => { c.checked = !c.checked; fail(e); }); });
+  const edit = e => {
+    e = e || {title: '', date: d.today, time: '', type: 'celebration', owner: '', place: '', budget: '', kpi: '', notes: '', result: '', checklist: (d.templates.celebration || []).map(t => ({t}))};
+    modal('<h2 style="margin-top:0">' + (e.id ? 'تعديل فعالية' : 'فعالية جديدة') + '</h2><datalist id="eOw">' + d.owners.map(o => '<option value="' + esc(o) + '">').join('') + '</datalist><div class="split">'
+      + fld('العنوان<input id="fT" value="' + esc(e.title) + '">') + fld('النوع<select id="fY">' + Object.entries(d.types).map(([k, v]) => '<option value="' + k + '"' + (k === e.type ? ' selected' : '') + '>' + v + '</option>').join('') + '</select>')
+      + fld('التاريخ<input type="date" id="fD" value="' + e.date + '">') + fld('الوقت<input id="fH" value="' + esc(e.time) + '" placeholder="17:00–20:00">') + fld('المسؤولة<input id="fO" list="eOw" value="' + esc(e.owner) + '">') + fld('المكان<input id="fP" value="' + esc(e.place) + '">')
+      + fld('الميزانية (ريال)<input type="number" min="0" id="fB" value="' + (e.budget || '') + '">') + fld('مؤشر النجاح<input id="fK" value="' + esc(e.kpi) + '">') + '</div>'
+      + fld('قائمة المهام (كل بند في سطر)<textarea id="fI" rows="7" style="' + W100 + '">' + esc(e.checklist.map(c => c.t).join('\n')) + '</textarea>', '', 1)
+      + (e.id ? '' : '<p class="note">تتعبى القائمة تلقائيًا لما تغيّر النوع، وتقدر تعدّلها.</p>')
+      + fld('النتيجة بعد الفعالية<textarea id="fR" rows="2" style="' + W100 + '">' + esc(e.result) + '</textarea>', '', 1) + fld('ملاحظات<textarea id="fN" rows="2" style="' + W100 + '">' + esc(e.notes) + '</textarea>', '', 1)
+      + (e.id ? '<label class="inline" style="margin-top:8px"><input type="checkbox" id="fC"' + (e.cancelled ? ' checked' : '') + '> الفعالية ملغاة</label>' : '')
+      + '<div class="row" style="margin-top:12px"><button class="btn" id="fGo">حفظ</button>' + (e.id && ME.role === 'owner' ? '<button class="btn ghost" id="fDel">حذف</button>' : '') + '<button class="btn ghost" data-x>إلغاء</button></div>', () => {
+      if (!e.id) $('#fY').onchange = () => { $('#fI').value = (d.templates[$('#fY').value] || []).join('\n'); };
+      $('#fGo').onclick = () => call('event_save', {id: e.id, title: $('#fT').value, type: $('#fY').value, date: $('#fD').value, time: $('#fH').value, owner: $('#fO').value, place: $('#fP').value, budget: $('#fB').value, kpi: $('#fK').value,
+        items: $('#fI').value.split('\n').map(s => s.trim()).filter(Boolean), result: $('#fR').value, notes: $('#fN').value, cancelled: $('#fC') ? $('#fC').checked : false}).then(() => { closeModal(); toast('انحفظت الفعالية'); V.events(); }).catch(fail);
+      if ($('#fDel')) $('#fDel').onclick = () => { if (confirm('تحذف الفعالية نهائيًا؟ الأفضل تحطها ملغاة.')) call('event_delete', {id: e.id}).then(() => { closeModal(); toast('انحذفت'); V.events(); }).catch(fail); };
+    });
+  };
+  $('#eNew').onclick = () => edit(null);
+  $$('[data-ee]').forEach(b => b.onclick = () => edit(all.find(e => e.id === b.dataset.ee)));
+};
+
+/* ================= التسويق: خطة المحتوى وجدول التصوير ================= */
+const MST2 = {idea: 'm', design: 'a', review: 'w', approved: '', published: ''};
+V.marketing = async (tab, ym) => {
+  tab = tab || 'plan';
+  const d = await call('mkt_get', {ym}), ev = Object.fromEntries(d.events.map(e => [e.id, e]));
+  let h = '<div class="top"><div><h1>التسويق والتصوير</h1><p class="lede">خطة المحتوى الشهرية من الفكرة إلى النشر، وجدول التصوير ومين المسؤولة، وكلها مربوطة بالفعاليات.</p></div></div>'
+    + '<div class="evtabs">' + [['plan', 'خطة المحتوى'], ['shoots', 'جدول التصوير (' + d.shoots.filter(s => s.status === 'planned').length + ')']].map(x => '<button class="btn ' + (x[0] === tab ? '' : 'ghost') + ' sm" data-mt="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
+  if (tab === 'plan') {
+    const P = d.posts, cnt = k => P.filter(p => p.status === k).length;
+    h += '<div class="row" style="margin:10px 0"><label>الشهر<input type="month" id="mY" value="' + d.ym + '"></label><button class="btn" id="mNew">محتوى جديد</button></div>'
+      + '<div class="kpis">' + Object.entries(d.steps).map(([k, v]) => '<div class="kpi' + (k === 'published' ? ' lead' : '') + '"><small>' + v + '</small><b>' + cnt(k) + '</b></div>').join('')
+      + '<div class="kpi"><small>إنفاق الإعلانات</small><b>' + (d.adSpend != null ? fmt(d.adSpend) : '—') + '</b><em>' + (d.adSpend != null && d.adSubs ? 'تكلفة المشتركة ' + fmt(Math.round(d.adSpend / d.adSubs)) : 'يُدخل من الأهداف') + '</em></div></div>';
+    h += P.length ? '<div class="scroll"><table><thead><tr><th>التاريخ</th><th>القناة</th><th>النوع</th><th>العنوان</th><th>المسؤولة</th><th>الحالة</th><th class="n">الوصول</th><th class="n">العملاء</th><th></th></tr></thead><tbody>'
+      + P.map(p => '<tr><td style="white-space:nowrap">' + dshort(p.date) + '</td><td>' + esc(p.channelName) + '</td><td>' + esc(p.kindName) + '</td><td>' + esc(p.title) + (p.eventId && ev[p.eventId] ? '<br><span class="note">' + esc(ev[p.eventId].title) + '</span>' : '') + (p.link ? ' <a href="' + esc(p.link) + '" target="_blank" rel="noopener">رابط</a>' : '') + '</td><td>' + esc(p.owner) + '</td>'
+        + '<td><select data-ms="' + p.id + '">' + Object.entries(d.steps).map(([k, v]) => '<option value="' + k + '"' + (k === p.status ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></td><td class="n">' + (p.reach ? fmt(p.reach) : '') + '</td><td class="n">' + (p.leads ? fmt(p.leads) : '') + '</td><td><button class="btn ghost sm" data-me="' + p.id + '">تعديل</button></td></tr>').join('')
+      + '</tbody></table></div>' : '<p class="note">ما فيه محتوى مخطط لهذا الشهر. ابدأ بـ«محتوى جديد».</p>';
+  } else {
+    const S = d.shoots, up = S.filter(s => s.status === 'planned'), old = S.filter(s => s.status !== 'planned');
+    const sc = s => '<div class="panel" style="margin-bottom:10px"><div class="top" style="margin:0"><div><b>' + esc(s.title) + '</b> <span class="tag ' + (s.status === 'planned' ? (s.date < d.today ? 'w' : 'a') : (s.status === 'done' ? '' : 'm')) + '">' + (s.status === 'planned' && s.date < d.today ? 'فات موعده' : s.statusName) + '</span><br><span class="note">' + arDate(s.date) + (s.time ? ' · ' + s.time : '') + (s.duration ? ' · ' + s.duration + ' دقيقة' : '') + (s.place ? ' · ' + esc(s.place) : '') + '</span></div><div class="row"><button class="btn ghost sm" data-se="' + s.id + '">تعديل</button></div></div>'
+      + '<p class="note" style="margin:6px 0 0">' + [s.photographer ? 'المصورة: ' + esc(s.photographer) : '', s.owner ? 'المسؤولة: ' + esc(s.owner) : '', s.models ? 'في التصوير: ' + esc(s.models) : '', s.eventId && ev[s.eventId] ? 'الفعالية: ' + esc(ev[s.eventId].title) : '', s.cost ? 'التكلفة ' + fmt(s.cost) + ' ريال' : ''].filter(Boolean).join(' · ') + '</p>'
+      + (s.shotlist ? '<details style="margin-top:6px"><summary>قائمة اللقطات</summary><div style="white-space:pre-line">' + esc(s.shotlist) + '</div></details>' : '') + (s.files ? '<p style="margin:6px 0 0"><a href="' + esc(s.files) + '" target="_blank" rel="noopener">الصور والفيديو</a></p>' : '') + '</div>';
+    h += '<div class="row" style="margin:10px 0"><button class="btn" id="sNew">جدولة تصوير</button></div><p class="note">قاعدة النادي: التصوير بدون وجوه المشتركات إلا بموافقتها.</p>'
+      + (up.length ? up.map(sc).join('') : '<p class="note">ما فيه تصوير مجدول.</p>') + (old.length ? '<details><summary>المنتهية والملغاة (' + old.length + ')</summary>' + old.map(sc).join('') + '</details>' : '');
+  }
+  page(h);
+  $$('[data-mt]').forEach(b => b.onclick = () => V.marketing(b.dataset.mt, d.ym));
+  const evOpts = sel => '<option value="">—</option>' + d.events.map(e => '<option value="' + e.id + '"' + (e.id === sel ? ' selected' : '') + '>' + esc(e.title) + ' (' + dshort(e.date) + ')</option>').join('');
+  const ppl = '<datalist id="mPp">' + d.people.map(o => '<option value="' + esc(o) + '">').join('') + '</datalist>';
+  const postEdit = p => {
+    p = p || {date: d.ym === d.today.slice(0, 7) ? d.today : d.ym + '-01', channel: 'instagram', kind: 'post', title: '', caption: '', owner: '', status: 'idea', eventId: '', link: '', spend: '', reach: '', leads: '', notes: ''};
+    modal('<h2 style="margin-top:0">' + (p.id ? 'تعديل محتوى' : 'محتوى جديد') + '</h2>' + ppl + '<div class="split">' + fld('العنوان / الفكرة<input id="pT" value="' + esc(p.title) + '">') + fld('تاريخ النشر<input type="date" id="pD" value="' + p.date + '">')
+      + fld('القناة<select id="pC">' + Object.entries(d.channels).map(([k, v]) => '<option value="' + k + '"' + (k === p.channel ? ' selected' : '') + '>' + v + '</option>').join('') + '</select>') + fld('النوع<select id="pK">' + Object.entries(d.kinds).map(([k, v]) => '<option value="' + k + '"' + (k === p.kind ? ' selected' : '') + '>' + v + '</option>').join('') + '</select>')
+      + fld('المسؤولة<input id="pO" list="mPp" value="' + esc(p.owner) + '">') + fld('الحالة<select id="pS">' + Object.entries(d.steps).map(([k, v]) => '<option value="' + k + '"' + (k === p.status ? ' selected' : '') + '>' + v + '</option>').join('') + '</select>') + fld('الفعالية<select id="pE">' + evOpts(p.eventId) + '</select>') + fld('الرابط بعد النشر<input id="pL" value="' + esc(p.link) + '">') + '</div>'
+      + fld('النص (الكابشن)<textarea id="pX" rows="4" style="' + W100 + '">' + esc(p.caption) + '</textarea>', '', 1)
+      + '<h3>النتائج</h3><div class="split">' + fld('الإنفاق (ريال)<input type="number" min="0" id="pM" value="' + (p.spend || '') + '">') + fld('الوصول<input type="number" min="0" id="pR" value="' + (p.reach || '') + '">') + fld('العملاء المهتمات<input type="number" min="0" id="pQ" value="' + (p.leads || '') + '">') + '</div>'
+      + fld('ملاحظات<input id="pN" style="' + W100 + '" value="' + esc(p.notes) + '">', '', 1)
+      + '<div class="row" style="margin-top:12px"><button class="btn" id="pGo">حفظ</button>' + (p.id ? '<button class="btn ghost" id="pDel">حذف</button>' : '') + '<button class="btn ghost" data-x>إلغاء</button></div>', () => {
+      $('#pGo').onclick = () => call('mkt_save', {id: p.id, title: $('#pT').value, date: $('#pD').value, channel: $('#pC').value, kind: $('#pK').value, owner: $('#pO').value, status: $('#pS').value, eventId: $('#pE').value, link: $('#pL').value, caption: $('#pX').value, spend: $('#pM').value, reach: $('#pR').value, leads: $('#pQ').value, notes: $('#pN').value})
+        .then(x => { closeModal(); toast('انحفظ'); V.marketing('plan', x.date.slice(0, 7)); }).catch(fail);
+      if ($('#pDel')) $('#pDel').onclick = () => { if (confirm('تحذف هذا المحتوى؟')) call('mkt_delete', {id: p.id}).then(() => { closeModal(); toast('انحذف'); V.marketing('plan', d.ym); }).catch(fail); };
+    });
+  };
+  const shootEdit = s => {
+    s = s || {title: '', date: d.today, time: '', duration: '', place: '', photographer: '', owner: '', models: '', shotlist: '', eventId: '', cost: '', status: 'planned', files: '', notes: ''};
+    modal('<h2 style="margin-top:0">' + (s.id ? 'تعديل تصوير' : 'جدولة تصوير') + '</h2>' + ppl + '<div class="split">' + fld('العنوان<input id="sT" value="' + esc(s.title) + '">') + fld('التاريخ<input type="date" id="sD" value="' + s.date + '">') + fld('الوقت<input type="time" id="sH" value="' + esc(s.time) + '">') + fld('المدة (دقيقة)<input type="number" min="0" id="sU" value="' + (s.duration || '') + '">')
+      + fld('المكان<input id="sP" value="' + esc(s.place) + '">') + fld('المصورة<input id="sG" value="' + esc(s.photographer) + '">') + fld('المسؤولة<input id="sO" list="mPp" value="' + esc(s.owner) + '">') + fld('الفعالية<select id="sE">' + evOpts(s.eventId) + '</select>')
+      + fld('التكلفة (ريال)<input type="number" min="0" id="sC" value="' + (s.cost || '') + '">') + fld('الحالة<select id="sS">' + [['planned', 'مجدول'], ['done', 'تم التصوير'], ['cancelled', 'ملغي']].map(([k, v]) => '<option value="' + k + '"' + (k === s.status ? ' selected' : '') + '>' + v + '</option>').join('') + '</select>') + '</div>'
+      + fld('مين في التصوير (مدربات، موظفات)<input id="sM" style="' + W100 + '" value="' + esc(s.models) + '">', '', 1) + fld('قائمة اللقطات المطلوبة (كل لقطة في سطر)<textarea id="sL" rows="5" style="' + W100 + '">' + esc(s.shotlist) + '</textarea>', '', 1)
+      + fld('رابط الصور والفيديو (مطلوب عند «تم التصوير»)<input id="sF" style="' + W100 + '" value="' + esc(s.files) + '">', '', 1) + fld('ملاحظات<input id="sN" style="' + W100 + '" value="' + esc(s.notes) + '">', '', 1)
+      + '<p class="note">تكلفة التصوير تنسجل من «طلبات الصرف» عشان تمر على الاعتماد وتدخل المصروفات.</p><div class="row" style="margin-top:12px"><button class="btn" id="sGo">حفظ</button>' + (s.id ? '<button class="btn ghost" id="sDel">حذف</button>' : '') + '<button class="btn ghost" data-x>إلغاء</button></div>', () => {
+      $('#sGo').onclick = () => call('shoot_save', {id: s.id, title: $('#sT').value, date: $('#sD').value, time: $('#sH').value, duration: $('#sU').value, place: $('#sP').value, photographer: $('#sG').value, owner: $('#sO').value, eventId: $('#sE').value, cost: $('#sC').value, status: $('#sS').value, models: $('#sM').value, shotlist: $('#sL').value, files: $('#sF').value, notes: $('#sN').value})
+        .then(() => { closeModal(); toast('انحفظ التصوير'); V.marketing('shoots', d.ym); }).catch(fail);
+      if ($('#sDel')) $('#sDel').onclick = () => { if (confirm('تحذف هذا التصوير؟')) call('shoot_delete', {id: s.id}).then(() => { closeModal(); toast('انحذف'); V.marketing('shoots', d.ym); }).catch(fail); };
+    });
+  };
+  if ($('#mY')) $('#mY').onchange = () => V.marketing('plan', $('#mY').value);
+  if ($('#mNew')) $('#mNew').onclick = () => postEdit(null);
+  if ($('#sNew')) $('#sNew').onclick = () => shootEdit(null);
+  $$('[data-me]').forEach(b => b.onclick = () => postEdit(d.posts.find(p => p.id === b.dataset.me)));
+  $$('[data-se]').forEach(b => b.onclick = () => shootEdit(d.shoots.find(s => s.id === b.dataset.se)));
+  $$('[data-ms]').forEach(sel => sel.onchange = () => { const p = Object.assign({}, d.posts.find(x => x.id === sel.dataset.ms), {status: sel.value}); call('mkt_save', p).then(() => toast('اتحدثت الحالة')).catch(e => { fail(e); V.marketing('plan', d.ym); }); });
+};
+
+/* ================= هدايا المشتركات ================= */
+V.gifts = async () => {
+  const d = await call('gifts_get'), I = d.items;
+  let h = '<div class="top"><div><h1>هدايا المشتركات</h1><p class="lede">مخزون الهدايا والجوائز، ولمين راحت وفي أي فعالية أو مسابقة. تكلفة الشراء تنضاف تلقائيًا للمصروفات.</p></div><div class="row"><button class="btn" id="gNew">هدية جديدة</button>' + (I.length ? '<button class="btn ghost" id="gBuy">شراء / إضافة كمية</button><button class="btn ghost" id="gGive">تسليم هدية</button>' : '') + '</div></div>'
+    + '<div class="kpis"><div class="kpi lead"><small>قيمة المخزون</small><b>' + fmt(d.stats.stockValue) + '</b><em>ريال</em></div><div class="kpi"><small>انسلمت هذا الشهر</small><b>' + fmt(d.stats.givenMonth) + '</b><em>هدية</em></div><div class="kpi"><small>تكلفة المسلّم هذا الشهر</small><b>' + fmt(d.stats.costMonth) + '</b><em>ريال</em></div><div class="kpi' + (d.stats.low ? ' bad' : '') + '"><small>مخزونها قليل</small><b>' + d.stats.low + '</b></div></div>';
+  h += '<h2>المخزون</h2>' + (I.length ? '<div class="scroll"><table><thead><tr><th>الهدية</th><th class="n">الكمية</th><th class="n">تكلفة الحبة</th><th class="n">القيمة</th><th>المورد</th><th></th></tr></thead><tbody>'
+    + I.map(x => '<tr><td><b>' + esc(x.name) + '</b>' + (x.low ? ' <span class="tag w">قليل</span>' : '') + (x.notes ? '<br><span class="note">' + esc(x.notes) + '</span>' : '') + '</td><td class="n">' + fmt(x.qty) + (x.minQty ? '<br><span class="note">الحد ' + x.minQty + '</span>' : '') + '</td><td class="n">' + fmt(x.unitCost, x.unitCost % 1 ? 2 : 0) + '</td><td class="n">' + fmt(x.qty * x.unitCost) + '</td><td>' + esc(x.supplier) + '</td>'
+      + '<td style="white-space:nowrap"><button class="btn sm" data-gg="' + x.id + '"' + (x.qty ? '' : ' disabled') + '>تسليم</button> <button class="btn ghost sm" data-gb="' + x.id + '">شراء</button> <button class="btn ghost sm" data-ge="' + x.id + '">تعديل</button></td></tr>').join('') + '</tbody></table></div>' : '<p class="note">ما فيه هدايا مسجلة. ابدأ بـ«هدية جديدة» ثم «شراء».</p>');
+  h += '<h2>الحركات</h2>' + (d.moves.length ? '<div class="scroll"><table><thead><tr><th>التاريخ</th><th>الحركة</th><th>الهدية</th><th class="n">الكمية</th><th class="n">التكلفة</th><th>لمين / من وين</th><th>بواسطة</th>' + (d.owner ? '<th></th>' : '') + '</tr></thead><tbody>'
+    + d.moves.map(m => '<tr><td style="white-space:nowrap">' + dshort(m.date) + '</td><td><span class="tag ' + (m.kind === 'in' ? '' : 'a') + '">' + esc(m.reasonName) + '</span>' + (m.toExp ? '<br><span class="note">دخلت المصروفات</span>' : '') + '</td><td>' + esc(m.giftName) + '</td><td class="n">' + (m.kind === 'in' ? '+' : '−') + m.qty + '</td><td class="n">' + fmt(m.total) + '</td>'
+      + '<td>' + esc([m.member, m.memberNo ? '#' + m.memberNo : '', m.eventTitle, m.supplier].filter(Boolean).join(' · ')) + (m.note ? '<br><span class="note">' + esc(m.note) + '</span>' : '') + '</td><td>' + esc(m.by) + '</td>' + (d.owner ? '<td><button class="btn ghost sm" data-gu="' + m.id + '">تراجع</button></td>' : '') + '</tr>').join('') + '</tbody></table></div>' : '<p class="note">ما فيه حركات بعد.</p>');
+  page(h);
+  const opts = sel => I.map(x => '<option value="' + x.id + '"' + (x.id === sel ? ' selected' : '') + '>' + esc(x.name) + ' (' + x.qty + ')</option>').join('');
+  const itemEdit = x => { x = x || {name: '', unitCost: '', minQty: '', supplier: '', notes: ''};
+    modal('<h2 style="margin-top:0">' + (x.id ? 'تعديل هدية' : 'هدية جديدة') + '</h2><div class="split">' + fld('الاسم<input id="iN" value="' + esc(x.name) + '" placeholder="مثال: قارورة ماء، تيشيرت النادي">') + fld('تكلفة الحبة (ريال)<input type="number" min="0" step="0.5" id="iC" value="' + (x.unitCost || '') + '">') + fld('نبّهني لما تنزل الكمية عن<input type="number" min="0" id="iM" value="' + (x.minQty || '') + '">') + fld('المورد<input id="iS" value="' + esc(x.supplier) + '">') + '</div>'
+      + fld('ملاحظات<input id="iO" style="' + W100 + '" value="' + esc(x.notes) + '">', '', 1) + (x.id ? '' : '<p class="note">الكمية تنضاف من «شراء» عشان تنحسب التكلفة في المصروفات.</p>') + '<div class="row" style="margin-top:12px"><button class="btn" id="iGo">حفظ</button><button class="btn ghost" data-x>إلغاء</button></div>', () => {
+      $('#iGo').onclick = () => call('gift_item_save', {id: x.id, name: $('#iN').value, unitCost: $('#iC').value, minQty: $('#iM').value, supplier: $('#iS').value, notes: $('#iO').value}).then(() => { closeModal(); toast('انحفظت الهدية'); V.gifts(); }).catch(fail); }); };
+  const buy = id => { const x = I.find(i => i.id === id) || I[0];
+    modal('<h2 style="margin-top:0">شراء هدايا</h2><div class="split">' + fld('الهدية<select id="bI">' + opts(x.id) + '</select>') + fld('الكمية<input type="number" min="1" id="bQ" value="1">') + fld('تكلفة الحبة (ريال)<input type="number" min="0" step="0.5" id="bC" value="' + (x.unitCost || '') + '">') + fld('تاريخ الشراء<input type="date" id="bD" value="' + d.today + '">') + fld('المورد<input id="bS" value="' + esc(x.supplier) + '">') + '</div>'
+      + '<label class="inline" style="margin-top:8px"><input type="checkbox" id="bE" checked> أضف التكلفة لمصروفات الشهر (بند النادي)</label><p class="note" id="bT"></p>' + fld('ملاحظة<input id="bN" style="' + W100 + '">', '', 1)
+      + '<div class="row" style="margin-top:12px"><button class="btn" id="bGo">تسجيل الشراء</button><button class="btn ghost" data-x>إلغاء</button></div>', () => {
+      const upd = () => { $('#bT').textContent = 'الإجمالي ' + fmt((+$('#bQ').value || 0) * (+$('#bC').value || 0), 2) + ' ريال'; }; $('#bQ').oninput = upd; $('#bC').oninput = upd; upd();
+      $('#bI').onchange = () => { const y = I.find(i => i.id === $('#bI').value); $('#bC').value = y.unitCost || ''; $('#bS').value = y.supplier || ''; upd(); };
+      $('#bGo').onclick = () => call('gift_buy', {giftId: $('#bI').value, qty: $('#bQ').value, unitCost: $('#bC').value, date: $('#bD').value, supplier: $('#bS').value, toExpenses: $('#bE').checked, note: $('#bN').value}).then(() => { closeModal(); toast($('#bE') && $('#bE').checked ? 'انسجل الشراء ودخل المصروفات' : 'انسجل الشراء'); V.gifts(); }).catch(fail); }); };
+  const give = id => {
+    modal('<h2 style="margin-top:0">تسليم هدية</h2><div class="split">' + fld('الهدية<select id="vI">' + opts(id) + '</select>') + fld('الكمية<input type="number" min="1" id="vQ" value="1">') + fld('السبب<select id="vR">' + Object.entries(d.reasons).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('') + '</select>')
+      + fld('الفعالية / المسابقة<select id="vE"><option value="">—</option>' + d.events.map(e => '<option value="' + e.id + '">' + esc(e.title) + ' (' + dshort(e.date) + ')</option>').join('') + '</select>') + fld('اسم المشتركة<input id="vM">') + fld('رقم العضوية (اختياري)<input id="vN" class="ltr">') + fld('التاريخ<input type="date" id="vD" value="' + d.today + '">') + '</div>'
+      + fld('ملاحظة<input id="vO" style="' + W100 + '">', '', 1) + '<p class="note">لفعالية فيها هدايا لكل الحاضرات: اختار «فعالية» وحط العدد، واسم المشتركة اختياري. للمسابقة: اسم الفائزة مطلوب.</p>'
+      + '<div class="row" style="margin-top:12px"><button class="btn" id="vGo">تسجيل التسليم</button><button class="btn ghost" data-x>إلغاء</button></div>', () => {
+      $('#vGo').onclick = () => call('gift_give', {giftId: $('#vI').value, qty: $('#vQ').value, reason: $('#vR').value, eventId: $('#vE').value, member: $('#vM').value, memberNo: $('#vN').value, date: $('#vD').value, note: $('#vO').value}).then(() => { closeModal(); toast('انسجل التسليم'); V.gifts(); }).catch(fail); }); };
+  $('#gNew').onclick = () => itemEdit(null);
+  if ($('#gBuy')) $('#gBuy').onclick = () => buy(null);
+  if ($('#gGive')) $('#gGive').onclick = () => give(null);
+  $$('[data-ge]').forEach(b => b.onclick = () => itemEdit(I.find(x => x.id === b.dataset.ge)));
+  $$('[data-gb]').forEach(b => b.onclick = () => buy(b.dataset.gb));
+  $$('[data-gg]').forEach(b => b.onclick = () => give(b.dataset.gg));
+  $$('[data-gu]').forEach(b => b.onclick = () => { if (confirm('تتراجع عن هذي الحركة؟ ترجع الكمية، ولو كانت شراء تنشال من المصروفات.')) call('gift_undo', {id: b.dataset.gu}).then(() => { toast('تم التراجع'); V.gifts(); }).catch(fail); });
+};
+
+/* ================= الهيكل التنظيمي ================= */
+V.org = async () => {
+  const d = await call('org_get'), L = d.list, kids = id => L.filter(o => (o.parent || '') === id);
+  const node = o => '<li><div class="onode"><b>' + esc(o.name) + '</b><small>' + esc(o.title) + '</small>' + (o.dept ? '<em>' + esc(o.dept) + '</em>' : '') + '</div>' + (kids(o.id).length ? '<ul' + (kids(o.id).every(k => !kids(k.id).length) ? ' class="lf"' : '') + '>' + kids(o.id).map(node).join('') + '</ul>' : '') + '</li>';
+  let h = '<div class="top"><div><h1>الهيكل التنظيمي</h1><p class="lede">مين يتبع لمين في النادي. كل موظفة تعرف مديرتها المباشرة ومين ترفع لها الطلبات.</p></div>' + (d.canEdit ? '<div class="row"><button class="btn" id="oEd">تعديل الهيكل</button></div>' : '') + '</div>'
+    + '<div class="otree"><ul>' + kids('').map(node).join('') + '</ul></div>';
+  const by = {}; L.forEach(o => { (by[o.dept || 'بدون قسم'] = by[o.dept || 'بدون قسم'] || []).push(o); });
+  h += '<h2>حسب القسم</h2><div class="svcs">' + Object.entries(by).map(([k, v]) => '<div class="svc" style="cursor:default"><b>' + esc(k) + '</b><small>' + v.map(o => esc(o.name)).join('، ') + '</small><em>' + v.length + '</em></div>').join('') + '</div>';
+  page(h);
+  if ($('#oEd')) $('#oEd').onclick = () => {
+    const row = (o, i) => '<tr data-or="' + i + '"><td><input data-f="name" value="' + esc(o.name) + '"></td><td><input data-f="title" value="' + esc(o.title) + '"></td><td><input data-f="dept" list="oDp" value="' + esc(o.dept) + '"></td><td><select data-f="parent"><option value="">— الرأس —</option>' + L.map(p => '<option value="' + p.id + '"' + (p.id === o.parent ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('') + '</select><input type="hidden" data-f="id" value="' + o.id + '"></td><td><button class="btn ghost sm" data-od>حذف</button></td></tr>';
+    modal('<h2 style="margin-top:0">تعديل الهيكل</h2><datalist id="oDp">' + d.depts.map(x => '<option value="' + esc(x) + '">').join('') + '</datalist><div class="scroll"><table><thead><tr><th>الاسم</th><th>المسمى</th><th>القسم</th><th>تتبع لـ</th><th></th></tr></thead><tbody id="oB">' + L.map(row).join('') + '</tbody></table></div>'
+      + '<p class="note">لإضافة منصب: احفظ أول بالاسم، وبعدها حدد يتبع لمين.</p><div class="row" style="margin-top:12px"><button class="btn ghost" id="oAdd">إضافة منصب</button><button class="btn" id="oGo">حفظ</button><button class="btn ghost" data-x>إلغاء</button></div>', () => {
+      const bindDel = () => $$('[data-od]').forEach(b => b.onclick = () => b.closest('tr').remove()); bindDel();
+      $('#oAdd').onclick = () => { $('#oB').insertAdjacentHTML('beforeend', row({id: '', name: '', title: '', dept: '', parent: L[0] ? L[0].id : ''}, L.length + $$('#oB tr').length)); bindDel(); };
+      $('#oGo').onclick = () => { const list = $$('#oB tr').map(tr => { const o = {}; tr.querySelectorAll('[data-f]').forEach(x => o[x.dataset.f] = x.value); return o; }); call('org_save', {list}).then(() => { closeModal(); toast('انحفظ الهيكل'); V.org(); }).catch(fail); };
+    });
+  };
+};
+
+/* ================= المالية والحسابات ================= */
+V.finance = async (year) => {
+  const d = await call('finance_get', {year}), R = d.rows, done = R.filter(r => r.sales != null), sum = (a, k) => a.reduce((x, r) => x + (+r[k] || 0), 0);
+  const ops = done.filter(r => r.op != null), opSum = sum(ops, 'op');
+  let h = '<div class="top"><div><h1>المالية والحسابات</h1><p class="lede">المبيعات والمصاريف والربح التشغيلي لكل شهر مقابل الموازنة والهدف. الأرقام تتجمع تلقائيًا من الورديات والمصروفات والرواتب والهدايا.</p></div><div class="row"><label>السنة<select id="fy">' + d.years.map(y => '<option' + (y === d.year ? ' selected' : '') + '>' + y + '</option>').join('') + '</select></label><button class="btn ghost" id="fB">الموازنة</button></div></div>'
+    + '<div class="kpis"><div class="kpi lead"><small>المبيعات (شامل الضريبة)</small><b>' + fmt(sum(done, 'sales')) + '</b><em>' + done.length + ' شهر</em></div><div class="kpi"><small>الصافي بدون الضريبة</small><b>' + fmt(sum(done, 'net')) + '</b></div>'
+    + '<div class="kpi"><small>المصاريف التشغيلية</small><b>' + fmt(sum(R, 'cost')) + '</b></div><div class="kpi' + (opSum < 0 ? ' bad' : '') + '"><small>الربح التشغيلي</small><b class="' + (opSum < 0 ? 'neg' : '') + '">' + fmt(opSum) + '</b><em>' + ops.length + ' شهر مكتمل</em></div>'
+    + '<div class="kpi"><small>طلبات صرف مفتوحة</small><b>' + d.spend.open + '</b><em>' + fmt(d.spend.openAmount) + ' ريال' + (d.spend.toPay ? ' · ' + d.spend.toPay + ' تنتظر الدفع' : '') + '</em></div></div>';
+  h += '<div class="scroll"><table><thead><tr><th>الشهر</th><th class="n">الهدف</th><th class="n">المبيعات</th><th class="n">الصافي</th><th class="n">النادي</th><th class="n">الإيجار</th><th class="n">الرواتب</th><th class="n">الرسوم</th><th class="n">المصاريف</th><th class="n">الموازنة</th><th class="n">الفرق</th><th class="n">الربح التشغيلي</th><th class="n">هدايا</th></tr></thead><tbody>'
+    + R.map(r => '<tr' + (r.current ? ' style="background:var(--gsoft)"' : '') + '><td style="white-space:nowrap">' + mlab(r.ym) + '</td><td class="n">' + fmt(r.target) + '</td><td class="n">' + fmt(r.sales) + (r.sales != null && r.target ? '<br><span class="note ' + (r.sales < r.target ? 'neg' : '') + '">' + Math.round(r.sales / r.target * 100) + '%</span>' : '') + '</td><td class="n">' + fmt(r.net) + '</td>'
+      + ['club', 'rent', 'payroll', 'fees', 'cost'].map(k => '<td class="n">' + (r[k] ? fmt(r[k]) : '—') + '</td>').join('') + '<td class="n">' + fmt(r.budgetCost) + '</td><td class="n ' + (r.variance < 0 ? 'neg' : '') + '">' + (r.variance == null ? '—' : fmt(r.variance)) + '</td><td class="n ' + (r.op < 0 ? 'neg' : '') + '"><b>' + fmt(r.op) + '</b></td><td class="n">' + (r.giftUsed ? fmt(r.giftUsed) : '') + '</td></tr>').join('')
+    + '<tr><th>المجموع</th><th class="n">' + fmt(sum(R, 'target')) + '</th><th class="n">' + fmt(sum(done, 'sales')) + '</th><th class="n">' + fmt(sum(done, 'net')) + '</th>' + ['club', 'rent', 'payroll', 'fees', 'cost'].map(k => '<th class="n">' + fmt(sum(R, k)) + '</th>').join('') + '<th class="n">' + fmt(sum(R, 'budgetCost')) + '</th><th></th><th class="n">' + fmt(opSum) + '</th><th class="n">' + fmt(sum(R, 'giftUsed')) + '</th></tr></tbody></table></div>'
+    + '<p class="note">الصافي = المبيعات ÷ ' + (1 + d.budget.vat) + '. المصاريف = النادي + الإيجار + الرواتب + الرسوم (الفيلا والقرض منفصلة). الموازنة = الثابت الشهري + ' + Math.round(d.budget.variable * 1000) / 10 + '% من المبيعات. الفرق الموجب يعني صرفنا أقل من الموازنة. المصروف ينحسب في الشهر اللي اندفع فيه، فلو الإيجار السنوي اندفع مرة وحدة يطلع الشهر خسارة كبيرة.</p>';
+  if (d.events.length) h += '<h2>تكلفة الفعاليات ' + d.year + '</h2><div class="scroll"><table><thead><tr><th>الفعالية</th><th>التاريخ</th><th class="n">الميزانية</th><th class="n">الهدايا المسلّمة</th></tr></thead><tbody>' + d.events.map(e => '<tr><td>' + esc(e.title) + '</td><td>' + dshort(e.date) + '</td><td class="n">' + fmt(e.budget) + '</td><td class="n">' + fmt(e.gifts) + '</td></tr>').join('') + '</tbody></table></div>';
+  page(h);
+  $('#fy').onchange = () => V.finance(+$('#fy').value);
+  $('#fB').onclick = () => { const b = d.budget;
+    modal('<h2 style="margin-top:0">الموازنة الشهرية</h2><p class="note">' + esc(b.note || '') + '</p><h3>البنود الثابتة (شهريًا)</h3><table><tbody id="bL">' + b.lines.map(l => '<tr><td><input data-bn value="' + esc(l[0]) + '"></td><td><input type="number" data-bv value="' + l[1] + '"></td></tr>').join('') + '</tbody></table><button class="btn ghost sm" id="bAdd" style="margin-top:6px">إضافة بند</button>'
+      + '<p class="note">مجموع البنود: <b id="bSum"></b> ريال</p><h3>الثابت لكل شهر</h3><div class="split">' + AR_MON.map((m, i) => fld(m + '<input type="number" data-bm="' + i + '" value="' + (b.fixedByMonth[i] || 0) + '">')).join('') + '</div>'
+      + '<div class="split">' + fld('نسبة المتغير من المبيعات (%)<input type="number" step="0.01" id="bVr" value="' + Math.round(b.variable * 10000) / 100 + '">') + fld('القسط الشهري للقرض<input type="number" id="bLo" value="' + (b.loan || 0) + '">') + fld('الضريبة (%)<input type="number" id="bVt" value="' + Math.round(b.vat * 100) + '">') + '</div>' + fld('ملاحظة<input id="bNo" style="' + W100 + '" value="' + esc(b.note || '') + '">', '', 1)
+      + '<div class="row" style="margin-top:12px"><button class="btn" id="bGo">حفظ الموازنة</button><button class="btn ghost" data-x>إلغاء</button></div>', () => {
+      const tot = () => { $('#bSum').textContent = fmt($$('[data-bv]').reduce((a, x) => a + (+x.value || 0), 0)); }; $$('[data-bv]').forEach(x => x.oninput = tot); tot();
+      $('#bAdd').onclick = () => { $('#bL').insertAdjacentHTML('beforeend', '<tr><td><input data-bn></td><td><input type="number" data-bv value="0"></td></tr>'); $$('[data-bv]').forEach(x => x.oninput = tot); };
+      $('#bGo').onclick = () => call('budget_save', {lines: $$('#bL tr').map(tr => [tr.querySelector('[data-bn]').value, +tr.querySelector('[data-bv]').value]), fixedByMonth: $$('[data-bm]').map(x => +x.value), variable: (+$('#bVr').value || 0) / 100, loan: $('#bLo').value, vat: (+$('#bVt').value || 0) / 100, note: $('#bNo').value})
+        .then(() => { closeModal(); toast('انحفظت الموازنة'); V.finance(d.year); }).catch(fail); });
+  };
+};
+
 V.notices = async (tab) => {
   const d = await call('notices_list'); tab = tab || (d.admin && !d.mine.length ? 'send' : 'mine');
   const tabs = d.admin ? '<div class="evtabs">' + [['mine', 'الواصلة لي (' + d.mine.filter(n => !n.ackAt).length + ' جديد)'], ['send', 'إصدار جديد'], ['sent', 'المرسلة (' + d.sent.length + ')']].map(x => '<button class="btn ' + (x[0] === tab ? '' : 'ghost') + ' sm" data-nt="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>' : '';
