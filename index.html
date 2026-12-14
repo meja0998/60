@@ -97,7 +97,7 @@ input.ltr{direction:ltr;text-align:left}
 .btn{border:0;background:var(--g);color:#fff;padding:8px 15px;border-radius:8px;font-weight:600;cursor:pointer;min-height:38px}
 .btn.ghost{background:#fff;color:var(--g2);border:1px solid var(--line)}
 .btn.warn{background:var(--warn)}
-.evtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.sc-hi{color:var(--g2)}.sc-lo{color:var(--warn)}.feat{margin:10px 0}.feat .ti{color:var(--g)}
+.evtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.deptgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:4px 0 14px}.dept{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;text-align:right;font:inherit}.dept i{font-size:20px;color:#2f9e44}.dept span{font-size:13px;color:var(--mute)}.dept b{font-size:22px}.dept.on{border-color:#2f9e44;background:#ebfbee}.sc-hi{color:var(--g2)}.sc-lo{color:var(--warn)}.feat{margin:10px 0}.feat .ti{color:var(--g)}
 .evk td input{width:7em}.evrank{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
 .btn.sm{min-height:30px;padding:4px 10px;font-size:13px}
 .btn:disabled{opacity:.5;cursor:default}
@@ -347,7 +347,7 @@ const VIEWS = [
   ['dashboard', 'لوحة التحكم', ['dashboard']], ['goals', 'الأهداف والمؤشرات', ['goals']], ['shift', 'إقفال الوردية', ['shift_submit']], ['review', 'مطابقة الورديات', ['shift_review']],
   ['bank', 'مطابقة البنك', ['bank']], ['attendance', 'الحضور والتأخير', ['attendance']], ['pt', 'التدريب الشخصي', ['pt_all', 'pt_own']],
   ['classes', 'الكلاسات', ['classes_run', 'classes_all']], ['schedule', 'جدول الكلاسات', ['schedule', 'classes_all', 'classes_run']], ['class_stats', 'تحليل الكلاسات', ['classes_stats']],
-  ['dues', 'مستحقات المدربات', ['dues']], ['payroll', 'مسيرات الرواتب', ['payroll']], ['employees', 'ملفات الموظفات', ['employees']], ['evals', 'تقييم الموظفات', ['evals', 'evals_approve']],
+  ['dues', 'مستحقات المدربات', ['dues']], ['payroll', 'مسيرات الرواتب', ['payroll']], ['employees', 'ملفات الموظف', ['employees']], ['evals', 'تقييم الموظفات', ['evals', 'evals_approve']],
   ['profile', 'ملفي', ['profile']], ['meetings', 'الاجتماعات والمحاضر', null], ['notices', 'التعاميم والإشعارات', null], ['leaves', 'الإجازات', ['leaves_own', 'leaves_manage']], ['ops', 'البلاغات والصيانة', ['ops_report', 'ops_manage']], ['surveys', 'الاستبيانات والرضا', ['surveys']], ['spend', 'طلبات الصرف', ['spend_request', 'spend_approve', 'expenses']], ['expenses', 'المصروفات', ['expenses']], ['members', 'المشتركات', ['members']],
   ['users', 'المستخدمون', ['users']], ['log', 'سجل النشاط', ['log']], ['settings', 'الإعدادات والمزامنة', ['settings']]
 ];
@@ -971,11 +971,15 @@ function calcRow(r, mult) {
   r.gross = r.grossOverride !== '' && r.grossOverride != null ? +r.grossOverride : r.grossCalc;
   r.absV = r2(r.absH * hr); r.totalDed = r2(r.otherDed + r.gosi + r.absV); r.net = r2(r.gross - r.totalDed); return r;
 }
+function seedBtn(d) {
+  (d.seedMonths || []).forEach(m => { const b = document.createElement('div'); b.className = 'alert ok'; b.innerHTML = 'مسير ' + mlab(m) + ' من ملف المحاسب جاهز يندخل. <button class="btn sm" data-seed="' + m + '">إضافة مسير ' + mlab(m) + '</button>'; $('#main').prepend(b); });
+  $$('[data-seed]').forEach(x => x.addEventListener('click', () => { x.disabled = true; call('payroll_seed', {ym: x.dataset.seed}).then(r => { toast('انضاف مسير ' + mlab(r.ym) + ': ' + r.rows + ' موظف، الصافي ' + fmt(r.net, 2)); V.payroll(r.ym); }).catch(e => { fail(e); x.disabled = false; }); }));
+}
 V.payroll = async (ym) => {
   const d = await call('payroll', {ym: ym || V.payroll._ym}); V.payroll._ym = d.ym;
   const mult = +d.settings.otMultiplier || 2;
   if (!d.data) { page(`<h1>لا يوجد مسير لـ ${mlab(d.ym)}</h1><div class="row"><label>إنشاء مسير شهر<input type="month" id="pNew" value="${thisYm()}"></label><button class="btn" id="pCreate">إنشاء من آخر مسير</button></div>`);
-    $('#pCreate').addEventListener('click', () => call('payroll_new', {ym: $('#pNew').value}).then(() => V.payroll($('#pNew').value)).catch(fail)); return; }
+    $('#pCreate').addEventListener('click', () => call('payroll_new', {ym: $('#pNew').value}).then(() => V.payroll($('#pNew').value)).catch(fail)); seedBtn(d); return; }
   const rows = d.data.rows.map(r => Object.assign({}, r)); const locked = d.data.locked && ME.role !== 'owner';
   const due = name => { const k = Object.keys(d.duesByName).find(n => sameName(n, name) || sameName(n, String(name).split(' ')[0])); return k ? d.duesByName[k] : 0; };
   const render = () => {
@@ -1015,6 +1019,7 @@ V.payroll = async (ym) => {
   <div class="row">${monthSel('pYm', d.months, d.ym)}<button class="btn ghost" id="pNewB">+ مسير شهر جديد</button><button class="btn ghost" id="pCopy">نسخ للإكسل</button>${locked ? '' : '<button class="btn" id="pSave">حفظ</button><button class="btn ghost" id="pLock">اعتماد وإقفال</button>'}</div></div>
   <div id="pBody"></div>`);
   render();
+  seedBtn(d);
   $('#pYm').addEventListener('change', e => V.payroll(e.target.value));
   $('#pNewB').addEventListener('click', () => modal(`<h2 style="margin-top:0">مسير شهر جديد</h2><p class="note">ينسخ الموظفات والرواتب الأساسية من آخر مسير، ويصفّر الإضافي والغياب والخصومات.</p><div class="row"><label>الشهر<input type="month" id="mYm" value="${thisYm()}"></label><button class="btn" id="mOk">إنشاء</button><button class="btn ghost" id="mNo">إلغاء</button></div>`, () => {
     $('#mNo').onclick = closeModal; $('#mOk').onclick = () => call('payroll_new', {ym: $('#mYm').value}).then(() => { closeModal(); V.payroll($('#mYm').value); }).catch(fail); }));
@@ -1027,25 +1032,43 @@ V.payroll = async (ym) => {
 };
 
 /* ================= ملفات الموظفات ================= */
-const EMP_FIELDS = [['name', 'الاسم', 1], ['payrollName', 'الاسم في المسير', 1], ['job', 'الوظيفة', 1], ['dept', 'القسم', 1], ['phone', 'الجوال', 0], ['email', 'الإيميل', 0], ['iban', 'الآيبان', 0], ['bank', 'البنك', 0], ['nationalId', 'رقم الهوية / الإقامة', 0], ['startDate', 'تاريخ المباشرة', 1], ['basic', 'الراتب الأساسي', 1], ['address', 'العنوان', 0], ['emergency', 'جهة اتصال للطوارئ', 0], ['nationality', 'الجنسية', 1, [['', '—'], ['saudi', 'سعودية'], ['other', 'غير سعودية']]], ['gosiSystem', 'نظام التأمينات', 1, [['old', 'قديم (مسجلة قبل 3 يوليو 2024)'], ['new', 'جديد (مسجلة بعد 3 يوليو 2024)']]], ['gosiWage', 'أجر الاشتراك في التأمينات (فاضي = الأساسي + السكن)', 1, 'number'], ['contractType', 'نوع العقد', 1, [['', '—'], ['fixed', 'محدد المدة'], ['open', 'غير محدد المدة'], ['part', 'دوام جزئي'], ['train', 'تدريب / تمهير']]], ['contractStart', 'بداية العقد', 1, 'date'], ['contractEnd', 'نهاية العقد', 1, 'date']];
+const EMP_FIELDS = [['name', 'الاسم', 1], ['payrollName', 'الاسم في المسير', 1], ['job', 'الوظيفة', 1], ['dept', 'القسم', 1, 'dept'], ['phone', 'الجوال', 0], ['email', 'الإيميل', 0], ['iban', 'الآيبان', 0], ['bank', 'البنك', 0], ['nationalId', 'رقم الهوية / الإقامة', 0], ['startDate', 'تاريخ المباشرة', 1], ['basic', 'الراتب الأساسي', 1], ['address', 'العنوان', 0], ['emergency', 'جهة اتصال للطوارئ', 0], ['nationality', 'الجنسية', 1, [['', '—'], ['saudi', 'سعودية'], ['other', 'غير سعودية']]], ['gosiSystem', 'نظام التأمينات', 1, [['old', 'قديم (مسجلة قبل 3 يوليو 2024)'], ['new', 'جديد (مسجلة بعد 3 يوليو 2024)']]], ['gosiWage', 'أجر الاشتراك في التأمينات (فاضي = الأساسي + السكن)', 1, 'number'], ['contractType', 'نوع العقد', 1, [['', '—'], ['fixed', 'محدد المدة'], ['open', 'غير محدد المدة'], ['part', 'دوام جزئي'], ['train', 'تدريب / تمهير']]], ['contractStart', 'بداية العقد', 1, 'date'], ['contractEnd', 'نهاية العقد', 1, 'date']];
 function contractTag(e) {
   if (!e.contractEnd) return e.contractType === 'open' ? '<span class="tag">غير محدد</span>' : '<span class="note">—</span>';
   const t = new Date().toISOString().slice(0, 10), soon = new Date(Date.now() + 60 * 864e5).toISOString().slice(0, 10);
   return `<span class="tag ${e.contractEnd < t ? 'm' : e.contractEnd <= soon ? 'w' : ''}" title="نهاية العقد">${e.contractEnd < t ? 'انتهى ' : 'ينتهي '}${esc(e.contractEnd)}</span>`;
 }
 const completeness = e => { const f = ['phone', 'email', 'iban', 'bank', 'nationalId']; return Math.round(f.filter(x => e[x]).length / f.length * 100); };
-V.employees = async () => {
+const DEPTS = ['الإدارة', 'الاستقبال', 'التدريب', 'النظافة', 'الكافي', 'الأمن والسائق', 'التسويق', 'المحاسبة', 'الصيانة'];
+const DEPT_ICON = {'الإدارة': 'crown', 'الاستقبال': 'device-desktop', 'التدريب': 'barbell', 'النظافة': 'spray', 'الكافي': 'coffee', 'الأمن والسائق': 'shield-check', 'التسويق': 'speakerphone', 'المحاسبة': 'calculator', 'الصيانة': 'tool'};
+V.employees = async (dept) => {
   const d = await call('employees');
-  page(`<div class="top"><div><h1>ملفات الموظفات (${d.list.filter(e => e.active).length})</h1><p class="lede">البيانات تُسحب من مالاكايت أسبوعيًا (الجوال، الإيميل، الآيبان، البنك) وتعبّي الخانات الفاضية فقط. الموظفة تقدر تحدّث بياناتها وترفع مستنداتها من «ملفي».</p></div>
-  <div class="row">${syncLine(d.sync)}<button class="btn ghost" id="eSync">سحب من مالاكايت الآن</button><button class="btn" id="eAdd">+ موظفة</button></div></div>
-  ${d.diag && d.diag.links === 0 ? '<div class="alert a">ما لقيت روابط ملفات الموظفات في مالاكايت. أرسل لمطور البوابة لقطة لصفحة موظفة في مالاكايت.</div>' : ''}
-  <div class="scroll panel"><table><thead><tr><th>الاسم</th><th>الوظيفة</th><th class="n">الجوال</th><th>الإيميل</th><th>الآيبان</th><th class="n">المستندات</th><th style="width:12%">اكتمال الملف</th><th>العقد</th><th>آخر تحديث</th><th></th></tr></thead><tbody>
-  ${d.list.sort((a, b) => b.active - a.active || a.name.localeCompare(b.name, 'ar')).map(e => `<tr class="${e.active ? '' : 'off'}"><td>${esc(e.name)}</td><td>${esc(e.job)}</td><td class="n">${esc(e.phone || '—')}</td><td class="note">${esc(e.email || '—')}</td><td class="note" style="direction:ltr">${e.iban ? esc(e.iban.slice(0, 4) + '…' + e.iban.slice(-4)) : '—'}</td><td class="n">${e.docs}</td>
-  <td><div class="bar"><i style="width:${completeness(e)}%"></i></div></td><td>${contractTag(e)}</td><td class="note">${esc(e.updatedBy || '')} ${esc((e.updatedAt || '').slice(0, 10))}</td><td style="white-space:nowrap"><button class="btn ghost sm" data-open="${esc(e.id)}">فتح</button>${ME.role === 'owner' ? ` <button class="btn ghost sm" data-edel="${esc(e.id)}" title="حذف الموظفة">حذف</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`);
+  if (typeof dept === 'string') V.employees._dept = dept;
+  const cur = V.employees._dept || '', act = d.list.filter(e => e.active), inDept = k => act.filter(e => (e.dept || '') === k);
+  const cards = [['', 'كل الموظفين', 'users', act.length]].concat(DEPTS.map(k => [k, k, DEPT_ICON[k] || 'folder', inDept(k).length]))
+    .concat(inDept('').length ? [['_none', 'بدون قسم', 'help', inDept('').length]] : []).concat(d.list.some(e => !e.active) ? [['_off', 'انتهت خدمتهم', 'archive', d.list.filter(e => !e.active).length]] : []);
+  const shown = d.list.filter(e => cur === '' ? e.active : cur === '_none' ? e.active && !e.dept : cur === '_off' ? !e.active : e.active && e.dept === cur)
+    .sort((a, b) => (a.dept || 'ي').localeCompare(b.dept || 'ي', 'ar') || a.name.localeCompare(b.name, 'ar'));
+  const title = cur === '' ? '' : cur === '_none' ? 'بدون قسم' : cur === '_off' ? 'انتهت خدمتهم' : cur;
+  page('<div class="top"><div><h1>ملفات الموظف' + (title ? ': ' + esc(title) : '') + ' (' + shown.length + ')</h1><p class="lede">اختر القسم. كل ملف فيه البيانات والقسم والعقد والتأمينات والمستندات. مالاكايت يعبّي الخانات الفاضية بس.</p></div>'
+    + '<div class="row">' + syncLine(d.sync) + '<button class="btn ghost" id="eSync">سحب من مالاكايت الآن</button><button class="btn ghost" id="eFromPay">إضافة الناقصين من المسير</button>' + (d.owner ? '<button class="btn ghost" id="eDepts">توزيع الأقسام</button>' : '') + '<button class="btn" id="eAdd">+ موظف</button></div></div>'
+    + (d.diag && d.diag.links === 0 ? '<div class="alert a">ما لقيت روابط ملفات الموظفات في مالاكايت. أرسل لمطور البوابة لقطة لصفحة موظفة في مالاكايت.</div>' : '')
+    + '<div class="deptgrid">' + cards.map(([k, t, ic, n]) => '<button class="dept' + (cur === k ? ' on' : '') + '" data-dept="' + esc(k) + '"><i class="ti ti-' + ic + '" aria-hidden="true"></i><span>' + esc(t) + '</span><b>' + n + '</b></button>').join('') + '</div>'
+    + '<div class="scroll panel"><table><thead><tr><th>الاسم</th><th>القسم</th><th>الوظيفة</th><th class="n">الجوال</th><th>الإيميل</th><th>الآيبان</th><th class="n">المستندات</th><th style="width:10%">اكتمال الملف</th><th>العقد</th><th></th></tr></thead><tbody>'
+    + (shown.map(e => '<tr class="' + (e.active ? '' : 'off') + '"><td><b>' + esc(e.name) + '</b></td><td>' + (e.dept ? '<span class="tag">' + esc(e.dept) + '</span>' : '<span class="note">—</span>') + '</td><td>' + esc(e.job) + '</td><td class="n">' + esc(e.phone || '—') + '</td><td class="note">' + esc(e.email || '—') + '</td>'
+      + '<td class="note" style="direction:ltr">' + (e.iban ? esc(e.iban.slice(0, 4) + '…' + e.iban.slice(-4)) : '—') + '</td><td class="n">' + e.docs + '</td><td><div class="bar"><i style="width:' + completeness(e) + '%"></i></div></td><td>' + contractTag(e) + '</td>'
+      + '<td style="white-space:nowrap"><button class="btn ghost sm" data-open="' + esc(e.id) + '">فتح</button>' + (ME.role === 'owner' ? ' <button class="btn ghost sm" data-edel="' + esc(e.id) + '">حذف</button>' : '') + '</td></tr>').join('') || '<tr><td colspan="10" class="note">ما فيه أحد في هذا القسم.</td></tr>')
+    + '</tbody></table></div>');
+  $$('[data-dept]').forEach(b => b.addEventListener('click', () => V.employees(b.dataset.dept)));
   $$('[data-open]').forEach(b => b.addEventListener('click', () => empView(b.dataset.open, true)));
   $$('[data-edel]').forEach(b => b.addEventListener('click', () => empView(b.dataset.edel, true).then(() => { const x = $('#eDel'); if (x) x.click(); })));
-  $('#eAdd').addEventListener('click', () => empForm({active: true}, true));
-  $('#eSync').addEventListener('click', e => { e.target.disabled = true; e.target.textContent = 'جاري السحب…'; call('emp_sync').then(r => { toast(`تم: ${r.parsed} ملف، تحديث ${r.filled}`); V.employees(); }).catch(er => { fail(er); e.target.disabled = false; }); });
+  $('#eAdd').addEventListener('click', () => empForm({active: true, dept: DEPTS.includes(cur) ? cur : ''}, true));
+  $('#eSync').addEventListener('click', e => { e.target.disabled = true; e.target.textContent = 'جاري السحب…'; call('emp_sync').then(r => { toast('تم: ' + r.parsed + ' ملف، تحديث ' + r.filled); V.employees(); }).catch(er => { fail(er); e.target.disabled = false; }); });
+  $('#eFromPay').addEventListener('click', () => { if (!confirm('إضافة ملف لكل اسم في آخر مسير رواتب ما له ملف؟')) return; call('emp_from_payroll', {}).then(r => { modal('<h2 style="margin-top:0">من مسير ' + mlab(r.ym) + '</h2>' + (r.added.length ? '<p>انضاف ' + r.added.length + ' ملف:</p><p>' + r.added.map(esc).join('، ') + '</p>' : '<p>كل اللي في المسير لهم ملفات.</p>') + '<button class="btn" onclick="closeModal()">تمام</button>'); V.employees(); }).catch(fail); });
+  if ($('#eDepts')) $('#eDepts').addEventListener('click', () => { if (!confirm('توزيع الموظفين على الأقسام حسب قائمتك (الاستقبال، التدريب، النظافة، الكافي، الأمن والسائق، الإدارة)؟')) return;
+    call('employees_assign_depts').then(r => { modal('<h2 style="margin-top:0">توزيع الأقسام</h2><p>انوزّع ' + r.set.length + ' موظف.</p>'
+      + (r.unmatched.length ? '<div class="alert a">ما لقيت ملف لهالأسماء: ' + r.unmatched.map(esc).join('، ') + '. أضفها بزر «+ موظف» أو «إضافة الناقصين من المسير».</div>' : '')
+      + (r.noDept.length ? '<p class="note">بدون قسم: ' + r.noDept.map(esc).join('، ') + '. افتح ملفها واختر القسم.</p>' : '') + '<button class="btn" onclick="closeModal()">تمام</button>'); V.employees(); }).catch(fail); });
 };
 /* ================= الاجتماعات والمحاضر ================= */
 const MST = {scheduled: ['m', 'يحتاج محضر'], review: ['w', 'بانتظار الحضور'], mgmt: ['w', 'بانتظار الإدارة'], approved: ['ok', 'معتمد']};
@@ -1146,7 +1169,7 @@ async function empView(id, admin) { const d = await call('employee_get', {id}); 
 function renderEmp(d, admin) {
   const e = d.emp;
   page(`<div class="top"><div><h1>${admin ? 'ملف ' + esc(e.name) : 'ملفي'}</h1><p class="lede">${admin ? 'بيانات الموظفة ومستنداتها.' : 'حدّثي بياناتك ورفعي مستنداتك (الهوية، الشهادات، العقد، الآيبان…). تصل للإدارة مباشرة.'}</p></div>${admin ? `<div class="row"><button class="btn ghost" id="eBack">رجوع للقائمة</button>${e.id ? `<button class="btn ghost" id="eEnd">${e.active ? 'إنهاء الخدمة' : 'إرجاعها على رأس العمل'}</button>${ME.role === 'owner' ? '<button class="btn warn" id="eDel">حذف الموظفة</button>' : ''}` : ''}</div>` : ''}</div>
-  <div class="cols"><div class="panel"><h2 style="margin-top:0">البيانات</h2><div class="split">${EMP_FIELDS.filter(f => admin || !f[2] || ['name', 'job', 'startDate'].includes(f[0])).map(f => Array.isArray(f[3]) ? `<label>${f[1]}<select id="ef_${f[0]}" ${!admin && f[2] ? 'disabled' : ''}>${f[3].map(o => `<option value="${o[0]}"${String(e[f[0]] || (f[0] === 'gosiSystem' ? 'old' : '')) === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>` : `<label>${f[1]}<input id="ef_${f[0]}" value="${esc(e[f[0]] ?? '')}" ${!admin && f[2] ? 'disabled' : ''} ${['iban', 'email', 'phone'].includes(f[0]) ? 'class="ltr"' : ''} ${f[0] === 'startDate' || f[3] === 'date' ? 'type="date"' : f[3] === 'number' ? 'type="number"' : ''}></label>`).join('')}
+  <div class="cols"><div class="panel"><h2 style="margin-top:0">البيانات</h2><div class="split">${EMP_FIELDS.filter(f => admin || !f[2] || ['name', 'job', 'startDate'].includes(f[0])).map(f => f[3] === 'dept' ? `<label>${f[1]}<select id="ef_dept" ${!admin ? 'disabled' : ''}><option value="">—</option>${DEPTS.concat(e.dept && !DEPTS.includes(e.dept) ? [e.dept] : []).map(x => `<option${e.dept === x ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>` : Array.isArray(f[3]) ? `<label>${f[1]}<select id="ef_${f[0]}" ${!admin && f[2] ? 'disabled' : ''}>${f[3].map(o => `<option value="${o[0]}"${String(e[f[0]] || (f[0] === 'gosiSystem' ? 'old' : '')) === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>` : `<label>${f[1]}<input id="ef_${f[0]}" value="${esc(e[f[0]] ?? '')}" ${!admin && f[2] ? 'disabled' : ''} ${['iban', 'email', 'phone'].includes(f[0]) ? 'class="ltr"' : ''} ${f[0] === 'startDate' || f[3] === 'date' ? 'type="date"' : f[3] === 'number' ? 'type="number"' : ''}></label>`).join('')}
   ${admin ? `<label class="inline"><input type="checkbox" id="ef_active"${e.active ? ' checked' : ''}> على رأس العمل</label>` : ''}</div>
   <div class="row" style="margin-top:12px"><button class="btn" id="eSave">حفظ البيانات</button><span class="note">آخر تحديث: ${esc(e.updatedBy || '')} ${esc((e.updatedAt || '').slice(0, 16).replace('T', ' '))}</span></div></div>
   <div class="panel"><h2 style="margin-top:0">المستندات (${d.docs.length})</h2>
