@@ -1163,7 +1163,14 @@ V.notices = async (tab) => {
 };
 V.profile = async () => {
   try { renderEmp(await call('my_profile'), false); myEvals(); }
-  catch (e) { page(`<h1>ملفي</h1><div class="alert a">${esc(e.message)}</div><p class="note">بعد الربط تقدرين تحدّثين بياناتك وترفعين مستنداتك من هنا.</p>`); }
+  catch (e) {
+    const has = id => allowed().some(v => v[0] === id), own = ME.role === 'owner';
+    const links = (has('evals') ? '<button class="btn" data-pgo="evals">تقييم الموظفات (الاعتماد)</button> ' : '') + (has('employees') ? '<button class="btn ghost" data-pgo="employees">ملفات الموظف</button>' : '');
+    page(own ? `<h1>ملفي</h1><div class="alert">أنت المالك، وحساب المالك ما له ملف موظفة. صفحة «ملفي» للموظفات يشوفون فيها بياناتهم وتقييماتهم.</div>`
+        + `<p class="note">تقييمات الموظفات تعتمدها أو ترفضها أو تحذفها من «تقييم الموظفات» (قائمة «بانتظار الاعتماد» فوق الصفحة). ولما تفتح تقييم أي موظفة هناك، يطلع لك تحته سجل تقييماتها السابقة.</p><div class="row" style="margin-top:12px">${links}</div>`
+      : `<h1>ملفي</h1><div class="alert a">${esc(e.message)}</div><p class="note">بعد الربط تقدرين تحدّثين بياناتك وترفعين مستنداتك وتشوفين تقييماتك من هنا.</p>` + (links ? `<div class="row" style="margin-top:12px">${links}</div>` : ''));
+    $$('[data-pgo]').forEach(b => b.addEventListener('click', () => go(b.dataset.pgo)));
+  }
 };
 async function empView(id, admin) { const d = await call('employee_get', {id}); renderEmp(d, admin); }
 function renderEmp(d, admin) {
