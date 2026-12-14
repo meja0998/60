@@ -1072,7 +1072,8 @@ function meetForm(d, m) {
   modal('<h2 style="margin-top:0">' + (m.id ? 'اجتماع #' + m.no : 'اجتماع جديد') + '</h2>' + (m.returnNote ? '<div class="alert a">رجع المحضر بملاحظة: ' + esc(m.returnNote) + '</div>' : '')
     + '<div class="split"><label>العنوان<input id="mT" value="' + esc(m.title || '') + '" placeholder="مثال: اجتماع متابعة أداء"></label><label>النوع<select id="mK">' + Object.entries(d.kinds).map(([k, v]) => '<option value="' + k + '"' + (m.kind === k ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></label>'
     + '<label>التاريخ<input type="date" id="mD" value="' + esc(m.date || '') + '"></label><label>الوقت<input type="time" id="mH" value="' + esc(m.time || '') + '"></label><label>المكان<input id="mP" value="' + esc(m.place || '') + '"></label></div>'
-    + '<h3>الحضور</h3><div class="perms">' + d.users.filter(x => x.id !== (m.organizerId || d.me)).map(x => '<label class="inline"><input type="checkbox" data-ma="' + x.id + '"' + (sel.has(x.id) ? ' checked' : '') + '> ' + esc(x.name) + ' <span class="note">' + esc(x.role) + '</span></label>').join('') + '</div>'
+    + '<h3>الحضور</h3><div class="perms">' + d.users.filter(x => x.id !== (m.organizerId || d.me)).map(x => '<label class="inline"><input type="checkbox" data-ma="' + x.id + '"' + (sel.has(x.id) ? ' checked' : '') + '> ' + esc(x.name) + ' <span class="note">' + esc(x.role) + '</span>' + (x.account ? '' : ' <span class="tag">بدون حساب</span>') + '</label>').join('') + '</div>'
+    + (d.users.length ? '' : '<div class="alert a">ما فيه موظفات على رأس العمل في «ملفات الموظفات».</div>') + '<p class="note">«بدون حساب»: ما عندها دخول للبوابة، فتعتمد المحضر حضوريًا وأنتِ تسجلين اعتمادها من صفحة الاجتماع.</p>'
     + '<label style="display:block;margin-top:8px">جدول الأعمال<textarea id="mA" rows="2" style="width:100%;box-sizing:border-box">' + esc(m.agenda || '') + '</textarea></label>'
     + '<label style="display:block;margin-top:8px">المحضر: وش انقال وش اتفقتوا عليه (يُكتب بعد الاجتماع)<textarea id="mM" rows="6" style="width:100%;box-sizing:border-box">' + esc(m.minutes || '') + '</textarea></label>'
     + '<h3>القرارات والمهام</h3><table><tbody id="mDec">' + decs.map(decRow).join('') + '</tbody></table><button class="btn ghost sm" id="mDecAdd">+ قرار</button>'
@@ -1088,17 +1089,18 @@ function meetForm(d, m) {
   });
 }
 function meetView(d, m) {
-  const me = m.attendees.find(a => a.id === d.me), canSign = m.status === 'review' && me && me.st !== 'ok', canDecide = m.status === 'mgmt' && d.canApprove && (d.owner || m.organizerId !== d.me);
+  const me = m.attendees.find(a => a.id === d.me || (ME.empId && a.id === 'e:' + ME.empId)), isOrg = m.organizerId === d.me || d.owner, canSign = m.status === 'review' && me && me.st !== 'ok', canDecide = m.status === 'mgmt' && d.canApprove && (d.owner || m.organizerId !== d.me);
   modal('<h2 style="margin-top:0">#' + m.no + ' ' + esc(m.title) + ' ' + mTag(m.status) + '</h2><p class="note">' + esc(m.kindName) + ' · ' + m.date + (m.time ? ' ' + m.time : '') + (m.place ? ' · ' + esc(m.place) : '') + ' · المنظمة: ' + esc(m.organizer) + '</p>'
     + (m.agenda ? '<h3>جدول الأعمال</h3><p style="white-space:pre-wrap">' + esc(m.agenda) + '</p>' : '')
     + '<h3>المحضر</h3><div class="panel" style="white-space:pre-wrap">' + (esc(m.minutes) || '<span class="note">ما انكتب للحين</span>') + '</div>'
     + (m.decisions.length ? '<h3>القرارات والمهام</h3><table><thead><tr><th>القرار</th><th>المسؤولة</th><th>الموعد</th></tr></thead><tbody>' + m.decisions.map(x => '<tr><td>' + esc(x.text) + '</td><td>' + esc(x.owner) + '</td><td class="ltr">' + esc(x.due) + '</td></tr>').join('') + '</tbody></table>' : '')
-    + '<h3>اعتماد الحضور</h3><table><tbody>' + m.attendees.map(a => '<tr><td>' + esc(a.name) + '</td><td>' + (a.st === 'ok' ? '<span class="tag ok">اعتمدت</span>' : a.st === 'obj' ? '<span class="tag m">اعترضت</span>' : '<span class="tag">بانتظارها</span>') + '</td><td class="note">' + esc(a.note || '') + ' ' + esc((a.at || '').slice(0, 16).replace('T', ' ')) + '</td></tr>').join('') + '</tbody></table>'
+    + '<h3>اعتماد الحضور</h3><table><tbody>' + m.attendees.map(a => '<tr><td>' + esc(a.name) + '</td><td>' + (a.st === 'ok' ? '<span class="tag ok">اعتمدت</span>' : a.st === 'obj' ? '<span class="tag m">اعترضت</span>' : '<span class="tag">بانتظارها</span>') + (a.st !== 'ok' && m.status === 'review' && isOrg && String(a.id).indexOf('e:') === 0 ? ' <button class="btn ghost sm" data-mfor="' + esc(a.id) + '">اعتمدت حضوريًا</button>' : '') + '</td><td class="note">' + esc(a.note || '') + ' ' + esc((a.at || '').slice(0, 16).replace('T', ' ')) + '</td></tr>').join('') + '</tbody></table>'
     + (m.status === 'approved' ? '<div class="alert ok">اعتمدته الإدارة: ' + esc(m.mgmtBy) + ' ' + esc(m.mgmtAt) + (m.mgmtNote ? ' · ' + esc(m.mgmtNote) : '') + '</div>' : '')
     + (canSign || canDecide ? '<label style="display:block;margin-top:10px">ملاحظة ' + (canSign ? '(لازمة لو تعترضين)' : '(لازمة لو ترجعه)') + '<textarea id="mvN" rows="2" style="width:100%;box-sizing:border-box"></textarea></label>' : '')
     + '<div class="row" style="margin-top:12px">' + (canSign ? '<button class="btn" id="mvOk">أعتمد المحضر</button><button class="btn ghost" id="mvObj">عندي ملاحظة (اعتراض)</button>' : '')
     + (canDecide ? '<button class="btn" id="mvAp">اعتماد الإدارة العليا</button><button class="btn ghost" id="mvRet">إرجاع للمنظمة</button>' : '') + '<button class="btn ghost" id="mvPr">طباعة</button><button class="btn ghost" id="mvNo">إغلاق</button></div>', () => {
     $('#mvNo').onclick = closeModal; $('#mvPr').onclick = () => window.print();
+    $$('[data-mfor]').forEach(b => b.onclick = () => { if (confirm('تأكيد إنها قرأت المحضر ووافقت عليه حضوريًا؟')) call('meeting_sign', {id: m.id, ok: true, forId: b.dataset.mfor}).then(() => { closeModal(); toast('تم تسجيل اعتمادها'); V.meetings(); }).catch(fail); });
     const done = msg => () => { closeModal(); toast(msg); V.meetings(); };
     if ($('#mvOk')) { $('#mvOk').onclick = () => call('meeting_sign', {id: m.id, ok: true, note: $('#mvN').value}).then(done('اعتمدتي المحضر')).catch(fail); $('#mvObj').onclick = () => call('meeting_sign', {id: m.id, ok: false, note: $('#mvN').value}).then(done('رجع المحضر للمنظمة بملاحظتك')).catch(fail); }
     if ($('#mvAp')) { $('#mvAp').onclick = () => call('meeting_decide', {id: m.id, approve: true, note: $('#mvN').value}).then(done('اعتُمد المحضر')).catch(fail); $('#mvRet').onclick = () => call('meeting_decide', {id: m.id, approve: false, note: $('#mvN').value}).then(done('رجع للمنظمة')).catch(fail); }
@@ -1203,11 +1205,17 @@ const stTag = st => '<span class="tag ' + (EVST[st] || EVST.none)[1] + '">' + (E
 const lastYms = n => { const out = []; let [y, m] = thisYm().split('-').map(Number); for (let i = 0; i < n; i++) { out.push(y + '-' + String(m).padStart(2, '0')); if (--m < 1) { m = 12; y--; } } return out; };
 const evHead = t => '<div class="evtabs">' + [['m', 'التقييم الشهري'], ['q', 'التقييم الربعي'], ['f', 'الموظفة المميزة']].map(x => '<button class="btn ' + (x[0] === t ? '' : 'ghost') + ' sm" data-evt="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
 function evPending(d) {
-  const p = (d.pending || []).filter(x => x.status === 'submitted' || d.owner || x.by === ME.name);
-  if (!p.length) return '';
-  return '<div class="panel" style="border-color:#2f9e44"><h2 style="margin-top:0">بانتظار الاعتماد أو الإكمال (' + p.length + ')</h2><table><thead><tr><th>الموظفة</th><th>الشهر</th><th class="n">الدرجة</th><th>الحالة</th><th></th></tr></thead><tbody>'
-    + p.map(x => '<tr><td>' + esc(x.name) + '</td><td>' + mlab(x.ym) + '</td><td class="n">' + scoreTag(x.score) + '</td><td>' + stTag(x.status) + '</td><td><button class="btn sm" data-evp="' + esc(x.ym) + '|' + esc(x.empId) + '">' + (x.status === 'submitted' && d.canApprove ? 'افتح واعتمد' : 'افتح وكمّل') + '</button></td></tr>').join('')
-    + '</tbody></table><p class="note">«مسودة» يعني انحفظ وما انرفع. افتحه واضغط «' + (d.owner ? 'حفظ واعتماد' : 'رفع للاعتماد') + '».</p></div>';
+  const all = (d.pending || []).filter(x => d.canApprove || x.by === ME.name), p = all.filter(x => x.status !== 'approved'), done = all.filter(x => x.status === 'approved').slice(0, 15);
+  if (!d.canApprove && !p.length) return '';
+  const btns = x => '<button class="btn ghost sm" data-evp="' + esc(x.ym) + '|' + esc(x.empId) + '">فتح</button>'
+    + (d.canApprove && (x.status === 'submitted' || (d.owner && x.status === 'draft')) ? ' <button class="btn sm" data-eva="' + esc(x.ym) + '|' + esc(x.empId) + '">اعتماد</button>' : '')
+    + (d.canApprove && (x.status === 'submitted' || (d.owner && x.status === 'approved')) ? ' <button class="btn ghost sm" data-evr="' + esc(x.ym) + '|' + esc(x.empId) + '">' + (x.status === 'approved' ? 'إلغاء الاعتماد' : 'رفض وإرجاع') + '</button>' : '')
+    + (d.owner ? ' <button class="btn ghost sm" data-evd="' + esc(x.ym) + '|' + esc(x.empId) + '">حذف</button>' : '');
+  const row = x => '<tr><td>' + esc(x.name) + '</td><td>' + mlab(x.ym) + '</td><td class="n">' + scoreTag(x.score) + '</td><td>' + stTag(x.status) + '</td><td style="white-space:nowrap">' + btns(x) + '</td></tr>';
+  return '<div class="panel" id="evQueue" style="border-color:#2f9e44"><h2 style="margin-top:0">التقييمات بانتظار الإدارة (' + p.length + ')</h2>'
+    + (p.length ? '<div class="scroll"><table><thead><tr><th>الموظفة</th><th>الشهر</th><th class="n">الدرجة</th><th>الحالة</th><th></th></tr></thead><tbody>' + p.map(row).join('') + '</tbody></table></div>' : '<p class="note">ما فيه تقييم بانتظارك الحين. أي تقييم تحفظه المشرفة أو ترفعه يطلع هنا.</p>')
+    + (done.length ? '<details style="margin-top:8px"><summary>آخر التقييمات المعتمدة (' + done.length + ')</summary><div class="scroll"><table><tbody>' + done.map(row).join('') + '</tbody></table></div></details>' : '')
+    + '<p class="note">«مسودة» = انحفظ وما انرفع. «بانتظار الاعتماد» = رفعته المشرفة. الاعتماد يطلّعه للموظفة في «ملفي»، والرفض يرجعه للمشرفة مع سببك.</p></div>';
 }
 const evTabs = () => $$('[data-evt]').forEach(b => b.addEventListener('click', () => V.evals(b.dataset.evt)));
 V.evals = async (tab) => { tab = tab || V.evals._t || 'm'; V.evals._t = tab; return tab === 'q' ? evQuarter() : tab === 'f' ? evFeatured() : evMonthly(); };
@@ -1225,6 +1233,10 @@ async function evMonthly(ym) {
     + '<p class="note">البوابة تحسب لحالها: امتلاء الحصص وعائداتها وتقييم العضوات وفتح الحصص المجدولة (من الباركود والجدول)، والتدريب الشخصي (من جيماوي)، وفروقات الورديات، وهدف الإيراد، ومتابعة الناقدات خلال 48 ساعة. الأرقام تتثبت وقت الاعتماد.</p>');
   evTabs();
   $('#evYm').addEventListener('change', e => evMonthly(e.target.value));
+  const evk = b => b.dataset.eva || b.dataset.evr || b.dataset.evd;
+  $$('[data-eva]').forEach(b => b.addEventListener('click', () => { const [ym, empId] = evk(b).split('|'); call('eval_decide', {ym, empId, approve: true}).then(() => { toast('اعتُمد. يطلع لها الحين في «ملفي»'); evMonthly(d.ym); }).catch(fail); }));
+  $$('[data-evr]').forEach(b => b.addEventListener('click', () => { const [ym, empId] = evk(b).split('|'); const note = prompt('سبب الرفض أو الإرجاع (يوصل للمشرفة):', ''); if (note === null) return; call('eval_decide', {ym, empId, approve: false, note}).then(() => { toast('رجع للمشرفة'); evMonthly(d.ym); }).catch(fail); }));
+  $$('[data-evd]').forEach(b => b.addEventListener('click', () => { const [ym, empId] = evk(b).split('|'); if (!confirm('حذف هذا التقييم نهائيًا؟')) return; call('eval_delete', {ym, empId}).then(() => { toast('انحذف'); evMonthly(d.ym); }).catch(fail); }));
   $$('[data-evp]').forEach(b => b.addEventListener('click', () => { const [ym, id] = b.dataset.evp.split('|'); if (ym === d.ym) { const x = $('[data-ev="' + id + '"]'); if (x) return x.click(); } evMonthly(ym).then(() => { const x = $('[data-ev="' + id + '"]'); if (x) x.click(); }); }));
   $('#evAddEmp').addEventListener('click', () => { if (!ME.perms.includes('employees')) return toast('إضافة موظفة تحتاج صلاحية «ملفات الموظفات»', true); empForm({active: true}); });
   if ($('#evReset')) $('#evReset').addEventListener('click', () => { if (!confirm('تصفير كل تقييمات ' + mlab(d.ym) + ' والموظفة المميزة لهذا الشهر؟ ما تقدر ترجعها.')) return;
