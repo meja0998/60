@@ -1059,10 +1059,11 @@ V.meetings = async () => {
     + '<div class="kpis"><div class="kpi ' + (act.length ? 'bad' : 'lead') + '"><small>يحتاج إجراء منك</small><b>' + act.length + '</b></div><div class="kpi"><small>يحتاج محضر</small><b>' + d.list.filter(m => m.status === 'scheduled' && m.date <= d.today).length + '</b></div>'
     + '<div class="kpi"><small>بانتظار الاعتماد</small><b>' + d.list.filter(m => m.status === 'review' || m.status === 'mgmt').length + '</b></div><div class="kpi"><small>معتمد</small><b>' + d.list.filter(m => m.status === 'approved').length + '</b></div></div>'
     + '<div class="scroll panel"><table><thead><tr><th class="n">#</th><th>الاجتماع</th><th>التاريخ</th><th>المنظمة</th><th>اعتماد الحضور</th><th>الحالة</th><th></th></tr></thead><tbody>'
-    + (d.list.map(m => '<tr' + (myTurn(m) ? ' style="background:#fff8e6"' : '') + '><td class="n">' + m.no + '</td><td><b>' + esc(m.title) + '</b><br><span class="note">' + esc(m.kindName) + (m.place ? ' · ' + esc(m.place) : '') + '</span></td><td class="ltr">' + m.date + (m.time ? ' ' + m.time : '') + '</td><td>' + esc(m.organizer) + '</td>'
+    + (d.list.map(m => '<tr data-mrow="' + m.id + '" style="cursor:pointer' + (myTurn(m) ? ';background:#fff8e6' : '') + '"><td class="n">' + m.no + '</td><td><b>' + esc(m.title) + '</b><br><span class="note">' + esc(m.kindName) + (m.place ? ' · ' + esc(m.place) : '') + '</span></td><td class="ltr" style="white-space:nowrap">' + m.date + (m.time ? '<br>' + m.time : '') + '</td><td>' + esc(m.organizer) + '</td>'
       + '<td>' + m.attendees.filter(a => a.st === 'ok').length + ' من ' + m.attendees.length + '</td><td>' + mTag(m.status) + (m.returnNote && m.status === 'scheduled' ? '<br><span class="note">راجع: ' + esc(m.returnNote) + '</span>' : '') + '</td><td><button class="btn ' + (myTurn(m) ? '' : 'ghost ') + 'sm" data-mo="' + m.id + '">' + (myTurn(m) ? 'افتح' : 'عرض') + '</button></td></tr>').join('') || '<tr><td colspan="7" class="note">ما فيه اجتماعات للحين.</td></tr>')
     + '</tbody></table></div>');
   if ($('#mNew')) $('#mNew').addEventListener('click', () => meetForm(d, {date: d.today, kind: 'one', attendees: [], decisions: [], status: 'scheduled', organizerId: d.me}));
+  $$('[data-mrow]').forEach(tr => tr.addEventListener('click', e => { if (!e.target.closest('[data-mo]')) tr.querySelector('[data-mo]').click(); }));
   $$('[data-mo]').forEach(b => b.addEventListener('click', () => { const m = d.list.find(x => x.id === b.dataset.mo); (m.status === 'scheduled' && (m.organizerId === d.me || d.owner)) ? meetForm(d, m) : meetView(d, m); }));
 };
 function meetForm(d, m) {
@@ -1072,8 +1073,8 @@ function meetForm(d, m) {
     + '<div class="split"><label>العنوان<input id="mT" value="' + esc(m.title || '') + '" placeholder="مثال: اجتماع متابعة أداء"></label><label>النوع<select id="mK">' + Object.entries(d.kinds).map(([k, v]) => '<option value="' + k + '"' + (m.kind === k ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></label>'
     + '<label>التاريخ<input type="date" id="mD" value="' + esc(m.date || '') + '"></label><label>الوقت<input type="time" id="mH" value="' + esc(m.time || '') + '"></label><label>المكان<input id="mP" value="' + esc(m.place || '') + '"></label></div>'
     + '<h3>الحضور</h3><div class="perms">' + d.users.filter(x => x.id !== (m.organizerId || d.me)).map(x => '<label class="inline"><input type="checkbox" data-ma="' + x.id + '"' + (sel.has(x.id) ? ' checked' : '') + '> ' + esc(x.name) + ' <span class="note">' + esc(x.role) + '</span></label>').join('') + '</div>'
-    + '<label style="display:block;margin-top:8px">جدول الأعمال<textarea id="mA" rows="2">' + esc(m.agenda || '') + '</textarea></label>'
-    + '<label style="display:block;margin-top:8px">المحضر: وش انقال وش اتفقتوا عليه (يُكتب بعد الاجتماع)<textarea id="mM" rows="6">' + esc(m.minutes || '') + '</textarea></label>'
+    + '<label style="display:block;margin-top:8px">جدول الأعمال<textarea id="mA" rows="2" style="width:100%;box-sizing:border-box">' + esc(m.agenda || '') + '</textarea></label>'
+    + '<label style="display:block;margin-top:8px">المحضر: وش انقال وش اتفقتوا عليه (يُكتب بعد الاجتماع)<textarea id="mM" rows="6" style="width:100%;box-sizing:border-box">' + esc(m.minutes || '') + '</textarea></label>'
     + '<h3>القرارات والمهام</h3><table><tbody id="mDec">' + decs.map(decRow).join('') + '</tbody></table><button class="btn ghost sm" id="mDecAdd">+ قرار</button>'
     + '<div class="row" style="margin-top:14px"><button class="btn ghost" id="mSave">حفظ</button>' + (m.id ? '<button class="btn" id="mSend">إرسال المحضر للحضور للاعتماد</button><button class="btn ghost" id="mDel">حذف</button>' : '') + '<button class="btn ghost" id="mNo">إغلاق</button></div>'
     + '<p class="note">احفظ الاجتماع الحين، وبعد ما ينعقد اكتب المحضر واضغط «إرسال المحضر للحضور».</p>', () => {
@@ -1094,7 +1095,7 @@ function meetView(d, m) {
     + (m.decisions.length ? '<h3>القرارات والمهام</h3><table><thead><tr><th>القرار</th><th>المسؤولة</th><th>الموعد</th></tr></thead><tbody>' + m.decisions.map(x => '<tr><td>' + esc(x.text) + '</td><td>' + esc(x.owner) + '</td><td class="ltr">' + esc(x.due) + '</td></tr>').join('') + '</tbody></table>' : '')
     + '<h3>اعتماد الحضور</h3><table><tbody>' + m.attendees.map(a => '<tr><td>' + esc(a.name) + '</td><td>' + (a.st === 'ok' ? '<span class="tag ok">اعتمدت</span>' : a.st === 'obj' ? '<span class="tag m">اعترضت</span>' : '<span class="tag">بانتظارها</span>') + '</td><td class="note">' + esc(a.note || '') + ' ' + esc((a.at || '').slice(0, 16).replace('T', ' ')) + '</td></tr>').join('') + '</tbody></table>'
     + (m.status === 'approved' ? '<div class="alert ok">اعتمدته الإدارة: ' + esc(m.mgmtBy) + ' ' + esc(m.mgmtAt) + (m.mgmtNote ? ' · ' + esc(m.mgmtNote) : '') + '</div>' : '')
-    + (canSign || canDecide ? '<label style="display:block;margin-top:10px">ملاحظة ' + (canSign ? '(لازمة لو تعترضين)' : '(لازمة لو ترجعه)') + '<textarea id="mvN" rows="2"></textarea></label>' : '')
+    + (canSign || canDecide ? '<label style="display:block;margin-top:10px">ملاحظة ' + (canSign ? '(لازمة لو تعترضين)' : '(لازمة لو ترجعه)') + '<textarea id="mvN" rows="2" style="width:100%;box-sizing:border-box"></textarea></label>' : '')
     + '<div class="row" style="margin-top:12px">' + (canSign ? '<button class="btn" id="mvOk">أعتمد المحضر</button><button class="btn ghost" id="mvObj">عندي ملاحظة (اعتراض)</button>' : '')
     + (canDecide ? '<button class="btn" id="mvAp">اعتماد الإدارة العليا</button><button class="btn ghost" id="mvRet">إرجاع للمنظمة</button>' : '') + '<button class="btn ghost" id="mvPr">طباعة</button><button class="btn ghost" id="mvNo">إغلاق</button></div>', () => {
     $('#mvNo').onclick = closeModal; $('#mvPr').onclick = () => window.print();
@@ -1109,7 +1110,7 @@ const NK = {circular: ['', 'تعميم'], notice: ['w', 'إشعار'], warning: 
 const nTag = (k, w) => '<span class="tag ' + (NK[k] || ['', k])[0] + '">' + (NK[k] || ['', k])[1] + (w ? ' رقم ' + w : '') + '</span>';
 V.notices = async (tab) => {
   const d = await call('notices_list'); tab = tab || (d.admin && !d.mine.length ? 'send' : 'mine');
-  const tabs = d.admin ? '<div class="evtabs"><a data-nt="mine" class="' + (tab === 'mine' ? 'on' : '') + '">الواصلة لي (' + d.mine.filter(n => !n.ackAt).length + ' جديد)</a><a data-nt="send" class="' + (tab === 'send' ? 'on' : '') + '">إصدار جديد</a><a data-nt="sent" class="' + (tab === 'sent' ? 'on' : '') + '">المرسلة (' + d.sent.length + ')</a></div>' : '';
+  const tabs = d.admin ? '<div class="evtabs">' + [['mine', 'الواصلة لي (' + d.mine.filter(n => !n.ackAt).length + ' جديد)'], ['send', 'إصدار جديد'], ['sent', 'المرسلة (' + d.sent.length + ')']].map(x => '<button class="btn ' + (x[0] === tab ? '' : 'ghost') + ' sm" data-nt="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>' : '';
   let body = '';
   if (tab === 'mine') body = (!d.linked ? '<div class="alert a">حسابك مو مربوط بملف موظفة، فما يوصلك شي هنا. اطلبي من الإدارة ربطه من «المستخدمون».</div>' : '')
     + (d.mine.map(n => '<div class="panel"' + (n.ackAt ? '' : ' style="border-color:' + (n.kind === 'warning' ? '#e03131' : '#2f9e44') + '"') + '><div class="row" style="justify-content:space-between"><h2 style="margin:0">' + nTag(n.kind, n.seq) + ' ' + esc(n.subject) + '</h2><span class="note">#' + n.no + ' · ' + esc(n.by) + ' · ' + esc(n.createdAt.slice(0, 10)) + '</span></div>'
@@ -1117,7 +1118,7 @@ V.notices = async (tab) => {
   if (tab === 'send') body = '<div class="panel"><div class="split"><label>النوع<select id="nK">' + Object.entries(d.kinds).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('') + '</select></label>'
     + '<label>لمين؟<select id="nTo"><option value="all">كل الموظفات</option><option value="list">موظفات محددات</option></select></label></div>'
     + '<div id="nList" class="perms hidden" style="margin-top:8px">' + d.employees.map(e => '<label class="inline"><input type="checkbox" data-ne="' + e.id + '"> ' + esc(e.name) + (e.email ? '' : ' <span class="tag w">بدون إيميل</span>') + (e.user ? '' : ' <span class="tag">بدون حساب</span>') + '</label>').join('') + '</div>'
-    + '<label style="display:block;margin-top:8px">الموضوع<input id="nS" maxlength="150"></label><label style="display:block;margin-top:8px">النص<textarea id="nB" rows="7"></textarea></label>'
+    + '<label style="display:block;margin-top:8px">الموضوع<input id="nS" maxlength="150" style="width:100%;box-sizing:border-box"></label><label style="display:block;margin-top:8px">النص<textarea id="nB" rows="7" style="width:100%;box-sizing:border-box"></textarea></label>'
     + '<div class="row" style="margin-top:12px"><button class="btn" id="nSend">إصدار وإرسال</button></div>'
     + '<p class="note">يوصل للموظفة داخل البوابة (لازم تضغط «اطلعت عليه»)، وعلى إيميلها المسجل في ملفها. الإنذار يكون لموظفة محددة ويترقّم تلقائيًا (الأول، الثاني…).</p></div>';
   if (tab === 'sent') body = '<div class="scroll panel"><table><thead><tr><th class="n">#</th><th>النوع</th><th>الموضوع</th><th>لمين</th><th>اطلعن</th><th>الإيميل</th><th>التاريخ</th><th></th></tr></thead><tbody>'
