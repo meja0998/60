@@ -97,6 +97,7 @@ input.ltr{direction:ltr;text-align:left}
 .btn{border:0;background:var(--g);color:#fff;padding:8px 15px;border-radius:8px;font-weight:600;cursor:pointer;min-height:38px}
 .btn.ghost{background:#fff;color:var(--g2);border:1px solid var(--line)}
 .btn.warn{background:var(--warn)}
+.svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:10px 0 18px}.svc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:right;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;box-shadow:0 10px 24px -20px rgba(15,61,34,.35);transition:border-color .15s,transform .15s,box-shadow .15s}.svc:hover{border-color:var(--gold2,#c8a96a);transform:translateY(-2px);box-shadow:0 16px 30px -20px rgba(15,61,34,.45)}.svc .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--gsoft);color:var(--g2);margin-bottom:4px;border:1px solid #d4ecd9}.svc .ic i{font-size:24px}.svc b{font-size:15.5px}.svc small{color:var(--mute);font-size:12.5px;line-height:1.5}.svc em{position:absolute;top:14px;left:14px;font-style:normal;font-size:11.5px;background:var(--asoft);color:var(--amber);border-radius:99px;padding:1px 8px}.hrme{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-radius:18px;padding:16px 18px;margin:12px 0 4px;color:#fff;background:var(--patw,none),linear-gradient(150deg,var(--g),var(--g2) 60%,var(--deep,#0f3d22));background-size:56px 56px,auto}.hrme b{display:block;font-size:19px}.hrme span{display:block;font-size:13px;opacity:.9}.hrbal{text-align:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 16px}.hrbal b{font-size:28px;line-height:1.1}.hrbal small{display:block;font-size:12px;opacity:.9}@media(max-width:600px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.svc{padding:13px}.svc em{position:static}}
 .evtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.deptgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:4px 0 14px}.dept{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;text-align:right;font:inherit}.dept i{font-size:20px;color:#2f9e44}.dept span{font-size:13px;color:var(--mute)}.dept b{font-size:22px}.dept.on{border-color:#2f9e44;background:#ebfbee}.sc-hi{color:var(--g2)}.sc-lo{color:var(--warn)}.feat{margin:10px 0}.feat .ti{color:var(--g)}
 .evk td input{width:7em}.evrank{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
 .btn.sm{min-height:30px;padding:4px 10px;font-size:13px}
@@ -416,14 +417,14 @@ const VIEWS = [
   ['bank', 'مطابقة البنك', ['bank']], ['attendance', 'الحضور والتأخير', ['attendance']], ['pt', 'التدريب الشخصي', ['pt_all', 'pt_own']],
   ['classes', 'الكلاسات', ['classes_run', 'classes_all']], ['schedule', 'جدول الكلاسات', ['schedule', 'classes_all', 'classes_run']], ['class_stats', 'تحليل الكلاسات', ['classes_stats']],
   ['dues', 'مستحقات المدربات', ['dues']], ['payroll', 'مسيرات الرواتب', ['payroll']], ['employees', 'ملفات الموظف', ['employees']], ['evals', 'تقييم الموظفات', ['evals', 'evals_approve']],
-  ['profile', 'ملفي', ['profile']], ['meetings', 'الاجتماعات والمحاضر', null], ['notices', 'التعاميم والإشعارات', null], ['leaves', 'الإجازات', ['leaves_own', 'leaves_manage']], ['ops', 'البلاغات والصيانة', ['ops_report', 'ops_manage']], ['surveys', 'الاستبيانات والرضا', ['surveys']], ['spend', 'طلبات الصرف', ['spend_request', 'spend_approve', 'expenses']], ['expenses', 'المصروفات', ['expenses']], ['members', 'المشتركات', ['members']],
+  ['profile', 'ملفي', ['profile']], ['hr', 'الموارد البشرية', null], ['meetings', 'الاجتماعات والمحاضر', null], ['notices', 'التعاميم والإشعارات', null], ['leaves', 'الإجازات', ['leaves_own', 'leaves_manage']], ['ops', 'البلاغات والصيانة', ['ops_report', 'ops_manage']], ['surveys', 'الاستبيانات والرضا', ['surveys']], ['spend', 'طلبات الصرف', ['spend_request', 'spend_approve', 'expenses']], ['expenses', 'المصروفات', ['expenses']], ['members', 'المشتركات', ['members']],
   ['users', 'المستخدمون', ['users']], ['log', 'سجل النشاط', ['log']], ['settings', 'الإعدادات والمزامنة', ['settings']]
 ];
 const allowed = () => VIEWS.filter(v => !v[2] || v[2].some(p => ME.perms.includes(p)));
-const ICON = {meetings: 'users-group', notices: 'speakerphone', today: 'sun', dashboard: 'chart-bar', goals: 'target-arrow', shift: 'cash', review: 'checks', bank: 'building-bank', attendance: 'clock-hour-4', pt: 'barbell', classes: 'qrcode', class_stats: 'chart-dots', dues: 'coins', payroll: 'report-money', employees: 'id-badge-2', profile: 'user-circle', leaves: 'calendar-off', ops: 'tool', expenses: 'receipt', spend: 'file-invoice', schedule: 'calendar-week', evals: 'award', surveys: 'mood-smile', members: 'users-group', users: 'user-cog', log: 'history', settings: 'settings'};
-const GROUPS = [['', ['today']], ['الإدارة والأهداف', ['goals', 'dashboard']], ['التشغيل اليومي', ['shift', 'review', 'ops', 'surveys', 'members']], ['التدريب والكلاسات', ['classes', 'schedule', 'class_stats', 'pt']], ['الموظفات', ['profile', 'notices', 'meetings', 'leaves', 'attendance', 'employees', 'evals']], ['المالية', ['spend', 'bank', 'expenses', 'payroll', 'dues']], ['النظام', ['users', 'log', 'settings']]];
-const BPRI = ['classes', 'shift', 'goals', 'review', 'ops', 'leaves', 'pt', 'profile', 'dashboard'];
-const BADGE = {}, SHORT = {meetings: 'الاجتماعات', notices: 'التعاميم', today: 'اليوم', shift: 'الوردية', classes: 'الكلاسات', goals: 'الأهداف', review: 'المطابقة', ops: 'البلاغات', leaves: 'الإجازات', pt: 'التدريب', profile: 'ملفي', dashboard: 'اللوحة', spend: 'الصرف', schedule: 'الجدول', surveys: 'الرضا', evals: 'التقييم'};
+const ICON = {hr: 'briefcase', meetings: 'users-group', notices: 'speakerphone', today: 'sun', dashboard: 'chart-bar', goals: 'target-arrow', shift: 'cash', review: 'checks', bank: 'building-bank', attendance: 'clock-hour-4', pt: 'barbell', classes: 'qrcode', class_stats: 'chart-dots', dues: 'coins', payroll: 'report-money', employees: 'id-badge-2', profile: 'user-circle', leaves: 'calendar-off', ops: 'tool', expenses: 'receipt', spend: 'file-invoice', schedule: 'calendar-week', evals: 'award', surveys: 'mood-smile', members: 'users-group', users: 'user-cog', log: 'history', settings: 'settings'};
+const GROUPS = [['', ['today']], ['الإدارة والأهداف', ['goals', 'dashboard']], ['التشغيل اليومي', ['shift', 'review', 'ops', 'surveys', 'members']], ['التدريب والكلاسات', ['classes', 'schedule', 'class_stats', 'pt']], ['الموظفات', ['hr', 'profile', 'notices', 'meetings', 'leaves', 'attendance', 'employees', 'evals']], ['المالية', ['spend', 'bank', 'expenses', 'payroll', 'dues']], ['النظام', ['users', 'log', 'settings']]];
+const BPRI = ['classes', 'shift', 'goals', 'review', 'hr', 'ops', 'leaves', 'pt', 'profile', 'dashboard'];
+const BADGE = {}, SHORT = {hr: 'الموارد', meetings: 'الاجتماعات', notices: 'التعاميم', today: 'اليوم', shift: 'الوردية', classes: 'الكلاسات', goals: 'الأهداف', review: 'المطابقة', ops: 'البلاغات', leaves: 'الإجازات', pt: 'التدريب', profile: 'ملفي', dashboard: 'اللوحة', spend: 'الصرف', schedule: 'الجدول', surveys: 'الرضا', evals: 'التقييم'};
 const navItem = v => `<a data-v="${v[0]}"><i class="ti ti-${ICON[v[0]] || 'point'}" aria-hidden="true"></i><span>${v[1]}</span>${BADGE[v[0]] ? `<span class="bdg">${BADGE[v[0]]}</span>` : ''}</a>`;
 function renderNav() {
   const list = allowed(), byId = Object.fromEntries(list.map(v => [v[0], v])), seen = new Set();
@@ -465,7 +466,7 @@ function arDate(iso) { const [y, m, d] = iso.split('-').map(Number), dt = new Da
 const page = html => { $('#main').innerHTML = html + '<div class="foot">تم التطوير من قبل Majed Aboalkher</div>'; };
 const monthSel = (id, months, sel) => `<label>الشهر<select id="${id}">${months.map(m => `<option value="${m}"${m === sel ? ' selected' : ''}>${mlab(m)}</option>`).join('')}</select></label>`;
 const syncLine = s => s && s.at ? `<span class="note">آخر سحب: ${esc(s.at.replace('T', ' ').slice(0, 16))}${s.ok === false ? ' — <span class="neg">' + esc(s.msg) + '</span>' : ''}</span>` : '<span class="note">لم يتم السحب بعد</span>';
-function modal(html, onReady) { $('#modalRoot').innerHTML = `<div class="modal"><div>${html}</div></div>`; const m = $('#modalRoot .modal'); m.addEventListener('click', e => { if (e.target === m) closeModal(); }); onReady && onReady(m); }
+function modal(html, onReady) { $('#modalRoot').innerHTML = `<div class="modal"><div>${html}</div></div>`; const m = $('#modalRoot .modal'); m.addEventListener('click', e => { if (e.target === m) closeModal(); }); m.querySelectorAll('[data-x]').forEach(b => b.addEventListener('click', closeModal)); onReady && onReady(m); }
 const closeModal = () => $('#modalRoot').innerHTML = '';
 
 /* ================= لوحة التحكم ================= */
@@ -1077,7 +1078,7 @@ V.payroll = async (ym) => {
       res.forEach((g, i) => { if (g.ok) { rows[i].gosi = g.emp; n++; er += g.employer; } else miss.push(rows[i].name + ': ' + g.note); });
       render(); modal('<h2 style="margin-top:0">التأمينات الاجتماعية</h2><p>انحسب الخصم لـ ' + n + ' موظفة. حصة المنشأة (ما تنخصم من الراتب): <b>' + fmt(er, 2) + ' ريال</b>.</p>'
         + (miss.length ? '<div class="alert a">ما انحسب لـ ' + miss.length + ':<br>' + miss.map(esc).join('<br>') + '</div>' : '')
-        + '<p class="note">النسب: القديم 9.75% على الموظفة، والجديد يزيد 0.5% كل يوليو (تتعدل من الإعدادات). تأكد منها من بوابة التأمينات. الأرقام دخلت في عمود «التأمينات»، اضغط «حفظ» عشان تنحفظ.</p><button class="btn" onclick="closeModal()">تمام</button>');
+        + '<p class="note">النسب: القديم 9.75% على الموظفة، والجديد يزيد 0.5% كل يوليو (تتعدل من الإعدادات). تأكد منها من بوابة التأمينات. الأرقام دخلت في عمود «التأمينات»، اضغط «حفظ» عشان تنحفظ.</p><button class="btn" data-x>تمام</button>');
     }).catch(fail));
     $('#pAdd') && $('#pAdd').addEventListener('click', () => { rows.push({name: '', job: '', block: +$('#pBlk').value, basic: 0, classes: 0, comm: 0, days: 30, hours: 8, otHours: 0, otherDues: 0, housing: 0, absH: 0, gosi: 0, otherDed: 0, grossOverride: '', dailyOverride: '', notes: ''}); render(); });
     $$('#pBody [data-tr]').forEach(el => el.addEventListener('change', () => call('payroll_transfer', {ym: d.ym, name: el.dataset.tr, done: el.checked}).then(t => { d.transfers = t; render(); }).catch(fail)));
@@ -1132,23 +1133,108 @@ V.employees = async (dept) => {
   $$('[data-edel]').forEach(b => b.addEventListener('click', () => empView(b.dataset.edel, true).then(() => { const x = $('#eDel'); if (x) x.click(); })));
   $('#eAdd').addEventListener('click', () => empForm({active: true, dept: DEPTS.includes(cur) ? cur : ''}, true));
   $('#eSync').addEventListener('click', e => { e.target.disabled = true; e.target.textContent = 'جاري السحب…'; call('emp_sync').then(r => { toast('تم: ' + r.parsed + ' ملف، تحديث ' + r.filled); V.employees(); }).catch(er => { fail(er); e.target.disabled = false; }); });
-  $('#eFromPay').addEventListener('click', () => { if (!confirm('إضافة ملف لكل اسم في آخر مسير رواتب ما له ملف؟')) return; call('emp_from_payroll', {}).then(r => { modal('<h2 style="margin-top:0">من مسير ' + mlab(r.ym) + '</h2>' + (r.added.length ? '<p>انضاف ' + r.added.length + ' ملف:</p><p>' + r.added.map(esc).join('، ') + '</p>' : '<p>كل اللي في المسير لهم ملفات.</p>') + '<button class="btn" onclick="closeModal()">تمام</button>'); V.employees(); }).catch(fail); });
+  $('#eFromPay').addEventListener('click', () => { if (!confirm('إضافة ملف لكل اسم في آخر مسير رواتب ما له ملف؟')) return; call('emp_from_payroll', {}).then(r => { modal('<h2 style="margin-top:0">من مسير ' + mlab(r.ym) + '</h2>' + (r.added.length ? '<p>انضاف ' + r.added.length + ' ملف:</p><p>' + r.added.map(esc).join('، ') + '</p>' : '<p>كل اللي في المسير لهم ملفات.</p>') + '<button class="btn" data-x>تمام</button>'); V.employees(); }).catch(fail); });
   if ($('#eDepts')) $('#eDepts').addEventListener('click', () => { if (!confirm('توزيع الموظفين على الأقسام حسب قائمتك (الاستقبال، التدريب، النظافة، الكافي، الأمن والسائق، الإدارة)؟')) return;
     call('employees_assign_depts').then(r => { modal('<h2 style="margin-top:0">توزيع الأقسام</h2><p>انوزّع ' + r.set.length + ' موظف.</p>'
       + (r.unmatched.length ? '<div class="alert a">ما لقيت ملف لهالأسماء: ' + r.unmatched.map(esc).join('، ') + '. أضفها بزر «+ موظف» أو «إضافة الناقصين من المسير».</div>' : '')
-      + (r.noDept.length ? '<p class="note">بدون قسم: ' + r.noDept.map(esc).join('، ') + '. افتح ملفها واختر القسم.</p>' : '') + '<button class="btn" onclick="closeModal()">تمام</button>'); V.employees(); }).catch(fail); });
+      + (r.noDept.length ? '<p class="note">بدون قسم: ' + r.noDept.map(esc).join('، ') + '. افتح ملفها واختر القسم.</p>' : '') + '<button class="btn" data-x>تمام</button>'); V.employees(); }).catch(fail); });
 };
+/* ================= الموارد البشرية ================= */
+const HRST = {pending: 'a', approved: 'ok', rejected: 'w', cancelled: 'm'};
+const hrTag = r => '<span class="tag ' + (HRST[r.status] || '') + '">' + esc(r.statusName) + '</span>';
+const LVST = {pending: ['a', 'بانتظار الموافقة'], approved: ['ok', 'مقبولة'], rejected: ['w', 'مرفوضة'], cancelled: ['m', 'ملغية']};
+const has = id => allowed().some(v => v[0] === id);
+V.hr = async () => {
+  const d = await call('hr_home');
+  const svc = (id, icon, title, sub, badge) => '<button class="svc" data-svc="' + id + '"><span class="ic"><i class="ti ti-' + icon + '" aria-hidden="true"></i></span><b>' + title + '</b><small>' + sub + '</small>' + (badge ? '<em>' + badge + '</em>' : '') + '</button>';
+  let h = '<div class="top"><div><h1>الموارد البشرية</h1><p class="lede">كل طلباتك وخدماتك الوظيفية في مكان واحد. والإدارة ترد على الطلبات من نفس الصفحة.</p></div></div>';
+  if (d.linked) {
+    const b = d.balance, pendL = d.leaves.filter(l => l.status === 'pending').length, pendR = d.mine.filter(r => r.status === 'pending').length;
+    h += '<div class="hrme"><div><b>' + esc(d.me.name) + '</b><span>' + esc([d.me.job, d.me.dept].filter(Boolean).join(' · ') || 'موظفة') + '</span>' + (d.me.startDate ? '<span>تاريخ المباشرة ' + d.me.startDate + '</span>' : '') + '</div>'
+      + '<div class="hrbal"><small>رصيد الإجازات ' + d.year + '</small><b>' + fmt(b.available, b.available % 1 ? 1 : 0) + '</b><small>يوم</small></div></div>'
+      + '<h2>الخدمة الذاتية</h2><div class="svcs">'
+      + svc('leave', 'calendar-plus', 'طلب إجازة', 'اعتيادية، مرضية، اضطرارية وغيرها')
+      + svc('cancel', 'calendar-x', 'إلغاء طلب إجازة', 'قبل ما ينرد عليه', pendL ? pendL + ' معلّق' : '')
+      + svc('balance', 'calendar-stats', 'رصيد الاستحقاق', 'المتاح والمأخوذ والمرحّل')
+      + svc('advance', 'cash-banknote', 'طلب سلفة', 'تنخصم من الراتب على أقساط')
+      + svc('letter', 'file-certificate', 'خطاب تعريف', 'لجهة حكومية أو بنك أو غيره')
+      + svc('log', 'list-details', 'سجل طلباتي', 'كل طلباتك وحالتها', pendR ? pendR + ' بانتظار الرد' : '')
+      + (has('profile') ? svc('go:profile', 'user-circle', 'ملفي وبياناتي', 'بياناتي ومستنداتي وتقييماتي') : '')
+      + svc('go:notices', 'speakerphone', 'التعاميم والإنذارات', 'اللي وصلني من الإدارة')
+      + svc('go:meetings', 'users-group', 'الاجتماعات والمحاضر', 'المحاضر اللي تحتاج اعتمادي')
+      + '</div>';
+  } else h += '<div class="alert a">' + (d.owner ? 'حساب المالك ما له ملف موظفة، فالخدمة الذاتية للموظفات. تحت تلقى إدارة الموارد البشرية.' : 'حسابك غير مربوط بملف موظفة. اطلبي من الإدارة ربطه عشان تقدرين تقدّمين طلباتك.') + '</div>';
+  const admin = [['employees', 'id-badge-2', 'شؤون الموظفين', 'الملفات والأقسام والعقود والمستندات'], ['attendance', 'clock-hour-4', 'الحضور والانصراف', 'البصمات والتأخير والغياب'], ['leaves', 'calendar-off', 'الإجازات والأرصدة', 'الموافقات والاستحقاق والمرحّل'],
+    ['payroll', 'report-money', 'الرواتب والتأمينات', 'المسيرات وخصم التأمينات'], ['evals', 'award', 'تقييم الأداء', 'الشهري والربعي والموظفة المميزة'], ['notices', 'speakerphone', 'الانضباط والتواصل', 'التعاميم والإشعارات والإنذارات'], ['meetings', 'users-group', 'الاجتماعات والمحاضر', 'المحاضر واعتمادها']]
+    .filter(([id]) => has(id) && (id !== 'leaves' || ME.perms.includes('leaves_manage')) && (id !== 'notices' || ME.perms.includes('notices')) && (id !== 'meetings' || ME.perms.includes('meetings_approve')));
+  if (d.canManage || admin.length) {
+    h += '<h2>إدارة الموارد البشرية</h2>';
+    if (d.canManage) h += '<div class="panel"><h3 style="margin-top:0">طلبات الموظفات (' + d.pending.length + ')</h3>' + (d.pending.length ? '<div class="scroll"><table><thead><tr><th class="n">#</th><th>الموظفة</th><th>الطلب</th><th>التفاصيل</th><th>التاريخ</th><th></th></tr></thead><tbody>'
+      + d.pending.map(r => '<tr><td class="n">' + r.no + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.typeName) + '</td><td>' + hrDetail(r) + '</td><td class="ltr">' + r.createdAt + '</td><td style="white-space:nowrap"><button class="btn sm" data-hra="' + r.id + '">قبول</button> <button class="btn ghost sm" data-hrr="' + r.id + '">رفض</button></td></tr>').join('')
+      + '</tbody></table></div>' : '<p class="note">ما فيه طلبات بانتظار الرد.</p>')
+      + (d.recent.length ? '<details style="margin-top:8px"><summary>آخر الطلبات اللي انرد عليها (' + d.recent.length + ')</summary><div class="scroll"><table><tbody>' + d.recent.map(r => '<tr><td class="n">' + r.no + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.typeName) + '</td><td>' + hrDetail(r) + '</td><td>' + hrTag(r) + (r.note ? '<br><span class="note">' + esc(r.note) + '</span>' : '') + '</td><td>' + (r.type === 'letter' && r.status === 'approved' ? '<button class="btn ghost sm" data-hrp="' + r.id + '">طباعة</button>' : '') + '</td></tr>').join('') + '</tbody></table></div></details>' : '') + '</div>';
+    if (admin.length) h += '<div class="svcs">' + admin.map(([id, ic, t, sub]) => svc('go:' + id, ic, t, sub)).join('') + '</div>';
+  }
+  page(h);
+  $$('[data-svc]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.svc; if (k.indexOf('go:') === 0) return go(k.slice(3)); hrOpen(k, d); }));
+  $$('[data-hra]').forEach(b => b.addEventListener('click', () => call('hr_decide', {id: b.dataset.hra, approve: true}).then(() => { toast('انقبل الطلب ووصل الموظفة إشعار'); V.hr(); }).catch(fail)));
+  $$('[data-hrr]').forEach(b => b.addEventListener('click', () => { const note = prompt('سبب الرفض؟'); if (note) call('hr_decide', {id: b.dataset.hrr, approve: false, note}).then(() => { toast('انرفض الطلب'); V.hr(); }).catch(fail); }));
+  $$('[data-hrp]').forEach(b => b.addEventListener('click', () => hrPrint(b.dataset.hrp)));
+};
+const hrDetail = r => r.type === 'advance' ? fmt(r.amount) + ' ريال على ' + r.months + (r.months === 1 ? ' شهر' : ' شهور') + (r.reason ? '<br><span class="note">' + esc(r.reason) + '</span>' : '') : 'إلى: ' + esc(r.to) + (r.withSalary ? ' · مع الراتب' : '') + (r.letterNo ? '<br><span class="note">رقم ' + esc(r.letterNo) + '</span>' : '');
+function hrOpen(k, d) {
+  const back = () => { closeModal(); V.hr(); };
+  if (k === 'leave') return go('leaves');
+  if (k === 'balance') { const b = d.balance; return modal('<h2 style="margin-top:0">رصيد الاستحقاق ' + d.year + '</h2><div class="kpis"><div class="kpi lead"><small>المتاح</small><b>' + fmt(b.available, b.available % 1 ? 1 : 0) + ' يوم</b></div><div class="kpi"><small>استحقاق السنة</small><b>' + fmt(b.entitlement, b.entitlement % 1 ? 1 : 0) + '</b></div><div class="kpi"><small>المأخوذ</small><b>' + b.used + '</b></div><div class="kpi"><small>بانتظار الموافقة</small><b>' + (b.pending || 0) + '</b></div></div>'
+    + (b.opening ? '<p>مرحّل من قبل: <b>' + b.opening + '</b> يوم' + (b.openingNote ? ' (' + esc(b.openingNote) + ')' : '') + '</p>' : '') + (b.years != null ? '<p class="note">سنوات الخدمة: ' + b.years + '. الاستحقاق يزيد بعد 5 سنوات.</p>' : '<p class="note">تاريخ مباشرتك مو مسجل في ملفك، فالاستحقاق محسوب كامل.</p>')
+    + '<div class="row"><button class="btn ghost" data-x>إغلاق</button></div>'); }
+  if (k === 'cancel') { const pend = d.leaves.filter(l => l.status === 'pending'); return modal('<h2 style="margin-top:0">إلغاء طلب إجازة</h2>' + (pend.length ? '<table><tbody>' + pend.map(l => '<tr><td>' + esc(l.typeName || '') + '</td><td class="ltr">' + l.from + ' ← ' + l.to + '</td><td>' + l.days + ' يوم</td><td><button class="btn ghost sm" data-lc="' + l.id + '">إلغاء الطلب</button></td></tr>').join('') + '</tbody></table>' : '<p class="note">ما عندك طلبات إجازة معلّقة. الإجازة بعد الموافقة تلغيها الإدارة.</p>') + '<div class="row" style="margin-top:12px"><button class="btn ghost" data-x>إغلاق</button></div>', () => {
+    $$('[data-lc]').forEach(b => b.onclick = () => { if (confirm('تلغين طلب الإجازة؟')) call('leave_cancel', {id: b.dataset.lc}).then(() => { toast('انلغى الطلب'); back(); }).catch(fail); }); }); }
+  if (k === 'advance') return modal('<h2 style="margin-top:0">طلب سلفة</h2><p class="note">السلفة ما تزيد عن راتبك الأساسي، وتنخصم من الراتب على أقساط (من شهر إلى 6 شهور). توصل للإدارة وتردّ عليك هنا وعلى الإيميل.</p>'
+    + '<div class="split"><label>المبلغ (ريال)<input type="number" id="hA" min="100" step="50"></label><label>السداد على<select id="hM">' + [1, 2, 3, 4, 5, 6].map(n => '<option value="' + n + '">' + n + (n === 1 ? ' شهر' : ' شهور') + '</option>').join('') + '</select></label></div>'
+    + '<label style="display:block;margin-top:8px">السبب<textarea id="hR" rows="2" style="width:100%;box-sizing:border-box"></textarea></label><p class="note" id="hI"></p><div class="row" style="margin-top:12px"><button class="btn" id="hGo">إرسال الطلب</button><button class="btn ghost" data-x>إلغاء</button></div>', () => {
+    const upd = () => { const a = +$('#hA').value || 0, m = +$('#hM').value; $('#hI').textContent = a ? 'القسط الشهري تقريبًا ' + fmt(Math.ceil(a / m)) + ' ريال' : ''; }; $('#hA').oninput = upd; $('#hM').onchange = upd;
+    $('#hGo').onclick = () => call('hr_request', {type: 'advance', amount: $('#hA').value, months: $('#hM').value, reason: $('#hR').value}).then(() => { toast('انرسل طلب السلفة للإدارة'); back(); }).catch(fail); });
+  if (k === 'letter') return modal('<h2 style="margin-top:0">خطاب تعريف</h2><p class="note">بعد ما تعتمده الإدارة، تطبعينه من «سجل طلباتي» برقم وتاريخ.</p>'
+    + '<label style="display:block">الجهة اللي بيروح لها الخطاب<input id="hT" placeholder="مثال: إلى من يهمه الأمر، أو اسم البنك" style="width:100%;box-sizing:border-box"></label>'
+    + '<label class="inline" style="margin-top:10px"><input type="checkbox" id="hS"> أبغى الراتب الأساسي يُذكر في الخطاب</label>'
+    + '<label style="display:block;margin-top:8px">ملاحظة (اختياري)<textarea id="hR" rows="2" style="width:100%;box-sizing:border-box"></textarea></label><div class="row" style="margin-top:12px"><button class="btn" id="hGo">إرسال الطلب</button><button class="btn ghost" data-x>إلغاء</button></div>', () => {
+    $('#hGo').onclick = () => call('hr_request', {type: 'letter', to: $('#hT').value, withSalary: $('#hS').checked, reason: $('#hR').value}).then(() => { toast('انرسل طلب الخطاب للإدارة'); back(); }).catch(fail); });
+  if (k === 'log') {
+    const rows = d.mine.map(r => ({d: r.createdAt, h: '<tr><td>' + esc(r.typeName) + ' <span class="note">#' + r.no + '</span></td><td>' + hrDetail(r) + '</td><td class="ltr">' + r.createdAt + '</td><td>' + hrTag(r) + (r.note ? '<br><span class="note">' + esc(r.note) + '</span>' : '') + '</td><td style="white-space:nowrap">' + (r.status === 'pending' ? '<button class="btn ghost sm" data-hc="' + r.id + '">إلغاء</button>' : '') + (r.type === 'letter' && r.status === 'approved' ? '<button class="btn sm" data-hrp="' + r.id + '">طباعة الخطاب</button>' : '') + '</td></tr>'}))
+      .concat(d.leaves.map(l => ({d: l.from, h: '<tr><td>إجازة: ' + esc(l.typeName || '') + '</td><td class="ltr">' + l.from + ' ← ' + l.to + ' (' + l.days + ' يوم)</td><td class="ltr">' + esc(String(l.createdAt || '').slice(0, 10)) + '</td><td><span class="tag ' + (LVST[l.status] || ['', ''])[0] + '">' + (LVST[l.status] || ['', l.status])[1] + '</span>' + (l.note ? '<br><span class="note">' + esc(l.note) + '</span>' : '') + '</td><td></td></tr>'})))
+      .sort((a, b) => (a.d < b.d ? 1 : -1));
+    return modal('<h2 style="margin-top:0">سجل طلباتي</h2>' + (rows.length ? '<div class="scroll"><table><thead><tr><th>الطلب</th><th>التفاصيل</th><th>التاريخ</th><th>الحالة</th><th></th></tr></thead><tbody>' + rows.map(x => x.h).join('') + '</tbody></table></div>' : '<p class="note">ما قدّمتي أي طلب للحين.</p>') + '<div class="row" style="margin-top:12px"><button class="btn ghost" data-x>إغلاق</button></div>', () => {
+      $$('[data-hc]').forEach(b => b.onclick = () => { if (confirm('تلغين الطلب؟')) call('hr_cancel', {id: b.dataset.hc}).then(() => { toast('انلغى الطلب'); back(); }).catch(fail); });
+      $$('[data-hrp]').forEach(b => b.onclick = () => hrPrint(b.dataset.hrp)); });
+  }
+}
+function hrPrint(id) {
+  call('hr_letter', {id}).then(L => {
+    const w = window.open('', '_blank'); if (!w) return toast('اسمح للمتصفح يفتح نافذة الطباعة', true);
+    const line = (k, v) => v ? '<tr><td>' + k + '</td><td><b>' + esc(v) + '</b></td></tr>' : '';
+    w.document.write('<html dir="rtl"><head><title>خطاب تعريف ' + esc(L.no) + '</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:50px 60px;color:#17231a;line-height:2}h1{text-align:center;color:#1f6e30;margin:0 0 4px}.hd{display:flex;justify-content:space-between;border-bottom:3px double #c8a96a;padding-bottom:10px;margin-bottom:28px}table td{padding:2px 12px 2px 0}.sig{margin-top:60px;display:flex;justify-content:space-between}.ft{margin-top:80px;font-size:12px;color:#777;text-align:center;border-top:1px solid #eee;padding-top:8px}</style></head><body>'
+      + '<div class="hd"><div><b>نادي ستون دقيقة الرياضي</b><br>المدينة المنورة</div><div>الرقم: ' + esc(L.no) + '<br>التاريخ: ' + esc(L.date) + '</div></div>'
+      + '<h1>خطاب تعريف</h1><p>إلى: <b>' + esc(L.to) + '</b></p><p>السلام عليكم ورحمة الله وبركاته،</p>'
+      + '<p>يشهد نادي ستون دقيقة الرياضي بأن الموضحة بياناتها أدناه تعمل لدينا، وما زالت على رأس العمل حتى تاريخه:</p><table>'
+      + line('الاسم', L.name) + line('الجنسية', L.nationality) + line('رقم الهوية / الإقامة', L.nationalId) + line('الوظيفة', L.job) + line('تاريخ المباشرة', L.startDate) + (L.basic != null ? line('الراتب الأساسي', fmt(L.basic) + ' ريال') : '')
+      + '</table><p>وقد أُعطيت هذا الخطاب بناءً على طلبها، دون أدنى مسؤولية على النادي.</p>'
+      + '<div class="sig"><div>الختم</div><div>الإدارة<br><br>....................</div></div><div class="ft">نادي ستون دقيقة الرياضي · المدينة المنورة</div></body></html>');
+    w.document.close(); setTimeout(() => w.print(), 400);
+  }).catch(fail);
+}
+
 /* ================= الاجتماعات والمحاضر ================= */
-const MST = {scheduled: ['m', 'يحتاج محضر'], review: ['w', 'بانتظار الحضور'], mgmt: ['w', 'بانتظار الإدارة'], approved: ['ok', 'معتمد']};
+const MST = {scheduled: ['m', 'يحتاج محضر'], review: ['w', 'بانتظار الحضور'], ready: ['a', 'جاهز للإرسال للإدارة'], mgmt: ['w', 'بانتظار الإدارة'], approved: ['ok', 'معتمد']};
 const mTag = st => '<span class="tag ' + (MST[st] || ['', st])[0] + '">' + (MST[st] || ['', st])[1] + '</span>';
 V.meetings = async () => {
   const d = await call('meetings_list');
-  const myTurn = m => (m.status === 'review' && m.attendees.some(a => a.id === d.me && a.st !== 'ok')) || (m.status === 'mgmt' && d.canApprove && (d.owner || m.organizerId !== d.me)) || (m.status === 'scheduled' && m.organizerId === d.me && m.date <= d.today);
+  const myTurn = m => (m.status === 'review' && m.attendees.some(a => a.id === d.me && a.st !== 'ok')) || (m.status === 'mgmt' && d.canApprove && (d.owner || m.organizerId !== d.me)) || (m.status === 'scheduled' && m.organizerId === d.me && m.date <= d.today) || (m.status === 'ready' && (m.organizerId === d.me || d.owner));
   const act = d.list.filter(myTurn);
-  page('<div class="top"><div><h1>الاجتماعات والمحاضر</h1><p class="lede">كل اجتماع لازم له محضر بعد ما ينتهي: المنظمة تكتب وش صار وتختار الحضور ← كل حاضرة تعتمد المحضر أو تعترض ← يوصل للإدارة العليا وتعتمده.</p></div>'
+  page('<div class="top"><div><h1>الاجتماعات والمحاضر</h1><p class="lede">كل اجتماع لازم له محضر بعد ما ينتهي: المنظمة تكتب وش صار وتختار الحضور ← كل حاضرة تعتمد المحضر أو تعترض ← بعد ما يعتمده الكل، المنظمة ترسله للإدارة (يوصل لهم إيميل ونسخة هنا) ← الإدارة تعتمده وتوصل نسخة للكل.</p></div>'
     + (d.canCreate ? '<button class="btn" id="mNew">+ اجتماع جديد</button>' : '') + '</div>'
     + '<div class="kpis"><div class="kpi ' + (act.length ? 'bad' : 'lead') + '"><small>يحتاج إجراء منك</small><b>' + act.length + '</b></div><div class="kpi"><small>يحتاج محضر</small><b>' + d.list.filter(m => m.status === 'scheduled' && m.date <= d.today).length + '</b></div>'
-    + '<div class="kpi"><small>بانتظار الاعتماد</small><b>' + d.list.filter(m => m.status === 'review' || m.status === 'mgmt').length + '</b></div><div class="kpi"><small>معتمد</small><b>' + d.list.filter(m => m.status === 'approved').length + '</b></div></div>'
+    + '<div class="kpi"><small>بانتظار الاعتماد</small><b>' + d.list.filter(m => m.status === 'review' || m.status === 'ready' || m.status === 'mgmt').length + '</b></div><div class="kpi"><small>معتمد</small><b>' + d.list.filter(m => m.status === 'approved').length + '</b></div></div>'
     + '<div class="scroll panel"><table><thead><tr><th class="n">#</th><th>الاجتماع</th><th>التاريخ</th><th>المنظمة</th><th>اعتماد الحضور</th><th>الحالة</th><th></th></tr></thead><tbody>'
     + (d.list.map(m => '<tr data-mrow="' + m.id + '" style="cursor:pointer' + (myTurn(m) ? ';background:#fff8e6' : '') + '"><td class="n">' + m.no + '</td><td><b>' + esc(m.title) + '</b><br><span class="note">' + esc(m.kindName) + (m.place ? ' · ' + esc(m.place) : '') + '</span></td><td class="ltr" style="white-space:nowrap">' + m.date + (m.time ? '<br>' + m.time : '') + '</td><td>' + esc(m.organizer) + '</td>'
       + '<td>' + m.attendees.filter(a => a.st === 'ok').length + ' من ' + m.attendees.length + '</td><td>' + mTag(m.status) + (m.returnNote && m.status === 'scheduled' ? '<br><span class="note">راجع: ' + esc(m.returnNote) + '</span>' : '') + '</td><td><button class="btn ' + (myTurn(m) ? '' : 'ghost ') + 'sm" data-mo="' + m.id + '">' + (myTurn(m) ? 'افتح' : 'عرض') + '</button></td></tr>').join('') || '<tr><td colspan="7" class="note">ما فيه اجتماعات للحين.</td></tr>')
@@ -1189,11 +1275,12 @@ function meetView(d, m) {
     + (m.status === 'approved' ? '<div class="alert ok">اعتمدته الإدارة: ' + esc(m.mgmtBy) + ' ' + esc(m.mgmtAt) + (m.mgmtNote ? ' · ' + esc(m.mgmtNote) : '') + '</div>' : '')
     + (canSign || canDecide ? '<label style="display:block;margin-top:10px">ملاحظة ' + (canSign ? '(لازمة لو تعترضين)' : '(لازمة لو ترجعه)') + '<textarea id="mvN" rows="2" style="width:100%;box-sizing:border-box"></textarea></label>' : '')
     + '<div class="row" style="margin-top:12px">' + (canSign ? '<button class="btn" id="mvOk">أعتمد المحضر</button><button class="btn ghost" id="mvObj">عندي ملاحظة (اعتراض)</button>' : '')
-    + (canDecide ? '<button class="btn" id="mvAp">اعتماد الإدارة العليا</button><button class="btn ghost" id="mvRet">إرجاع للمنظمة</button>' : '') + '<button class="btn ghost" id="mvPr">طباعة</button><button class="btn ghost" id="mvNo">إغلاق</button></div>', () => {
+    + (m.status === 'ready' && isOrg ? '<div class="alert ok">كل الحضور اعتمدوا المحضر. أرسله للإدارة العليا عشان تعتمده، ويوصلهم إيميل بنسخة منه.</div><button class="btn" id="mvMg">إرسال للإدارة</button>' : '') + (canDecide ? '<button class="btn" id="mvAp">اعتماد الإدارة العليا</button><button class="btn ghost" id="mvRet">إرجاع للمنظمة</button>' : '') + '<button class="btn ghost" id="mvPr">طباعة</button><button class="btn ghost" id="mvNo">إغلاق</button></div>', () => {
     $('#mvNo').onclick = closeModal; $('#mvPr').onclick = () => window.print();
     $$('[data-mfor]').forEach(b => b.onclick = () => { if (confirm('تأكيد إنها قرأت المحضر ووافقت عليه حضوريًا؟')) call('meeting_sign', {id: m.id, ok: true, forId: b.dataset.mfor}).then(() => { closeModal(); toast('تم تسجيل اعتمادها'); V.meetings(); }).catch(fail); });
     const done = msg => () => { closeModal(); toast(msg); V.meetings(); };
     if ($('#mvOk')) { $('#mvOk').onclick = () => call('meeting_sign', {id: m.id, ok: true, note: $('#mvN').value}).then(done('اعتمدتي المحضر')).catch(fail); $('#mvObj').onclick = () => call('meeting_sign', {id: m.id, ok: false, note: $('#mvN').value}).then(done('رجع المحضر للمنظمة بملاحظتك')).catch(fail); }
+    if ($('#mvMg')) $('#mvMg').onclick = () => call('meeting_to_mgmt', {id: m.id}).then(r => { closeModal(); toast(r && r.mailed ? 'انرسل للإدارة ووصلهم إيميل' : 'انرسل للإدارة'); V.meetings(); }).catch(fail);
     if ($('#mvAp')) { $('#mvAp').onclick = () => call('meeting_decide', {id: m.id, approve: true, note: $('#mvN').value}).then(done('اعتُمد المحضر')).catch(fail); $('#mvRet').onclick = () => call('meeting_decide', {id: m.id, approve: false, note: $('#mvN').value}).then(done('رجع للمنظمة')).catch(fail); }
   });
 }
@@ -1226,7 +1313,7 @@ V.notices = async (tab) => {
   $$('[data-nv]').forEach(b => b.addEventListener('click', () => { const n = d.sent.find(x => x.id === b.dataset.nv);
     modal('<h2 style="margin-top:0">' + nTag(n.kind) + ' ' + esc(n.subject) + '</h2><p style="white-space:pre-wrap">' + esc(n.body) + '</p><table><thead><tr><th>الموظفة</th><th>اطلعت</th><th>الإيميل</th></tr></thead><tbody>'
       + n.recipients.map(r => '<tr><td>' + esc(r.n) + (r.w ? ' <span class="note">(إنذار رقم ' + r.w + ')</span>' : '') + '</td><td>' + (r.a ? '<span class="tag ok">' + esc(r.a.slice(0, 16).replace('T', ' ')) + '</span>' : '<span class="tag">لا</span>') + '</td><td class="note">' + (r.s === 'sent' ? 'انرسل' : r.s === 'no-email' ? 'بدون إيميل' : 'ما انرسل') + '</td></tr>').join('')
-      + '</tbody></table><div class="row" style="margin-top:12px">' + (ME.role === 'owner' && n.recipients.some(r => r.s !== 'sent' && r.s !== 'no-email') ? '<button class="btn ghost" id="nRe">إعادة إرسال الإيميلات</button>' : '') + '<button class="btn ghost" onclick="closeModal()">إغلاق</button></div>', () => {
+      + '</tbody></table><div class="row" style="margin-top:12px">' + (ME.role === 'owner' && n.recipients.some(r => r.s !== 'sent' && r.s !== 'no-email') ? '<button class="btn ghost" id="nRe">إعادة إرسال الإيميلات</button>' : '') + '<button class="btn ghost" data-x>إغلاق</button></div>', () => {
       if ($('#nRe')) $('#nRe').onclick = () => call('notice_resend', {id: n.id}).then(r => { closeModal(); toast('انرسل ' + r.sent); V.notices('sent'); }).catch(fail); }); }));
 };
 V.profile = async () => {
