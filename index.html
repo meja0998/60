@@ -1640,15 +1640,16 @@ async function evMonthly(ym) {
   const d = await call('evals_list', {ym: ym || V.evals._ym}); V.evals._ym = d.ym;
   const st = d.staff.filter(x => x.track !== 'none'), ok = st.filter(x => x.status === 'approved'), pend = st.filter(x => x.status === 'submitted'), pen = st.filter(x => x.penalty);
   const avg = ok.length ? Math.round(ok.reduce((a, x) => a + (x.score || 0), 0) / ok.length) : null;
-  page(evHead('m') + '<div class="top"><div><h1>تقييم الموظفات: ' + mlab(d.ym) + '</h1><p class="lede">الدرجة من 100 = ' + d.weights.num + '% مؤشرات الدور (البوابة تحسب اللي عندها بياناته، والباقي تعبّيه المشرفة) + ' + d.weights.qual + '% تقييم المشرفة. المشرفة ترفع التقييم، والمدير العام يعتمده، والموظفة تشوف تقييمها المعتمد في «ملفي». آخر موعد 10 من الشهر التالي.</p></div><div class="row">' + monthSel('evYm', d.months, d.ym) + '<button class="btn ghost" id="evAddEmp">+ موظفة</button>' + (d.owner ? '<button class="btn ghost" id="evReset">تصفير تقييمات الشهر</button>' : '') + '</div></div>'
+  page(evHead('m') + '<div class="top"><div><h1>تقييم الموظفات: ' + mlab(d.ym) + '</h1><p class="lede">الدرجة من 100 = ' + d.weights.num + '% مؤشرات الدور (البوابة تحسب اللي عندها بياناته، والباقي تعبّيه المشرفة) + ' + d.weights.qual + '% تقييم المشرفة. المشرفة ترفع التقييم، والمدير العام يعتمده، والموظفة تشوف تقييمها المعتمد في «ملفي». آخر موعد 10 من الشهر التالي.</p></div><div class="row">' + monthSel('evYm', d.months, d.ym) + '<button class="btn ghost" id="evX">تحميل Excel</button><button class="btn ghost" id="evAddEmp">+ موظفة</button>' + (d.owner ? '<button class="btn ghost" id="evReset">تصفير التقييمات</button>' : '') + '</div></div>'
     + evPending(d)
     + '<div class="alert ok" style="margin-bottom:10px">وين يطلع التقييم؟ هنا في الجدول (الدرجة والحالة)، وبعد <b>الاعتماد</b> يطلع للموظفة في «ملفي»، ويدخل في التقييم الربعي والموظفة المميزة. افتح أي موظفة من زر «تقييم» أو «عرض» تشوف درجتها وسجل تقييماتها.</div>'
     + '<div class="kpis"><div class="kpi lead"><small>معتمد</small><b>' + ok.length + ' من ' + st.length + '</b></div><div class="kpi ' + (pend.length && d.canApprove ? 'bad' : '') + '"><small>بانتظار الاعتماد</small><b>' + pend.length + '</b></div><div class="kpi"><small>متوسط الدرجات المعتمدة</small><b>' + (avg == null ? '—' : avg) + '</b></div><div class="kpi ' + (pen.length ? 'bad' : '') + '"><small>محرومة من التميز</small><b>' + pen.length + '</b><em>تغيير حصة بدون إشعار</em></div></div>'
     + '<div class="scroll panel"><table><thead><tr><th>الموظفة</th><th>الدور في التقييم</th><th class="n">المؤشرات</th><th class="n">المشرفة</th><th class="n">الدرجة</th><th>الحالة</th><th></th></tr></thead><tbody>'
-    + (d.staff.map(x => '<tr class="' + (x.track === 'none' ? 'off' : '') + '"><td><b>' + esc(x.name) + '</b><br><span class="note">' + esc(x.job) + '</span></td><td>' + esc(x.trackName) + (x.penalty ? ' <span class="tag w">محرومة من التميز</span>' : '') + (x.missing.length && x.status !== 'approved' && x.track !== 'none' ? '<br><span class="note">ناقص: ' + x.missing.length + ' مؤشر</span>' : '') + '</td><td class="n">' + (x.num == null ? '—' : x.num) + '</td><td class="n">' + (x.qual == null ? '—' : x.qual) + '</td><td class="n">' + scoreTag(x.score) + '</td><td>' + (x.track === 'none' ? '' : stTag(x.status)) + '</td>'
+    + (d.staff.map(x => '<tr class="' + (x.track === 'none' ? 'off' : '') + '"><td><b>' + esc(x.name) + '</b>' + (x.thanks.length ? ' <span class="tag">شكر العضوات: ' + x.thanks.length + '</span>' : '') + '<br><span class="note">' + esc(x.job) + '</span></td><td>' + esc(x.trackName) + (x.penalty ? ' <span class="tag w">محرومة من التميز</span>' : '') + (x.missing.length && x.status !== 'approved' && x.track !== 'none' ? '<br><span class="note">ناقص: ' + x.missing.length + ' مؤشر</span>' : '') + '</td><td class="n">' + (x.num == null ? '—' : x.num) + '</td><td class="n">' + (x.qual == null ? '—' : x.qual) + '</td><td class="n">' + scoreTag(x.score) + '</td><td>' + (x.track === 'none' ? '' : stTag(x.status)) + '</td>'
       + '<td><button class="btn sm ' + (x.status === 'submitted' && d.canApprove ? '' : 'ghost') + '" data-ev="' + esc(x.empId) + '">' + (x.status === 'submitted' && d.canApprove ? 'مراجعة واعتماد' : d.canEdit && x.status !== 'approved' && x.track !== 'none' ? 'تقييم' : 'عرض') + '</button></td></tr>').join('') || '<tr><td colspan="7" class="note">ما فيه موظفات في «ملفات الموظفات».</td></tr>') + '</tbody></table></div>'
     + '<p class="note">البوابة تحسب لحالها: امتلاء الحصص وعائداتها وتقييم العضوات وفتح الحصص المجدولة (من الباركود والجدول)، والتدريب الشخصي (من جيماوي)، وفروقات الورديات، وهدف الإيراد، ومتابعة الناقدات خلال 48 ساعة. الأرقام تتثبت وقت الاعتماد.</p>');
   evTabs();
+  $('#evX').addEventListener('click', e => xlsDown(e.currentTarget, 'evals_export', {ym: d.ym}));
   $('#evYm').addEventListener('change', e => evMonthly(e.target.value));
   const evk = b => b.dataset.eva || b.dataset.evr || b.dataset.evd;
   $$('[data-eva]').forEach(b => b.addEventListener('click', () => { const [ym, empId] = evk(b).split('|'); call('eval_decide', {ym, empId, approve: true}).then(() => { toast('اعتُمد. يطلع لها الحين في «ملفي»'); evMonthly(d.ym); }).catch(fail); }));
@@ -1656,8 +1657,9 @@ async function evMonthly(ym) {
   $$('[data-evd]').forEach(b => b.addEventListener('click', () => { const [ym, empId] = evk(b).split('|'); if (!confirm('حذف هذا التقييم نهائيًا؟')) return; call('eval_delete', {ym, empId}).then(() => { toast('انحذف'); evMonthly(d.ym); }).catch(fail); }));
   $$('[data-evp]').forEach(b => b.addEventListener('click', () => { const [ym, id] = b.dataset.evp.split('|'); if (ym === d.ym) { const x = $('[data-ev="' + id + '"]'); if (x) return x.click(); } evMonthly(ym).then(() => { const x = $('[data-ev="' + id + '"]'); if (x) x.click(); }); }));
   $('#evAddEmp').addEventListener('click', () => { if (!ME.perms.includes('employees')) return toast('إضافة موظفة تحتاج صلاحية «ملفات الموظفات»', true); empForm({active: true}); });
-  if ($('#evReset')) $('#evReset').addEventListener('click', () => { if (!confirm('تصفير كل تقييمات ' + mlab(d.ym) + ' والموظفة المميزة لهذا الشهر؟ ما تقدر ترجعها.')) return;
-    call('eval_delete', {ym: d.ym, all: true}).then(r => { toast('انحذف ' + r.deleted + ' تقييم'); evMonthly(d.ym); }).catch(fail); });
+  if ($('#evReset')) $('#evReset').addEventListener('click', () => resetAsk('تصفير تقييم الموظفات',
+    '<label>وش تبغى تصفّر؟<select id="rsS"><option value="m">تقييمات ' + mlab(d.ym) + ' بس</option><option value="all">كل التقييمات من كل الشهور</option></select></label><p class="note">«شهر واحد» يحذف تقييماته والموظفة المميزة فيه. «كل التقييمات» يحذف الشهري والربعي (مع التقييم الذاتي والخطط) والموظفة المميزة. أدوار الموظفات، وتقييمات العضوات للكلاسات، وردود الاستبيانات ما تنحذف من هنا.</p>',
+    ['evals_export', {ym: d.ym}], () => { const all = $('#rsS').value === 'all'; return () => call('eval_delete', all ? {scope: 'everything', confirm: 'تصفير'} : {ym: d.ym, all: true}); }, () => evMonthly(d.ym)));
   $$('[data-ev]').forEach(b => b.addEventListener('click', () => evOpen(d.staff.find(x => x.empId === b.dataset.ev), d)));
   return d;
 }
@@ -1682,6 +1684,7 @@ function evOpen(x, d) {
     + (x.decisionNote ? '<div class="alert a">ملاحظة المعتمد: ' + esc(x.decisionNote) + '</div>' : '')
     + (x.status === 'approved' ? '<p class="note">اعتمده ' + esc(x.approvedBy) + ' ' + esc(x.approvedAt) + '. الأرقام مثبتة وقت الاعتماد.</p>' : x.by ? '<p class="note">آخر تعديل: ' + esc(x.by) + ' ' + esc(x.at.slice(0, 16).replace('T', ' ')) + '</p>' : '')
     + (self ? '<p class="note">هذا تقييمك، يقيّمه ويعتمده غيرك.</p>' : '')
+    + (x.thanks.length ? '<h3>شكر العضوات في الاستبيانات (' + x.thanks.length + ')</h3>' + x.thanks.slice(-20).reverse().map(t => '<div>«' + esc(t.t) + '» <span class="note">' + esc(t.at) + '</span></div>').join('') + '<p class="note">ما يدخل في الدرجة، ويُستخدم للترجيح في «الموظفة المميزة».</p>' : '')
     + '<h3>سجل تقييماتها</h3><div id="evHist" class="note">جاري التحميل…</div>'
     + '<div class="row" style="margin-top:12px">' + (edit ? '<button class="btn ghost" id="evSave">حفظ مسودة</button>' + (d.owner ? '<button class="btn" id="evSA">حفظ واعتماد</button>' : '<button class="btn" id="evSub">رفع للاعتماد</button>') : '')
     + (d.owner && x.status !== 'none' ? '<button class="btn ghost" id="evDel">حذف التقييم</button>' : '')
@@ -1741,6 +1744,7 @@ async function myEvals() {
   const box = document.createElement('div'); box.id = 'myEv';
   box.innerHTML = '<h2>تقييمي' + (d.track ? ' <span class="note">(' + esc(d.track) + ')</span>' : '') + '</h2>'
     + d.wins.map(w => '<div class="alert ok"><i class="ti ti-award" aria-hidden="true"></i> الموظفة المميزة لشهر ' + mlab(w.ym) + ' (' + esc(w.cat) + '). شكرًا لك!</div>').join('')
+    + (d.thanks || []).map(x => '<div class="alert ok"><i class="ti ti-heart" aria-hidden="true"></i> عضوات ذكروك بالشكر في استبيانات ' + mlab(x.ym) + ': ' + x.n + '</div>').join('')
     + (d.self.open ? (d.self.done ? '<div class="alert ok">سلّمتي تقييمك الذاتي لـ' + qlab(d.self.q) + ': ' + d.self.self + ' من 5. تقدرين تعدّلينه لين ' + esc(d.self.dates[1]) + '.</div>' : '')
       + '<div class="panel"><b>التقييم الذاتي: ' + qlab(d.self.q) + '</b><div class="split" style="margin-top:8px"><label>قيّمي أداءك في الربع<select id="sfS"><option value="">—</option>' + [5, 4, 3, 2, 1].map(n => '<option value="' + n + '"' + (d.self.self === n ? ' selected' : '') + '>' + n + ' ' + QUALN[n] + '</option>').join('') + '</select></label><label>هدف واحد للربع الجاي<input id="sfG" value="' + esc(d.self.goal) + '" placeholder="مثال: أرفع امتلاء حصتي إلى 75%"></label></div><button class="btn" id="sfOk" style="margin-top:8px">حفظ</button></div>' : '')
     + (d.list.length ? '<div class="scroll panel"><table><thead><tr><th>الشهر</th><th class="n">الدرجة</th><th class="n">المؤشرات</th><th class="n">المشرفة</th><th>التفاصيل</th></tr></thead><tbody>' + d.list.map(x => '<tr><td>' + mlab(x.ym) + (x.penalty ? '<br><span class="tag w">محرومة من التميز</span>' : '') + '</td><td class="n">' + scoreTag(x.score) + '</td><td class="n">' + (x.num == null ? '—' : x.num) + '</td><td class="n">' + (x.qual == null ? '—' : x.qual) + '</td><td><details><summary>عرض</summary>' + x.kpis.map(k => '<div class="note">' + esc(k.label) + ': ' + (k.v == null ? '—' : fmt(k.v, k.v % 1 ? 2 : 0)) + (k.target != null ? ' من ' + fmt(k.target, k.target % 1 ? 1 : 0) : '') + '</div>').join('') + (x.note ? '<div>' + esc(x.note) + '</div>' : '') + '</details></td></tr>').join('') + '</tbody></table></div>' : '<p class="note">ما فيه تقييم معتمد لك بعد.</p>')
@@ -1802,10 +1806,37 @@ V.schedule = async () => {
 };
 
 /* ================= الاستبيانات والرضا ================= */
+/* تحميل Excel: الخادم يرجّع الأوراق صفوف، والملف ينبني في المتصفح */
+async function xlsDown(btn, action, p) {
+  btn.disabled = true; toast('جاري تجهيز ملف Excel…');
+  try {
+    const [r] = await Promise.all([call(action, p), lib('XLSX')]), wb = XLSX.utils.book_new(), used = {};
+    r.sheets.forEach(s => {
+      const rows = s.rows.map(x => x.map(v => typeof v === 'string' ? v.slice(0, 32000) : v)), ws = XLSX.utils.aoa_to_sheet(rows);
+      ws['!cols'] = rows[0].map((h, i) => ({wch: Math.min(45, Math.max(10, ...rows.slice(0, 200).map(x => String(x[i] == null ? '' : x[i]).length + 2)))}));
+      ws['!autofilter'] = {ref: ws['!ref']};
+      const base = String(s.name).replace(/[\\/?*:[\]']/g, ' ').trim().slice(0, 26) || 'ورقة'; let n = base, k = 2; while (used[n.toLowerCase()]) n = base + ' ' + k++; used[n.toLowerCase()] = 1;
+      XLSX.utils.book_append_sheet(wb, ws, n);
+    });
+    wb.Workbook = {Views: [{RTL: true}]};
+    dlB64({base64: XLSX.write(wb, {bookType: 'xlsx', type: 'base64'}), mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', name: r.name.replace(/[\\/:*?"<>|]/g, ' ') + '.xlsx'});
+    toast('تم تحميل الملف');
+    btn.disabled = false; return true;
+  } catch (e) { fail(e); btn.disabled = false; return false; }
+}
+/* تصفير للمالك: تنزل نسخة Excel أول، وإذا ما نزلت ما ينحذف شي */
+function resetAsk(title, body, backup, del, done) {
+  modal('<h2 style="margin-top:0">' + title + '</h2>' + body + '<div class="alert a">أول ما تضغط، تنزل لك نسخة Excel من البيانات، وبعدها تنحذف من البوابة. <b>الحذف نهائي</b>، وملف Excel للمراجعة والتحليل بس.</div><label>اكتب كلمة «تصفير» للتأكيد<input id="rsW" autocomplete="off"></label><div class="row" style="margin-top:12px"><button class="btn warn" id="rsOk">تحميل نسخة ثم تصفير</button><button class="btn ghost" id="rsNo">رجوع</button></div>', () => {
+    $('#rsNo').onclick = closeModal;
+    $('#rsOk').onclick = async e => { const b = e.currentTarget; if ($('#rsW').value.trim() !== 'تصفير') return toast('اكتب كلمة «تصفير» أول', true);
+      const run = del(); if (!await xlsDown(b, backup[0], backup[1])) return; b.disabled = true;
+      try { const r = await run(); closeModal(); toast('تم التصفير: انحذف ' + r.deleted); done(); } catch (x) { b.disabled = false; fail(x); } };
+  });
+}
 const SV_T = {rating: 'تقييم 1–5', nps: 'توصية 0–10', choice: 'اختيار واحد', multi: 'اختيار متعدد', text: 'نص'};
 V.surveys = async () => {
   const d = await call('surveys_list'), last = d.nps.length ? d.nps[d.nps.length - 1] : null;
-  page(`<div class="top"><div><h1>الاستبيانات ورضا العضوات</h1><p class="lede">كل استبيان له رابط وباركود. العضوة تمسحه وتجاوب من جوالها بدون دخول. أي تقييم توصية من 0 إلى 6 أو تقييم 1–2 (مع رقم الاشتراك) يطلع هنا عشان المشرفة تتصل بالعضوة خلال 48 ساعة. وتقييم الحصص يجي لحاله بعد ما العضوة تسجل حضورها بباركود الكلاس.</p></div></div>
+  page(`<div class="top"><div><h1>الاستبيانات ورضا العضوات</h1><p class="lede">كل استبيان له رابط وباركود. العضوة تمسحه وتجاوب من جوالها بدون دخول. أي تقييم توصية من 0 إلى 6 أو تقييم 1–2 (مع رقم الاشتراك) يطلع هنا عشان المشرفة تتصل بالعضوة خلال 48 ساعة. وتقييم الحصص يجي لحاله بعد ما العضوة تسجل حضورها بباركود الكلاس.</p></div><button class="btn ghost" id="svXall">تحميل الكل Excel</button></div>
   <div class="kpis"><div class="kpi lead"><small>صافي التوصية NPS ${last ? '(' + mlab(last.ym) + ')' : ''}</small><b>${last && last.nps != null ? last.nps : '—'}</b><em>${last ? last.n + ' رد · الهدف 50+' : 'ما فيه ردود بعد'}</em></div>
   <div class="kpi ${d.follow.length ? 'bad' : ''}"><small>تنتظر اتصال</small><b>${d.follow.length}</b><em>خلال 48 ساعة</em></div><div class="kpi"><small>تقييمات الحصص</small><b>${fmt(d.classCount)}</b><em><a href="javascript:void(0)" id="svCls">عرض النتائج</a></em></div><div class="kpi"><small>الاستبيانات</small><b>${d.list.length}</b><em>${d.list.filter(x => x.active).length} مفتوح</em></div></div>
   ${d.follow.length ? `<h2>عضوات يحتجن اتصال</h2><div class="todo">${d.follow.map(a => `<div><span class="dt red"></span><div class="tx">رقم الاشتراك <b>${esc(a.subNo)}</b> · ${esc(a.survey)}${a.cls ? ' · ' + esc(a.cls) + ' مع ' + esc(a.trainer) : ''}<small>${a.nps != null ? 'التوصية ' + a.nps + ' من 10' : ''}${a.rating != null ? 'التقييم ' + a.rating + ' من 5' : ''}${a.answers.renew ? ' · التجديد: ' + esc(a.answers.renew) : ''} · ${esc(a.at.slice(0, 16).replace('T', ' '))}${Object.keys(a.answers).filter(k => typeof a.answers[k] === 'string' && a.answers[k].length > 12).map(k => '<br>«' + esc(a.answers[k]) + '»').join('')}</small></div><button class="btn ghost sm" data-svf="${esc(a.id)}">تم الاتصال</button></div>`).join('')}</div>` : ''}
@@ -1814,6 +1845,7 @@ V.surveys = async () => {
   ${d.list.map(x => `<tr class="${x.active ? '' : 'off'}"><td><b>${esc(x.title)}</b><br><span class="note">${esc(x.by)} · ${esc(x.createdAt.slice(0, 10))}</span></td><td class="n">${x.questions.length}</td><td class="n">${fmt(x.count)}</td><td class="note">${esc((x.last || '').slice(0, 10))}</td><td>${x.active ? '<span class="tag">مفتوح</span>' : '<span class="tag m">مقفل</span>'}</td>
     <td style="white-space:nowrap"><button class="btn sm" data-svr="${esc(x.id)}">النتائج والباركود</button> <button class="btn ghost sm" data-svt="${esc(x.id)}">${x.active ? 'قفل' : 'فتح'}</button></td></tr>`).join('') || '<tr><td colspan="6" class="note">ابدأ باستبيان من القوالب تحت.</td></tr>'}</tbody></table></div>
   <h2>استبيان جديد من قوالب الاستراتيجية</h2><div class="split">${d.templates.map(t => `<div class="panel"><b>${esc(t.title)}</b><div class="note">${esc(t.when)} · ${t.n} سؤال</div><button class="btn ghost sm" style="margin-top:8px" data-svn="${t.key}">إنشاء</button></div>`).join('')}</div>`);
+  $('#svXall').addEventListener('click', e => xlsDown(e.currentTarget, 'survey_export', {id: 'all'}));
   $('#svCls').addEventListener('click', () => svResults('class'));
   $$('[data-svr]').forEach(b => b.addEventListener('click', () => svResults(b.dataset.svr)));
   $$('[data-svt]').forEach(b => b.addEventListener('click', () => call('survey_toggle', {id: b.dataset.svt}).then(() => V.surveys()).catch(fail)));
@@ -1833,7 +1865,7 @@ V.surveys = async () => {
 };
 async function svResults(id, ym) {
   const r = await call('survey_results', {id, ym});
-  const back = '<button class="btn ghost sm" id="svBack">رجوع للاستبيانات</button>';
+  const back = '<button class="btn ghost sm" id="svX">تحميل Excel</button>' + (ME.role === 'owner' ? '<button class="btn ghost sm" id="svReset">تصفير الردود</button>' : '') + '<button class="btn ghost sm" id="svBack">رجوع للاستبيانات</button>';
   if (r.kind === 'class') {
     const tbl = (rows, h) => `<div class="panel"><h2 style="margin-top:0">${h}</h2><table><thead><tr><th>الاسم</th><th class="n">التقييمات</th><th class="n">المتوسط</th></tr></thead><tbody>${rows.map(x => `<tr><td>${esc(x[0])}</td><td class="n">${x[1]}</td><td class="n"><b class="${x[2] < 4.5 ? 'neg' : 'pos'}">${x[2].toFixed(2)}</b></td></tr>`).join('') || '<tr><td colspan="3" class="note">ما فيه تقييمات بعد.</td></tr>'}</tbody></table></div>`;
     page(`<div class="top"><div><h1>تقييم الحصص: ${r.avg == null ? '—' : r.avg.toFixed(2)} من 5</h1><p class="lede">${fmt(r.count)} تقييم من العضوات بعد تسجيل الحضور. الهدف 4.5 فأكثر.</p></div><div class="row"><input type="month" id="svYm" value="${ym || ''}">${back}</div></div>
@@ -1852,6 +1884,10 @@ async function svResults(id, ym) {
     $('#svPrint').addEventListener('click', () => { const w = window.open('', '_blank'); if (!w) return toast('اسمح بالنوافذ المنبثقة', true);
       w.document.write(`<html dir="rtl"><head><title>${esc(r.survey.title)}</title><style>body{font-family:Tahoma,sans-serif;text-align:center;padding:30px}svg{width:60vmin;height:auto}</style></head><body><h1>${esc(r.survey.title)}</h1><p>رأيك يهمنا! امسحي الباركود بكاميرا الجوال</p>${qrSvg(r.url)}<p>نادي ستون دقيقة</p></body></html>`); w.document.close(); setTimeout(() => w.print(), 400); });
   }
+  if ($('#svReset')) $('#svReset').addEventListener('click', () => resetAsk(r.kind === 'class' ? 'تصفير تقييم الكلاسات' : 'تصفير ردود «' + esc(r.survey.title) + '»',
+    '<p>' + (ym ? 'تنحذف ردود ' + mlab(ym) + ' بس' : 'تنحذف كل الردود من كل الشهور') + ' (' + fmt(r.count) + ' رد) مع تعليقاتها. ' + (r.kind === 'class' ? 'الحضور المسجل ما يتأثر.' : 'الاستبيان ورابطه والباركود يبقون شغالين.') + ' تقييمات الموظفات المعتمدة درجاتها ثابتة ما تتغير.</p>',
+    ['survey_export', {id, ym}], () => () => call('answers_reset', {id, ym, confirm: 'تصفير'}), () => svResults(id, ym)));
+  $('#svX').addEventListener('click', e => xlsDown(e.currentTarget, 'survey_export', {id, ym}));
   $('#svBack').addEventListener('click', () => V.surveys());
   $('#svYm').addEventListener('change', e => svResults(id, e.target.value));
 }
