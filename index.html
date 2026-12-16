@@ -896,7 +896,7 @@ V.classes = async () => {
   const all = ME.perms.includes('classes_all');
   const open = d.list.filter(c => c.open), past = d.list.filter(c => !c.open);
   page(`<div class="top"><div><h1>الكلاسات: ${open.length ? open.length + ' كلاس مفتوح الحين' : 'ما فيه كلاس مفتوح'}</h1>
-  <p class="lede">ابدئي الكلاس وبيطلع لك باركود خاص فيه. اعرضيه من جوالك أو اطبعيه، وكل مشتركة تمسحه بكاميرا جوالها وتكتب رقم اشتراكها، وحضورها ينحفظ مباشرة. التسجيل يقفل بعد نهاية الكلاس بنص ساعة.</p></div></div>
+  <p class="lede">ابدئي الكلاس وبيطلع لك باركود خاص فيه. اعرضيه من جوالك أو اطبعيه، وكل مشتركة تمسحه بكاميرا جوالها وتكتب رقم اشتراكها، وحضورها ينحفظ مباشرة. التسجيل يقفل بعد نهاية الكلاس بنص ساعة.</p></div>${ME.role === 'owner' ? '<button class="btn ghost" id="cDelX">حذف كلاسات تجريبية</button>' : ''}</div>
   <div class="panel"><h2 style="margin-top:0">كلاس جديد</h2><div class="row">
     <label>اسم الكلاس<input id="cName" list="cNames" placeholder="مثلًا: زومبا" style="min-width:13em"></label><datalist id="cNames">${d.names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
     ${all ? `<label>المدربة<input id="cTrainer" list="cTrs" value="${esc(ME.trainerName || '')}" placeholder="اسم المدربة"></label><datalist id="cTrs">${d.trainers.map(n => `<option value="${esc(n)}">`).join('')}</datalist>` : ''}
@@ -908,6 +908,7 @@ V.classes = async () => {
   <h2>آخر أسبوعين</h2><div class="scroll panel"><table><thead><tr><th>التاريخ</th><th>الوقت</th><th>الكلاس</th><th>المدربة</th><th class="n">الحضور</th><th>الحالة</th><th></th></tr></thead><tbody>
   ${past.map(c => `<tr><td class="n">${c.date}</td><td class="n">${c.start}–${c.end}</td><td>${esc(c.cls)}</td><td>${esc(c.trainer)}</td><td class="n"><b>${c.count}</b></td>
     <td>${c.status === 'closed' ? '<span class="tag m">منتهي</span>' : '<span class="tag a">انتهى وقته</span>'}</td><td><button class="btn ghost sm" data-show="${c.id}">التفاصيل</button></td></tr>`).join('') || '<tr><td colspan="7" class="note">ما فيه كلاسات سابقة.</td></tr>'}</tbody></table></div>`);
+  if ($('#cDelX')) $('#cDelX').addEventListener('click', () => classDel().catch(fail));
   $('#cGo').addEventListener('click', () => {
     const cls = $('#cName').value.trim(); if (!cls) return toast('اكتبي اسم الكلاس', true);
     $('#cGo').disabled = true;
@@ -916,6 +917,20 @@ V.classes = async () => {
   });
   $$('[data-show]').forEach(b => b.addEventListener('click', () => call('class_get', {id: b.dataset.show}).then(c => showClass(c, false)).catch(fail)));
 };
+async function classDel() {
+  const d = await call('class_list', {days: 60});
+  if (!d.list.length) return toast('ما فيه كلاسات في آخر 60 يوم');
+  modal('<h2 style="margin-top:0">حذف كلاسات تجريبية</h2><p class="note">كلاسات آخر 60 يوم. حدد التجريبية بس. ينحذف الكلاس مع حضوره وتقييمات العضوات له، وتتحدث مؤشرات المدربة وتحليل الكلاسات. التقييمات الشهرية المعتمدة ما تتغير.</p>'
+    + '<div class="scroll" style="max-height:300px"><table><thead><tr><th></th><th>التاريخ</th><th>الكلاس</th><th>المدربة</th><th class="n">الحضور</th></tr></thead><tbody>' + d.list.map(c => '<tr><td><input type="checkbox" data-cd="' + esc(c.id) + '" aria-label="' + esc(c.cls + ' ' + c.date) + '"></td><td class="n">' + c.date + ' ' + c.start + '</td><td>' + esc(c.cls) + (c.open ? ' <span class="tag">مفتوح الحين</span>' : '') + '</td><td>' + esc(c.trainer) + '</td><td class="n">' + c.count + '</td></tr>').join('') + '</tbody></table></div>'
+    + '<div class="alert a">تنزل لك نسخة Excel أول، وبعدها ينحذف المحدد. <b>الحذف نهائي.</b></div><label>اكتب كلمة «حذف» للتأكيد<input id="cdW" autocomplete="off"></label><div class="row" style="margin-top:12px"><button class="btn warn" id="cdOk">تحميل نسخة ثم حذف المحدد (0)</button><button class="btn ghost" id="cdNo">رجوع</button></div>', () => {
+    const picked = () => $$('[data-cd]').filter(x => x.checked).map(x => x.dataset.cd);
+    $$('[data-cd]').forEach(x => x.addEventListener('change', () => { $('#cdOk').textContent = 'تحميل نسخة ثم حذف المحدد (' + picked().length + ')'; }));
+    $('#cdNo').onclick = closeModal;
+    $('#cdOk').onclick = async e => { const b = e.currentTarget, ids = picked(); if (!ids.length) return toast('حدد الكلاسات أول', true); if ($('#cdW').value.trim() !== 'حذف') return toast('اكتب كلمة «حذف» أول', true);
+      if (!await xlsDown(b, 'class_export', {ids})) return; b.disabled = true;
+      try { const r = await call('class_delete', {ids, confirm: 'حذف'}); closeModal(); toast('انحذف ' + r.deleted + ' كلاس و' + r.visits + ' حضور و' + r.ratings + ' تقييم'); V.classes(); } catch (x) { b.disabled = false; fail(x); } };
+  });
+}
 function showClass(c, fresh) {
   let timer = null;
   const body = c => `<div class="top" style="margin:0"><div><h2 style="margin:0">${c.open ? '<span class="live"></span>' : ''}كلاس ${esc(c.cls)}</h2>
