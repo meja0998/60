@@ -554,17 +554,17 @@ function logout(silent) {
 /* ================= التنقل ================= */
 const VIEWS = [
   ['today', 'اليوم', null],
-  ['dashboard', 'لوحة التحكم', ['dashboard']], ['goals', 'الأهداف والمؤشرات', ['goals']], ['shift', 'إقفال الوردية', ['shift_submit']], ['review', 'مطابقة الورديات', ['shift_review']],
-  ['bank', 'مطابقة البنك', ['bank']], ['attendance', 'الحضور والتأخير', ['attendance']], ['pt', 'التدريب الشخصي', ['pt_all', 'pt_own']],
+  ['goals', 'الأهداف والمؤشرات', ['goals']], ['shift', 'إقفال الوردية', ['shift_submit']], ['review', 'مطابقة الورديات', ['shift_review']],
+  ['bank', 'مطابقة البنك', ['bank']], ['pt', 'التدريب الشخصي', ['pt_all', 'pt_own']],
   ['classes', 'الكلاسات', ['classes_run', 'classes_all']], ['schedule', 'جدول الكلاسات', ['schedule', 'classes_all', 'classes_run']], ['class_stats', 'تحليل الكلاسات', ['classes_stats']],
   ['dues', 'مستحقات المدربات', ['dues']], ['payroll', 'مسيرات الرواتب', ['payroll']], ['employees', 'ملفات الموظف', ['employees']], ['evals', 'تقييم الموظفات', ['evals', 'evals_approve']],
-  ['profile', 'ملفي', ['profile']], ['hr', 'الموارد البشرية', null], ['meetings', 'الاجتماعات والمحاضر', null], ['notices', 'التعاميم والإشعارات', null], ['leaves', 'الإجازات', ['leaves_own', 'leaves_manage']], ['ops', 'البلاغات والصيانة', ['ops_report', 'ops_manage']], ['surveys', 'الاستبيانات والرضا', ['surveys']], ['spend', 'طلبات الصرف', ['spend_request', 'spend_approve', 'expenses']], ['finance', 'المالية والحسابات', ['finance']], ['prices', 'الأسعار والعروض', ['prices', 'prices_edit']], ['events', 'الفعاليات والمناسبات', ['events']], ['marketing', 'التسويق والتصوير', ['marketing']], ['gifts', 'هدايا المشتركات', ['gifts']], ['org', 'الهيكل التنظيمي', null], ['expenses', 'المصروفات', ['expenses']], ['members', 'المشتركات', ['members']],
+  ['profile', 'ملفي', ['profile']], ['hr', 'الموارد البشرية', null], ['meetings', 'الاجتماعات والمحاضر', null], ['notices', 'التعاميم والإشعارات', null], ['leaves', 'الإجازات', ['leaves_own', 'leaves_manage']], ['ops', 'البلاغات والصيانة', ['ops_report', 'ops_manage']], ['surveys', 'الاستبيانات والرضا', ['surveys']], ['spend', 'طلبات الصرف', ['spend_request', 'spend_approve', 'expenses']], ['finance', 'المالية والحسابات', ['finance', 'dashboard', 'expenses']], ['prices', 'الأسعار والعروض', ['prices', 'prices_edit']], ['events', 'الفعاليات والمناسبات', ['events']], ['marketing', 'التسويق والتصوير', ['marketing']], ['gifts', 'هدايا المشتركات', ['gifts']], ['org', 'الهيكل التنظيمي', null],
   ['users', 'المستخدمون', ['users']], ['backup', 'النسخ الاحتياطي والاسترداد', 'owner'], ['log', 'سجل النشاط', ['log']], ['settings', 'الإعدادات والمزامنة', ['settings']]
 ];
 const allowed = () => VIEWS.filter(v => !v[2] || (v[2] === 'owner' ? ME.role === 'owner' : v[2].some(p => ME.perms.includes(p))));
 const ICON = {finance: 'chart-pie', prices: 'tag', events: 'calendar-event', marketing: 'camera', gifts: 'gift', org: 'hierarchy-2', hr: 'briefcase', meetings: 'users-group', notices: 'speakerphone', today: 'sun', dashboard: 'chart-bar', goals: 'target-arrow', shift: 'cash', review: 'checks', bank: 'building-bank', attendance: 'clock-hour-4', pt: 'barbell', classes: 'qrcode', class_stats: 'chart-dots', dues: 'coins', payroll: 'report-money', employees: 'id-badge-2', profile: 'user-circle', leaves: 'calendar-off', ops: 'tool', expenses: 'receipt', spend: 'file-invoice', schedule: 'calendar-week', evals: 'award', surveys: 'mood-smile', members: 'users-group', users: 'user-cog', backup: 'database-export', log: 'history', settings: 'settings'};
-const GROUPS = [['', ['today']], ['الإدارة والأهداف', ['goals', 'dashboard']], ['التسويق والفعاليات', ['prices', 'events', 'marketing', 'gifts']], ['التشغيل اليومي', ['shift', 'review', 'ops', 'surveys', 'members']], ['التدريب والكلاسات', ['classes', 'schedule', 'class_stats', 'pt']], ['الموظفات', ['hr', 'profile', 'notices', 'meetings', 'leaves', 'attendance', 'employees', 'evals', 'org']], ['المالية', ['finance', 'spend', 'bank', 'expenses', 'payroll', 'dues']], ['النظام', ['users', 'backup', 'log', 'settings']]];
-const BPRI = ['classes', 'shift', 'goals', 'review', 'hr', 'ops', 'leaves', 'pt', 'profile', 'dashboard'];
+const GROUPS = [['', ['today']], ['الإدارة والأهداف', ['goals']], ['التسويق والفعاليات', ['prices', 'events', 'marketing', 'gifts']], ['التشغيل اليومي', ['shift', 'review', 'ops', 'surveys']], ['التدريب والكلاسات', ['classes', 'schedule', 'class_stats', 'pt']], ['الموظفات', ['hr', 'profile', 'notices', 'meetings', 'leaves', 'employees', 'evals', 'org']], ['المالية', ['finance', 'spend', 'bank', 'payroll', 'dues']], ['النظام', ['users', 'backup', 'log', 'settings']]];
+const BPRI = ['classes', 'shift', 'goals', 'review', 'hr', 'ops', 'leaves', 'pt', 'profile', 'finance'];
 const BADGE = {}, SHORT = {finance: 'المالية', prices: 'الأسعار', events: 'الفعاليات', marketing: 'التسويق', gifts: 'الهدايا', org: 'الهيكل', hr: 'الموارد', meetings: 'الاجتماعات', notices: 'التعاميم', today: 'اليوم', shift: 'الوردية', classes: 'الكلاسات', goals: 'الأهداف', review: 'المطابقة', ops: 'البلاغات', leaves: 'الإجازات', pt: 'التدريب', profile: 'ملفي', dashboard: 'اللوحة', spend: 'الصرف', schedule: 'الجدول', surveys: 'الرضا', evals: 'التقييم'};
 const navItem = v => `<a data-v="${v[0]}"><i class="ti ti-${ICON[v[0]] || 'point'}" aria-hidden="true"></i><span>${v[1]}</span>${BADGE[v[0]] ? `<span class="bdg">${BADGE[v[0]]}</span>` : ''}</a>`;
 function renderNav() {
@@ -583,6 +583,7 @@ function markNav() { $$('#nav a').forEach(a => a.classList.toggle('on', a.datase
 function setBadges(b) { Object.keys(BADGE).forEach(k => delete BADGE[k]); Object.assign(BADGE, b || {}); renderNav(); }
 let CUR = null;
 function go(view) {
+  if (view === 'dashboard' || view === 'expenses') { V.finance._t = view; view = 'finance'; }
   const list = allowed(); if (!list.length) { $('#main').innerHTML = '<h1>لا توجد بوابات مفعّلة لحسابك</h1><p class="lede">اطلبي من الإدارة تحديد صلاحياتك.</p>'; return; }
   if (!list.some(v => v[0] === view)) view = list[0][0];
   CUR = view; try { history.replaceState(null, '', '#' + view); } catch (e) {}
@@ -1661,7 +1662,7 @@ V.org = async () => {
 };
 
 /* ================= المالية والحسابات ================= */
-V.finance = async (year) => {
+V.finsum = async (year) => {
   const d = await call('finance_get', {year}), R = d.rows, done = R.filter(r => r.sales != null), sum = (a, k) => a.reduce((x, r) => x + (+r[k] || 0), 0);
   const ops = done.filter(r => r.op != null), opSum = sum(ops, 'op');
   let h = '<div class="top"><div><h1>المالية والحسابات</h1><p class="lede">المبيعات والمصاريف والربح التشغيلي لكل شهر مقابل الموازنة والهدف. الأرقام تتجمع تلقائيًا من الورديات والمصروفات والرواتب والهدايا.</p></div><div class="row"><label>السنة<select id="fy">' + d.years.map(y => '<option' + (y === d.year ? ' selected' : '') + '>' + y + '</option>').join('') + '</select></label><button class="btn ghost" id="fB">الموازنة</button></div></div>'
@@ -1675,7 +1676,7 @@ V.finance = async (year) => {
     + '<p class="note">الصافي = المبيعات ÷ ' + (1 + d.budget.vat) + '. المصاريف = النادي + الإيجار + الرواتب + الرسوم (الفيلا والقرض منفصلة). الموازنة = الثابت الشهري + ' + Math.round(d.budget.variable * 1000) / 10 + '% من المبيعات. الفرق الموجب يعني صرفنا أقل من الموازنة. المصروف ينحسب في الشهر اللي اندفع فيه، فلو الإيجار السنوي اندفع مرة وحدة يطلع الشهر خسارة كبيرة.</p>';
   if (d.events.length) h += '<h2>تكلفة الفعاليات ' + d.year + '</h2><div class="scroll"><table><thead><tr><th>الفعالية</th><th>التاريخ</th><th class="n">الميزانية</th><th class="n">الهدايا المسلّمة</th></tr></thead><tbody>' + d.events.map(e => '<tr><td>' + esc(e.title) + '</td><td>' + dshort(e.date) + '</td><td class="n">' + fmt(e.budget) + '</td><td class="n">' + fmt(e.gifts) + '</td></tr>').join('') + '</tbody></table></div>';
   page(h);
-  $('#fy').onchange = () => V.finance(+$('#fy').value);
+  $('#fy').onchange = () => V.finsum(+$('#fy').value);
   $('#fB').onclick = () => { const b = d.budget;
     modal('<h2 style="margin-top:0">الموازنة الشهرية</h2><p class="note">' + esc(b.note || '') + '</p><h3>البنود الثابتة (شهريًا)</h3><table><tbody id="bL">' + b.lines.map(l => '<tr><td><input data-bn value="' + esc(l[0]) + '"></td><td><input type="number" data-bv value="' + l[1] + '"></td></tr>').join('') + '</tbody></table><button class="btn ghost sm" id="bAdd" style="margin-top:6px">إضافة بند</button>'
       + '<p class="note">مجموع البنود: <b id="bSum"></b> ريال</p><h3>الثابت لكل شهر</h3><div class="split">' + AR_MON.map((m, i) => fld(m + '<input type="number" data-bm="' + i + '" value="' + (b.fixedByMonth[i] || 0) + '">')).join('') + '</div>'
@@ -1684,7 +1685,7 @@ V.finance = async (year) => {
       const tot = () => { $('#bSum').textContent = fmt($$('[data-bv]').reduce((a, x) => a + (+x.value || 0), 0)); }; $$('[data-bv]').forEach(x => x.oninput = tot); tot();
       $('#bAdd').onclick = () => { $('#bL').insertAdjacentHTML('beforeend', '<tr><td><input data-bn></td><td><input type="number" data-bv value="0"></td></tr>'); $$('[data-bv]').forEach(x => x.oninput = tot); };
       $('#bGo').onclick = () => call('budget_save', {lines: $$('#bL tr').map(tr => [tr.querySelector('[data-bn]').value, +tr.querySelector('[data-bv]').value]), fixedByMonth: $$('[data-bm]').map(x => +x.value), variable: (+$('#bVr').value || 0) / 100, loan: $('#bLo').value, vat: (+$('#bVt').value || 0) / 100, note: $('#bNo').value})
-        .then(() => { closeModal(); toast('انحفظت الموازنة'); V.finance(d.year); }).catch(fail); });
+        .then(() => { closeModal(); toast('انحفظت الموازنة'); V.finsum(d.year); }).catch(fail); });
   };
 };
 
@@ -2207,8 +2208,8 @@ V.settings = async () => {
   const st = (k, lab) => `<div class="panel"><b>${lab}</b><div>${syncLine(d.sync[k])}</div><pre class="note" style="white-space:pre-wrap;direction:ltr;text-align:left;margin:8px 0 0">${esc(JSON.stringify(d.diag[k] || {}, null, 1))}</pre></div>`;
   page(`<h1>الإعدادات والمزامنة</h1>
   ${d.hasGym ? '' : '<div class="alert">ما أُضيفت بيانات يوزر جيماوي في خصائص السكربت (GYM_USER و GYM_PASS).</div>'}${d.hasMal ? '' : '<div class="alert">ما أُضيفت بيانات يوزر مالاكايت (MAL_USER و MAL_PASS).</div>'}
-  <div class="split">${st('gym', 'جيماوي (كل ساعة)')}${st('mal', 'بصمات مالاكايت (كل ليلة)')}${st('malEmp', 'ملفات الموظفات من مالاكايت (أسبوعيًا)')}</div>
-  <div class="row" style="margin:12px 0"><button class="btn" data-sync="gym">سحب جيماوي الآن</button><button class="btn ghost" data-sync="mal">سحب البصمات الآن</button></div>
+  <div class="split">${st('gym', 'جيماوي (كل ساعة)')}${st('malEmp', 'ملفات الموظفات من مالاكايت (عند الطلب من زر حسابات الموظفات)')}${st('backup', 'النسخ الاحتياطي (كل ليلة)')}</div>
+  <div class="row" style="margin:12px 0"><button class="btn" data-sync="gym">سحب جيماوي الآن</button></div>
   <h2>الإعدادات</h2><div class="row panel">
   <label>الهدف الشهري<input id="sT" type="number" value="${s.target}" style="width:9em"></label><label>سماح التأخير (دقيقة)<input id="sG" type="number" value="${s.grace}"></label>
   <label>نسبة المدربة %<input id="sPc" type="number" value="${s.pct}"></label><label>فرق مقبول في الوردية (ريال)<input id="sTol" type="number" step="0.5" value="${s.tolerance}"></label>
@@ -2224,6 +2225,18 @@ V.settings = async () => {
   $('#sSave').onclick = () => call('settings_save', {target: $('#sT').value, grace: $('#sG').value, pct: $('#sPc').value, tolerance: $('#sTol').value, otMultiplier: $('#sOt').value, gosiOld: $('#sGo').value, gosiMax: $('#sGx').value, gosiMin: $('#sGn').value, leaveDays: $('#sLv').value, leaveDays5: $('#sLv5').value, spendGm: $('#sSg').value, spendOwner: $('#sSo').value, maxClasses: $('#sMc').value, maxHigh: $('#sMh').value, classCap: $('#sCc').value}).then(() => toast('تم الحفظ')).catch(fail);
   $$('[data-sync]').forEach(b => b.onclick = () => { b.disabled = true; b.textContent = 'جاري السحب…'; call('sync_now', {what: b.dataset.sync}).then(() => { toast('تمت المزامنة'); V.settings(); }).catch(e => { fail(e); b.disabled = false; }); });
 };
+
+/* ================= المالية: الملخص والمبيعات الشهرية والمصروفات في صفحة وحدة ================= */
+const FIN_TABS = [['finsum', 'الملخص والموازنة', 'finance'], ['dashboard', 'المبيعات الشهرية', 'dashboard'], ['expenses', 'المصروفات', 'expenses']];
+const finAllowed = () => FIN_TABS.filter(t => ME.perms.includes(t[2]));
+function finTabs(cur) {
+  const old = $('#main .fintabs'); if (old) old.remove();
+  const tabs = finAllowed(); if (tabs.length < 2) return;
+  $('#main').insertAdjacentHTML('afterbegin', '<div class="evtabs fintabs">' + tabs.map(t => `<button class="btn ${t[0] === cur ? '' : 'ghost'} sm" data-ft="${t[0]}">${t[1]}</button>`).join('') + '</div>');
+  $$('#main [data-ft]').forEach(b => b.onclick = () => { V.finance._t = b.dataset.ft; V[b.dataset.ft]().catch(fail); });
+}
+['finsum', 'dashboard', 'expenses'].forEach(k => { const f = V[k]; V[k] = async (...a) => { const r = await f(...a); finTabs(k); return r; }; });
+V.finance = async () => { const tabs = finAllowed(); let t = V.finance._t; if (!tabs.some(x => x[0] === t)) t = tabs[0][0]; V.finance._t = t; return V[t](); };
 
 /* ================= البدء ================= */
 Object.keys(V).forEach(k => { const f = V[k]; V[k] = (...a) => { LASTV = {k, a}; RKEYS = new Set(); return f(...a); }; Object.assign(V[k], f); });
