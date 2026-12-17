@@ -8,7 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بوابة ستون دقيقة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--lime:#c3f73a;--bg:#fff;--panel:#f7faf7;--ink:#17231a;--mute:#5d6a5f;--line:#e2e9e3;--g:#2f9e44;--g2:#1f6e30;--gsoft:#eaf6ec;--warn:#d9480f;--wsoft:#fdefe7;--amber:#b7791f;--asoft:#fdf6e3;--cost:#a9b8ac}
@@ -255,6 +256,95 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(47,158,68,.14);bo
 @media(prefers-reduced-motion:reduce){.hero::before{animation:none}}
 .hero{padding-bottom:clamp(90px,16vh,170px)}.hero>*:not(.sky){z-index:1}
 @media(max-width:860px){.hero{padding-bottom:64px}.hero .sky{height:70px}}
+:root{--deep:#0b2416;--deep2:#123622;--lime:#c3f73a;--limes:#f2fde0;--ink:#10201a;--mute:#5f6f66;--line:#e6ece8;--panel:#f6f8f7;--sand:#f6f8f7;--sand2:#e6ece8;--gold:#5f6f66;--gold2:#c3f73a;--r:18px;--sh:0 1px 2px rgba(16,32,26,.05),0 14px 34px -26px rgba(16,32,26,.35)}
+body{background:#fff;color:var(--ink);letter-spacing:-.1px}
+.side{background:radial-gradient(130% 50% at 100% 0%,rgba(195,247,58,.16),transparent 60%),linear-gradient(180deg,var(--deep2),var(--deep));border-left:0;color:#fff;padding:20px 14px;gap:16px}
+.brand{border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:14px}
+.brand b{color:#fff;font-size:17px}.brand small{color:var(--lime);opacity:.85}
+.brand .logo{background:var(--lime);color:var(--deep);font-weight:800}.brand .logo::after{border-color:rgba(11,36,22,.35)}
+nav h6{color:rgba(255,255,255,.45);font-size:11px;letter-spacing:.4px;margin:14px 10px 4px}
+nav h6::before{display:none}
+nav a{color:rgba(255,255,255,.8);border-radius:12px;padding:9px 12px;font-weight:500;transition:background .15s,color .15s}
+nav a i.ti{opacity:.7}
+nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+nav a.on{background:var(--lime);color:var(--deep);font-weight:700;box-shadow:0 8px 22px -10px rgba(195,247,58,.7)}
+nav a.on i.ti{opacity:1}
+nav a.on::after{display:none}
+nav a .bdg{background:rgba(195,247,58,.18);color:var(--lime)}
+nav a.on .bdg{background:var(--deep);color:var(--lime)}
+.who{border-top:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.7)}
+.who .sig{color:rgba(255,255,255,.4)}
+.who .btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff}
+.who .btn.ghost:hover:not(:disabled){background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3)}
+.whoName{display:flex;align-items:center;gap:10px}.whoName b{display:block;color:#fff;font-size:14.5px}.whoName small{display:block;font-size:12px;color:var(--lime)}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--lime);color:var(--deep);font-weight:800;font-size:16px}
+main{background:#fff;padding-top:28px}
+main::before,main::after{display:none}
+main>h1,main>.top h1,main>.top>div>h1{color:var(--deep);font-weight:800;letter-spacing:-.4px}
+main>h1::before,main>.top h1::before,main>.top>div>h1::before{width:8px;height:28px;border-radius:99px;background:linear-gradient(180deg,var(--lime),var(--g));align-self:center}
+main h2,.modal h2{color:var(--deep);font-weight:700}
+.lede{color:var(--mute)}
+.hello{display:inline-flex;align-items:center;gap:6px;background:var(--limes);color:var(--g2);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700;margin-bottom:6px}
+.panel,.tcard,.todo,.dept,.tcls,.slot,.trg>div,.qr,.svc{border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);background:#fff}
+.panel{border-top:1px solid var(--line);padding:16px}
+.tcard,.dept,.svc{transition:transform .18s,box-shadow .18s,border-color .18s}
+.tcard:hover,.dept:hover,.svc:hover{border-color:var(--g);transform:translateY(-3px);box-shadow:0 20px 40px -26px rgba(16,32,26,.45)}
+.tcard b{color:var(--deep);font-weight:800}
+.kpis{gap:12px;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.kpi{border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:14px 16px}
+.kpi b{color:var(--deep);font-weight:800}
+.kpi.lead{background:radial-gradient(120% 120% at 100% 0%,rgba(195,247,58,.28),transparent 55%),linear-gradient(150deg,var(--deep2),var(--deep));border-color:transparent;color:#fff}
+.kpi.lead b{color:var(--lime)}.kpi.lead small,.kpi.lead em{color:rgba(255,255,255,.75)}
+.kpi.bad{background:var(--wsoft);border-color:#f6d3c2}
+.goalbox{background:radial-gradient(110% 140% at 100% 0%,rgba(195,247,58,.22),transparent 55%),linear-gradient(150deg,var(--deep2),var(--deep));border:0;color:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 22px 44px -28px rgba(11,36,22,.8)}
+.goalbox .note,.goalbox small,.goalbox em{color:rgba(255,255,255,.75)!important}
+.goalbox b{color:#fff}.goalbox .bar{background:rgba(255,255,255,.14);height:12px}.goalbox .bar>i{background:linear-gradient(90deg,var(--g),var(--lime))}
+.bar{background:#edf2ef}.bar>i{background:linear-gradient(90deg,var(--g2),var(--g));border-radius:99px}
+th{background:var(--panel);color:var(--mute);border-bottom:1px solid var(--line);font-weight:600}
+tbody tr:hover td{background:#f8fbf9}
+tr.sect td{background:var(--panel)}
+.btn{background:var(--g);border-radius:12px;box-shadow:0 6px 16px -10px rgba(47,158,68,.9);font-weight:700;transition:transform .12s,background .12s,box-shadow .12s}
+.btn:hover:not(:disabled){background:var(--g2);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--deep);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover:not(:disabled){background:var(--limes);border-color:#cfe9a6}
+.btn.warn{background:var(--warn);box-shadow:none}
+.btn i.ti{vertical-align:-2px}
+input,select,textarea{border:1px solid #dfe6e2;border-radius:12px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(195,247,58,.45);border-color:var(--g)}
+.tag{background:var(--limes);color:var(--g2);font-weight:600}
+.alert{border-radius:14px;border-inline-start:4px solid var(--warn)}.alert.ok{background:var(--limes);border-inline-start-color:var(--g)}.alert.a{border-inline-start-color:var(--amber)}
+.modal{background:rgba(11,36,22,.45);backdrop-filter:blur(4px)}
+.modal>div{border-radius:24px;border-top:0;box-shadow:0 40px 80px -30px rgba(11,36,22,.6)}
+.modal>div::before{content:"";display:block;width:44px;height:5px;border-radius:99px;margin:-6px auto 12px;background:var(--line)}
+.toast{background:var(--deep);border-radius:14px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}.toast.err{background:var(--warn)}
+.foot::before{display:none}
+.svc .ic{background:var(--limes);border-color:#dff5b8;color:var(--g2)}
+.svc em{background:var(--limes);color:var(--g2)}
+.hrme{background:radial-gradient(110% 140% at 100% 0%,rgba(195,247,58,.25),transparent 55%),linear-gradient(150deg,var(--deep2),var(--deep));border-radius:22px}
+.wk .day h3{border-bottom-color:var(--lime)}
+.wk .day.today h3{background:var(--deep);color:var(--lime)}
+.slot.hi{background:var(--limes);border-color:#dff5b8}
+.todo .dt.ok{background:var(--g)}
+.linkbtn{background:none;border:0;padding:0;color:var(--g2);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;align-self:flex-start;text-decoration:underline;text-underline-offset:3px}
+#fgF{width:min(390px,100%);display:flex;flex-direction:column;gap:15px}#fgF h1{font-size:26px;margin:4px 0 0}#fgF input{font-size:16px;padding:12px 14px;border-radius:12px;border-width:1.5px}#fgStep2.hidden{display:none!important}
+.side2::before{display:none}
+@media(prefers-reduced-motion:no-preference){main>*{animation:rise .28s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
+@media(max-width:860px){
+  .side{padding:10px 14px;background:linear-gradient(180deg,var(--deep2),var(--deep))}
+  .brand{border-bottom:0;padding-bottom:0}.brand .logo{width:40px;height:40px}
+  .side.open .who{border-top-color:rgba(255,255,255,.1)}
+  .bnav{left:10px;right:10px;bottom:10px;border-radius:22px;border:0;background:var(--deep);box-shadow:0 18px 40px -16px rgba(11,36,22,.7);padding:8px 6px calc(8px + env(safe-area-inset-bottom) * .5)}
+  .bnav a{color:rgba(255,255,255,.65)}
+  .bnav a.on{color:var(--deep);background:var(--lime);border-radius:14px;padding:4px 6px;font-weight:700}
+  .bnav a.on::before{display:none}
+  main{padding-bottom:110px}
+  .toast{bottom:96px}
+}
+.todayHero{position:relative;overflow:hidden;border-radius:24px;padding:22px 24px;margin-bottom:14px;color:#fff;background:radial-gradient(90% 140% at 0% 0%,rgba(195,247,58,.35),transparent 55%),linear-gradient(135deg,#1f6e30,var(--deep) 70%);box-shadow:0 26px 50px -30px rgba(11,36,22,.85)}
+.todayHero::after{content:"60";position:absolute;left:18px;bottom:-34px;font-size:150px;font-weight:800;line-height:1;color:rgba(195,247,58,.12);pointer-events:none}
+.todayHero h1{color:#fff!important}.todayHero h1::before{background:var(--lime)!important}
+.todayHero .hello{background:rgba(195,247,58,.18);color:var(--lime)}
+.todayHero .motto2{margin:6px 0 0;color:rgba(255,255,255,.78);font-size:14px}
 .otree{overflow-x:auto;padding:8px 0 4px}.otree ul{list-style:none;margin:0;padding:0 22px 0 0;position:relative}.otree>ul{padding:0}.otree li{position:relative;padding:6px 0}.otree ul ul li::before{content:'';position:absolute;right:-14px;top:0;bottom:0;border-right:2px solid var(--line)}.otree ul ul li:last-child::before{bottom:calc(100% - 24px)}.otree ul ul li::after{content:'';position:absolute;right:-14px;top:24px;width:12px;border-top:2px solid var(--line)}.otree ul.lf{display:flex;flex-wrap:wrap;gap:8px;padding:6px 22px 0 0;border-right:2px solid var(--line);margin-right:-14px}.otree ul.lf li{padding:0}.otree ul.lf li::before,.otree ul.lf li::after{display:none}.otree ul.lf .onode{min-width:9em}.onode{display:inline-flex;flex-direction:column;gap:2px;min-width:12em;padding:8px 12px;border:1px solid var(--line);border-right:4px solid var(--g);border-radius:12px;background:#fff;box-shadow:0 8px 20px -16px rgba(15,61,34,.35)}.onode small{color:var(--mute)}.onode em{font-style:normal;font-size:12px;color:var(--gold,#a8823f)}
 </style>
 </head>
@@ -305,8 +395,22 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(47,158,68,.14);bo
     <div><div class="hello" id="hello">أهلًا فيك</div><h1>بوابة ستون دقيقة</h1><p class="note" style="margin:4px 0 0">ادخلي بالإيميل أو رقم الجوال وكلمة المرور اللي أعطتك إياها الإدارة.</p></div>
     <label>الإيميل أو رقم الجوال<input id="lId" required autocomplete="username" class="ltr"></label>
     <label>كلمة المرور<span class="pw"><input id="lPw" type="password" required autocomplete="current-password" class="ltr"><button type="button" id="lEye">إظهار</button></span></label>
+    <button type="button" class="linkbtn" id="lForgot">نسيت كلمة المرور؟</button>
     <div id="lErr" class="alert hidden"></div>
     <button class="btn go" id="lBtn">يلا نبدأ<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <div class="sig">تم التطوير من قبل Majed Aboalkher</div>
+  </form>
+  <form id="fgF" class="hidden" action="javascript:void(0)" onsubmit="return false">
+    <div class="logo">60</div>
+    <div><h1>استرجاع كلمة المرور</h1><p class="note" style="margin:4px 0 0">اكتبي إيميلك أو جوالك، ويوصلك رمز على الإيميل المسجل في حسابك.</p></div>
+    <label>الإيميل أو رقم الجوال<input id="fgId" class="ltr" autocomplete="username"></label>
+    <div id="fgStep2" class="hidden" style="display:flex;flex-direction:column;gap:15px">
+      <label>الرمز اللي وصلك (6 أرقام)<input id="fgCode" class="ltr" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+      <label>كلمة المرور الجديدة<input id="fgPw" type="password" class="ltr" autocomplete="new-password" placeholder="6 أحرف على الأقل"></label>
+    </div>
+    <div id="fgMsg" class="alert hidden"></div>
+    <button class="btn go" id="fgBtn">أرسل الرمز</button>
+    <button type="button" class="linkbtn" id="fgBack">رجوع لتسجيل الدخول</button>
     <div class="sig">تم التطوير من قبل Majed Aboalkher</div>
   </form>
   </div>
@@ -328,8 +432,9 @@ var SMX = (function () {
   var can = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url) && typeof fetch === 'function' && typeof Proxy === 'function';
   var post = function (fn, args) { return fetch(url, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({fn: fn, args: args}), credentials: 'omit'})
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); };
-  var mode = !can ? Promise.resolve('gs') : Promise.race([post('ping', []).then(function (r) { return r && r.pong ? 'fetch' : 'gs'; }, function () { return 'gs'; }),
-    new Promise(function (res) { setTimeout(function () { res('gs'); }, 8000); })]);
+  var saved = ''; try { saved = localStorage.getItem('smx') || ''; } catch (e) {}
+  var mode = !can ? Promise.resolve('gs') : saved === 'fetch' ? Promise.resolve('fetch') : Promise.race([post('ping', []).then(function (r) { return r && r.pong ? 'fetch' : 'gs'; }, function () { return 'gs'; }),
+    new Promise(function (res) { setTimeout(function () { res('gs'); }, 8000); })]).then(function (m) { try { if (m === 'fetch') localStorage.setItem('smx', m); } catch (e) {} return m; });
   return function () {
     var okf = function () {}, errf = function () {};
     if (typeof Proxy !== 'function') return google.script.run;
@@ -366,7 +471,27 @@ const METHODS = {cash: 'نقدي', network: 'شبكة', transfer: 'تحويل', 
 
 /* ================= الاتصال بالخادم ================= */
 let TOKEN = LS.get('tok'), ME = null, META = null;
+const READS = new Set(['today', 'dashboard', 'shifts_list', 'recon_days', 'attendance', 'pt', 'class_list', 'class_stats', 'expenses', 'payroll', 'dues', 'employees', 'employee_get', 'my_profile',
+  'sched_get', 'surveys_list', 'survey_results', 'spend_list', 'evals_list', 'eval_history', 'eval_mine', 'evalq_list', 'featured_get', 'goals_get', 'ops_list', 'payroll_gosi', 'meetings_list', 'notices_list', 'hr_home',
+  'prices_get', 'mkt_get', 'gifts_get', 'org_get', 'finance_get', 'leave_my', 'leaves_all', 'members', 'users_list', 'log_list', 'settings_get', 'backups_list']);
+const MEM = {}, clone = d => d == null ? d : JSON.parse(JSON.stringify(d));
+let LASTV = null, RKEYS = new Set();
+const busyUI = () => !!$('#modalRoot').innerHTML || !!(document.activeElement && document.activeElement.closest && document.activeElement.closest('#main') && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName));
 function call(action, payload) {
+  const key = action + '|' + JSON.stringify(payload || {});
+  if (!READS.has(action)) return raw(action, payload).then(d => { Object.keys(MEM).forEach(k => delete MEM[k]); return d; });
+  RKEYS.add(key);
+  const hit = MEM[key], age = hit ? Date.now() - hit.t : 1e9;
+  if (hit && age < 10 * 60e3) {
+    if (age > 3000 && !hit.busy) { hit.busy = true;
+      raw(action, payload).then(d => { const changed = JSON.stringify(d) !== JSON.stringify(hit.data); MEM[key] = {t: Date.now(), data: d};
+        if (changed && LASTV && RKEYS.has(key) && !busyUI()) { const y = window.scrollY; Promise.resolve(V[LASTV.k](...LASTV.a)).then(() => { try { window.scrollTo(0, y); } catch (e) {} }).catch(() => {}); }
+      }).catch(() => { hit.busy = false; }); }
+    return Promise.resolve(clone(hit.data));
+  }
+  return raw(action, payload).then(d => { MEM[key] = {t: Date.now(), data: d}; return clone(d); });
+}
+function raw(action, payload) {
   return new Promise((res, rej) => {
     SMX().withSuccessHandler(r => {
       if (r && r.ok) return res(r.data);
@@ -405,9 +530,24 @@ $('#loginF').addEventListener('submit', e => {
   }).withFailureHandler(err => { $('#lBtn').disabled = false; $('#lErr').textContent = err.message || 'تعذر الاتصال'; $('#lErr').classList.remove('hidden'); })
     .login($('#lId').value.trim(), $('#lPw').value);
 });
+(() => {
+  let step = 1;
+  const msg = (t, good) => { const m = $('#fgMsg'); m.textContent = t; m.className = 'alert' + (good ? ' ok' : ''); };
+  const show = fg => { $('#loginF').classList.toggle('hidden', fg); $('#fgF').classList.toggle('hidden', !fg); };
+  $('#lForgot').addEventListener('click', () => { step = 1; $('#fgId').value = $('#lId').value.trim(); $('#fgStep2').classList.add('hidden'); $('#fgMsg').className = 'alert hidden'; $('#fgBtn').textContent = 'أرسل الرمز'; show(true); });
+  $('#fgBack').addEventListener('click', () => show(false));
+  $('#fgF').addEventListener('submit', e => {
+    e.preventDefault(); const id = $('#fgId').value.trim(); if (!id) return msg('اكتبي الإيميل أو رقم الجوال');
+    $('#fgBtn').disabled = true;
+    const done = () => { $('#fgBtn').disabled = false; }, err = x => { done(); msg(x && x.message || 'تعذر الاتصال'); };
+    if (step === 1) SMX().withSuccessHandler(r => { done(); if (!r.ok) return msg(r.error); msg(r.msg, true); step = 2; $('#fgStep2').classList.remove('hidden'); $('#fgBtn').textContent = 'غيّري كلمة المرور'; $('#fgCode').focus(); }).withFailureHandler(err).forgotStart(id);
+    else SMX().withSuccessHandler(r => { done(); if (!r.ok) return msg(r.error);
+      $('#lId').value = id; $('#lPw').value = ''; show(false); $('#lErr').textContent = 'تم تغيير كلمة المرور، ادخلي بالكلمة الجديدة'; $('#lErr').className = 'alert ok'; }).withFailureHandler(err).forgotFinish(id, $('#fgCode').value.trim(), $('#fgPw').value);
+  });
+})();
 function logout(silent) {
   if (TOKEN && !silent) SMX().logout(TOKEN);
-  TOKEN = ''; LS.set('tok', ''); ME = null;
+  TOKEN = ''; LS.set('tok', ''); LS.set('meta', ''); ME = null; Object.keys(MEM).forEach(k => delete MEM[k]);
   $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); $('#lPw').value = '';
 }
 
@@ -419,11 +559,11 @@ const VIEWS = [
   ['classes', 'الكلاسات', ['classes_run', 'classes_all']], ['schedule', 'جدول الكلاسات', ['schedule', 'classes_all', 'classes_run']], ['class_stats', 'تحليل الكلاسات', ['classes_stats']],
   ['dues', 'مستحقات المدربات', ['dues']], ['payroll', 'مسيرات الرواتب', ['payroll']], ['employees', 'ملفات الموظف', ['employees']], ['evals', 'تقييم الموظفات', ['evals', 'evals_approve']],
   ['profile', 'ملفي', ['profile']], ['hr', 'الموارد البشرية', null], ['meetings', 'الاجتماعات والمحاضر', null], ['notices', 'التعاميم والإشعارات', null], ['leaves', 'الإجازات', ['leaves_own', 'leaves_manage']], ['ops', 'البلاغات والصيانة', ['ops_report', 'ops_manage']], ['surveys', 'الاستبيانات والرضا', ['surveys']], ['spend', 'طلبات الصرف', ['spend_request', 'spend_approve', 'expenses']], ['finance', 'المالية والحسابات', ['finance']], ['prices', 'الأسعار والعروض', ['prices', 'prices_edit']], ['events', 'الفعاليات والمناسبات', ['events']], ['marketing', 'التسويق والتصوير', ['marketing']], ['gifts', 'هدايا المشتركات', ['gifts']], ['org', 'الهيكل التنظيمي', null], ['expenses', 'المصروفات', ['expenses']], ['members', 'المشتركات', ['members']],
-  ['users', 'المستخدمون', ['users']], ['log', 'سجل النشاط', ['log']], ['settings', 'الإعدادات والمزامنة', ['settings']]
+  ['users', 'المستخدمون', ['users']], ['backup', 'النسخ الاحتياطي والاسترداد', 'owner'], ['log', 'سجل النشاط', ['log']], ['settings', 'الإعدادات والمزامنة', ['settings']]
 ];
-const allowed = () => VIEWS.filter(v => !v[2] || v[2].some(p => ME.perms.includes(p)));
-const ICON = {finance: 'chart-pie', prices: 'tag', events: 'calendar-event', marketing: 'camera', gifts: 'gift', org: 'hierarchy-2', hr: 'briefcase', meetings: 'users-group', notices: 'speakerphone', today: 'sun', dashboard: 'chart-bar', goals: 'target-arrow', shift: 'cash', review: 'checks', bank: 'building-bank', attendance: 'clock-hour-4', pt: 'barbell', classes: 'qrcode', class_stats: 'chart-dots', dues: 'coins', payroll: 'report-money', employees: 'id-badge-2', profile: 'user-circle', leaves: 'calendar-off', ops: 'tool', expenses: 'receipt', spend: 'file-invoice', schedule: 'calendar-week', evals: 'award', surveys: 'mood-smile', members: 'users-group', users: 'user-cog', log: 'history', settings: 'settings'};
-const GROUPS = [['', ['today']], ['الإدارة والأهداف', ['goals', 'dashboard']], ['التسويق والفعاليات', ['prices', 'events', 'marketing', 'gifts']], ['التشغيل اليومي', ['shift', 'review', 'ops', 'surveys', 'members']], ['التدريب والكلاسات', ['classes', 'schedule', 'class_stats', 'pt']], ['الموظفات', ['hr', 'profile', 'notices', 'meetings', 'leaves', 'attendance', 'employees', 'evals', 'org']], ['المالية', ['finance', 'spend', 'bank', 'expenses', 'payroll', 'dues']], ['النظام', ['users', 'log', 'settings']]];
+const allowed = () => VIEWS.filter(v => !v[2] || (v[2] === 'owner' ? ME.role === 'owner' : v[2].some(p => ME.perms.includes(p))));
+const ICON = {finance: 'chart-pie', prices: 'tag', events: 'calendar-event', marketing: 'camera', gifts: 'gift', org: 'hierarchy-2', hr: 'briefcase', meetings: 'users-group', notices: 'speakerphone', today: 'sun', dashboard: 'chart-bar', goals: 'target-arrow', shift: 'cash', review: 'checks', bank: 'building-bank', attendance: 'clock-hour-4', pt: 'barbell', classes: 'qrcode', class_stats: 'chart-dots', dues: 'coins', payroll: 'report-money', employees: 'id-badge-2', profile: 'user-circle', leaves: 'calendar-off', ops: 'tool', expenses: 'receipt', spend: 'file-invoice', schedule: 'calendar-week', evals: 'award', surveys: 'mood-smile', members: 'users-group', users: 'user-cog', backup: 'database-export', log: 'history', settings: 'settings'};
+const GROUPS = [['', ['today']], ['الإدارة والأهداف', ['goals', 'dashboard']], ['التسويق والفعاليات', ['prices', 'events', 'marketing', 'gifts']], ['التشغيل اليومي', ['shift', 'review', 'ops', 'surveys', 'members']], ['التدريب والكلاسات', ['classes', 'schedule', 'class_stats', 'pt']], ['الموظفات', ['hr', 'profile', 'notices', 'meetings', 'leaves', 'attendance', 'employees', 'evals', 'org']], ['المالية', ['finance', 'spend', 'bank', 'expenses', 'payroll', 'dues']], ['النظام', ['users', 'backup', 'log', 'settings']]];
 const BPRI = ['classes', 'shift', 'goals', 'review', 'hr', 'ops', 'leaves', 'pt', 'profile', 'dashboard'];
 const BADGE = {}, SHORT = {finance: 'المالية', prices: 'الأسعار', events: 'الفعاليات', marketing: 'التسويق', gifts: 'الهدايا', org: 'الهيكل', hr: 'الموارد', meetings: 'الاجتماعات', notices: 'التعاميم', today: 'اليوم', shift: 'الوردية', classes: 'الكلاسات', goals: 'الأهداف', review: 'المطابقة', ops: 'البلاغات', leaves: 'الإجازات', pt: 'التدريب', profile: 'ملفي', dashboard: 'اللوحة', spend: 'الصرف', schedule: 'الجدول', surveys: 'الرضا', evals: 'التقييم'};
 const navItem = v => `<a data-v="${v[0]}"><i class="ti ti-${ICON[v[0]] || 'point'}" aria-hidden="true"></i><span>${v[1]}</span>${BADGE[v[0]] ? `<span class="bdg">${BADGE[v[0]]}</span>` : ''}</a>`;
@@ -450,15 +590,28 @@ function go(view) {
   $('#main').innerHTML = '<div class="loading">جاري التحميل…</div>';
   Promise.resolve(V[view]()).catch(e => { $('#main').innerHTML = `<h1>تعذر فتح الصفحة</h1><div class="alert">${esc(e.message)}</div>`; });
 }
+function boot(d) {
+  ME = d.me; META = d;
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  renderNav();
+  $('#who').innerHTML = `<div class="whoName"><span class="av">${esc(String(ME.name || '').trim().charAt(0))}</span><div><b>${esc(ME.name)}</b><small>${esc(ME.roleName)}</small></div></div><div class="row" style="gap:6px;margin-top:8px"><button class="btn ghost sm" id="pwC">كلمة المرور</button><button class="btn ghost sm" id="out">خروج</button></div><div class="sig" style="margin-top:10px;text-align:right">تم التطوير من قبل Majed Aboalkher</div>`;
+  $('#out').addEventListener('click', () => logout());
+  $('#pwC').addEventListener('click', changePass);
+}
 function start() {
-  call('me').then(d => {
-    ME = d.me; META = d;
-    $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
-    renderNav();
-    $('#who').innerHTML = `<b>${esc(ME.name)}</b><br>${esc(ME.roleName)}<br><button class="btn ghost sm" id="out">خروج</button><div class="sig" style="margin-top:10px;text-align:right">تم التطوير من قبل Majed Aboalkher</div>`;
-    $('#out').addEventListener('click', () => logout());
-    go((location.hash || '').slice(1));
-  }).catch(() => logout(true));
+  let cached = null; try { cached = JSON.parse(LS.get('meta') || 'null'); } catch (e) {}
+  if (cached && cached.me) { boot(cached); go((location.hash || '').slice(1)); }
+  raw('me').then(d => {
+    LS.set('meta', JSON.stringify(d));
+    if (!cached || JSON.stringify(cached) !== JSON.stringify(d)) { boot(d); if (!cached) go((location.hash || '').slice(1)); }
+  }).catch(e => { if (!cached || !/./.test(TOKEN)) logout(true); else if (/الجلسة/.test(e.message)) logout(true); });
+}
+function changePass() {
+  modal(`<h2 style="margin-top:0">تغيير كلمة المرور</h2><div class="split"><label>كلمة المرور الحالية<input id="cpO" type="password" class="ltr" autocomplete="current-password"></label><label>الجديدة<input id="cpN" type="password" class="ltr" autocomplete="new-password" placeholder="6 أحرف على الأقل"></label><label>تأكيد الجديدة<input id="cpN2" type="password" class="ltr" autocomplete="new-password"></label></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="cpOk">حفظ</button><button class="btn ghost" data-x>إلغاء</button></div>`, () => {
+    $('#cpOk').onclick = () => { if ($('#cpN').value !== $('#cpN2').value) return toast('التأكيد ما يطابق الكلمة الجديدة', true);
+      call('my_password', {old: $('#cpO').value, password: $('#cpN').value}).then(() => { closeModal(); toast('تم تغيير كلمة المرور'); }).catch(fail); };
+  });
 }
 const V = {};
 
@@ -747,7 +900,7 @@ V.today = async () => {
   if (views.has('classes')) qa.push(['classes', 'qrcode', 'كلاساتي والباركود']);
   if (views.has('ops')) qa.push(['ops', 'tool', 'رفع بلاغ']);
   if (views.has('leaves')) qa.push(['leaves', 'calendar-plus', ME.perms.includes('leaves_manage') ? 'الإجازات' : 'طلب إجازة']);
-  let html = `<div class="top"><div><div class="hello">${esc(hello)}</div><h1>${arDate(d.date)}</h1></div></div>`;
+  let html = `<div class="top todayHero"><div><div class="hello">${esc(hello)}</div><h1>${arDate(d.date)}</h1><p class="motto2">${esc(["كل دقيقة تفرق", "فريق واحد، هدف واحد", "طاقة، التزام، نتيجة", "كل مشتركة تستاهل أفضل تجربة"][new Date().getDate() % 4])}</p></div></div>`;
   if (d.goal) {
     const pct = d.goal.min ? Math.min(100, Math.round(d.goal.actual / d.goal.min * 100)) : 0;
     html += `<div class="goalbox" data-go="goals"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>هدف الشهر (الحد الأدنى): ${fmt(d.goal.min)} ريال</b><b class="pos">${pct}% (${fmt(d.goal.actual)})</b></div><div class="bar"><i style="width:${pct}%"></i></div><div class="note">${d.goal.pace && d.goal.pace.needPerDay != null ? 'المطلوب يوميًا ' + fmt(d.goal.pace.needPerDay) + ' ريال لين آخر الشهر' : 'الفعلي من تقرير مبيعات جيماوي'}</div></div>`;
@@ -1971,7 +2124,7 @@ V.members = async () => {
 /* ================= المستخدمون ================= */
 V.users = async () => {
   const d = await call('users_list');
-  page(`<div class="top"><div><h1>المستخدمون (${d.users.filter(u => u.active).length} نشط)</h1><p class="lede">كل مستخدم يدخل بإيميله أو جواله وكلمة مرور تحددها له. اختر الدور، وعدّل البوابات اللي يشوفها حسب الحاجة.</p></div><button class="btn" id="uAdd">+ مستخدم جديد</button></div>
+  page(`<div class="top"><div><h1>المستخدمون (${d.users.filter(u => u.active).length} نشط)</h1><p class="lede">كل مستخدم يدخل بإيميله أو جواله وكلمة مرور تحددها له. اختر الدور، وعدّل البوابات اللي يشوفها حسب الحاجة.</p></div><div class="row">${ME.role === 'owner' ? '<button class="btn ghost" id="uStaff"><i class="ti ti-users-plus" aria-hidden="true"></i> حسابات الموظفات حسب القسم</button>' : ''}<button class="btn" id="uAdd">+ مستخدم جديد</button></div></div>
   <div class="scroll panel"><table><thead><tr><th>الاسم</th><th>الإيميل</th><th class="n">الجوال</th><th>الدور</th><th>البوابات</th><th>آخر دخول</th><th></th></tr></thead><tbody>
   ${d.users.map(u => `<tr class="${u.active ? '' : 'off'}"><td>${esc(u.name)}${u.active ? '' : ' <span class="tag m">موقوف</span>'}</td><td class="note">${esc(u.email)}</td><td class="n">${esc(u.phone)}</td><td><span class="tag">${esc(u.roleName)}</span>${!u.empId && u.role !== 'owner' ? '<br><span class="tag w" title="ما تقدر تطلب إجازة أو تشوف ملفها لين تربطها">غير مربوط بملف موظفة</span>' : ''}</td><td class="note">${u.perms.map(p => esc(META.perms[p] || p)).join('، ')}</td><td class="note">${esc(u.lastLogin || '—')}</td><td><button class="btn ghost sm" data-u="${esc(u.id)}">تعديل</button></td></tr>`).join('')}</tbody></table></div>`);
   const form = u => modal(`<h2 style="margin-top:0">${u.id ? 'تعديل ' + esc(u.name) : 'مستخدم جديد'}</h2>
@@ -1993,7 +2146,50 @@ V.users = async () => {
     if (!u.id) $('#uR').onchange();
   });
   $('#uAdd').addEventListener('click', () => form({role: 'reception', perms: META.presets.reception}));
+  $('#uStaff') && $('#uStaff').addEventListener('click', staffAccounts);
   $$('[data-u]').forEach(b => b.addEventListener('click', () => form(d.users.find(x => x.id === b.dataset.u))));
+};
+
+const ST_AR = {create: ['بننشئ لها حساب', ''], created: ['تم الإنشاء', ''], exists: ['لها حساب', 'm'], link: ['بنربط حسابها', 'a'], linked: ['تم الربط', ''], other: ['تعارض', 'w'], nophone: ['ما لها جوال', 'w'], dup: ['مكرر', 'w']};
+function staffAccounts() {
+  modal('<h2 style="margin-top:0">حسابات الموظفات حسب القسم</h2><div class="loading">نسحب الإيميلات والجوالات من مالاكايت ونوزع الأقسام… (ممكن تاخذ دقيقة)</div>');
+  const show = (d, applied) => {
+    const P = d.plan, n = st => P.filter(x => x.status === st).length, byDept = {};
+    P.forEach(x => (byDept[x.dept] = byDept[x.dept] || []).push(x));
+    $('#modalRoot .modal>div').innerHTML = `<h2 style="margin-top:0">حسابات الموظفات حسب القسم</h2>
+    ${d.malError ? '<div class="alert">ما قدرنا نسحب من مالاكايت: ' + esc(d.malError) + '<br>بنكمل بالبيانات الموجودة في ملفات الموظفات.</div>' : d.mal ? '<div class="alert ok">مالاكايت: قرينا ' + d.mal.parsed + ' ملف، وكمّلنا بيانات ' + d.mal.filled + ' موظفة.</div>' : ''}
+    <p class="note">اسم الدخول: الإيميل (أو الجوال). كلمة المرور: رقم الجوال. النظافة والكافي والأمن ما لهم حسابات. الحسابات الموجودة ما نغيّر صلاحياتها.</p>
+    ${Object.keys(byDept).map(dp => `<h2>${esc(dp)} <span class="tag m">${byDept[dp].length}</span></h2><div class="scroll"><table><thead><tr><th>الاسم</th><th>الإيميل</th><th class="n">الجوال</th><th>الدور</th><th>الحالة</th></tr></thead><tbody>${byDept[dp].map(x => `<tr><td>${esc(x.name)}</td><td class="note">${esc(x.email || '—')}</td><td class="n">${esc(x.phone || '—')}</td><td><span class="tag" title="${esc(x.permNames.join('، '))}">${esc(x.roleName)}</span>${x.perms.includes('schedule') ? '<br><small class="note">+ تعديل جدول الكلاسات</small>' : ''}</td><td><span class="tag ${(ST_AR[x.status] || ['', 'm'])[1]}">${(ST_AR[x.status] || [x.status])[0]}</span>${x.note ? '<br><small class="note">' + esc(x.note) + '</small>' : ''}</td></tr>`).join('')}</tbody></table></div>`).join('') || '<p class="note">ما فيه موظفات في الأقسام اللي لها حسابات. تأكد من الأقسام في ملفات الموظف.</p>'}
+    <div class="row" style="margin-top:14px">${!applied && (n('create') + n('link')) ? `<button class="btn" id="stGo">إنشاء ${n('create')} حساب${n('link') ? ' وربط ' + n('link') : ''}</button>` : ''}<button class="btn ghost" data-x>${applied ? 'تم' : 'إلغاء'}</button></div>`;
+    $$('#modalRoot [data-x]').forEach(b => b.onclick = () => { closeModal(); if (applied) V.users(); });
+    $('#stGo') && ($('#stGo').onclick = () => { $('#stGo').disabled = true; $('#stGo').textContent = 'جاري الإنشاء…';
+      call('staff_accounts', {apply: true}).then(r => { toast('تم إنشاء الحسابات'); show(Object.assign(r, {mal: d.mal, malError: d.malError}), true); }).catch(e => { fail(e); $('#stGo').disabled = false; }); });
+  };
+  call('staff_accounts', {sync: true}).then(d => show(d, false)).catch(e => { closeModal(); fail(e); });
+}
+
+/* ================= النسخ الاحتياطي والاسترداد ================= */
+V.backup = async () => {
+  const d = await call('backups_list'), when = a => esc(String(a).replace('T', ' ').slice(0, 16));
+  page(`<div class="top"><div><h1>النسخ الاحتياطي والاسترداد</h1><p class="lede">كل ليلة تنحفظ نسخة كاملة من بيانات البوابة في درايف المالك تلقائيًا، ونحتفظ بآخر 30 يوم. لو انحذف شي بالغلط، اختر نسخة قبل الحذف وارجع القسم اللي تبيه بس.</p></div><button class="btn" id="bkNow"><i class="ti ti-device-floppy" aria-hidden="true"></i> نسخة الحين</button></div>
+  ${d.status && d.status.ok === false ? '<div class="alert">آخر نسخة تلقائية ما نجحت: ' + esc(d.status.msg) + '</div>' : ''}
+  <div class="kpis"><div class="kpi lead"><small>آخر نسخة</small><b>${d.list[0] ? when(d.list[0].at).slice(5) : '—'}</b><em>${d.list[0] ? esc(d.list[0].kind) : 'ما فيه نسخ لسه'}</em></div><div class="kpi"><small>عدد النسخ المحفوظة</small><b>${d.list.length}</b><em>اليومية تنحذف بعد 30 يوم</em></div></div>
+  <div class="panel scroll"><table><thead><tr><th>الوقت</th><th>النوع</th><th>بواسطة</th><th></th></tr></thead><tbody>
+  ${d.list.map(b => `<tr><td class="n">${when(b.at)}</td><td><span class="tag ${b.kind === 'يومية' ? '' : b.kind === 'يدوية' ? 'a' : 'm'}">${esc(b.kind)}</span></td><td>${esc(b.by)}</td><td><button class="btn ghost sm" data-bk="${esc(b.id)}">استرداد من هذه النسخة</button></td></tr>`).join('') || '<tr><td colspan="4" class="note">أول نسخة تلقائية الليلة. تقدر تاخذ نسخة الحين من الزر فوق.</td></tr>'}</tbody></table></div>`);
+  $('#bkNow').onclick = () => { $('#bkNow').disabled = true; call('backup_now').then(() => { toast('تم حفظ نسخة'); V.backup(); }).catch(e => { fail(e); $('#bkNow').disabled = false; }); };
+  $$('[data-bk]').forEach(b => b.onclick = () => {
+    modal('<h2 style="margin-top:0">استرداد</h2><div class="loading">نقارن النسخة بالبيانات الحالية…</div>');
+    call('backup_info', {id: b.dataset.bk}).then(r => {
+      $('#modalRoot .modal>div').innerHTML = `<h2 style="margin-top:0">استرداد من نسخة ${when(r.backup.at)}</h2>
+      <p class="note">اختر الأقسام اللي تبي ترجعها لحالها في هذي النسخة. كل شي انضاف أو تعدّل فيها بعد وقت النسخة بيروح. قبل الاسترداد ناخذ نسخة من الوضع الحالي، فتقدر تتراجع.</p>
+      <div class="scroll" style="max-height:46vh"><table><thead><tr><th></th><th>القسم</th><th class="n">في النسخة</th><th class="n">الحين</th></tr></thead><tbody>${r.sheets.filter(x => x.then !== null).map(x => `<tr><td><input type="checkbox" data-sh="${x.name}"></td><td>${esc(x.ar)}${x.name === 'Users' ? ' <span class="tag w">يرجّع كلمات المرور القديمة</span>' : ''}</td><td class="n">${x.then}</td><td class="n ${x.now !== x.then ? 'neg' : ''}">${x.now}</td></tr>`).join('')}</tbody></table></div>
+      <label style="margin-top:10px">للتأكيد اكتب كلمة «استرداد»<input id="bkC"></label>
+      <div class="row" style="margin-top:14px"><button class="btn warn" id="bkGo">استرداد الأقسام المختارة</button><button class="btn ghost" data-x>إلغاء</button></div>`;
+      $$('#modalRoot [data-x]').forEach(x => x.onclick = closeModal);
+      $('#bkGo').onclick = () => { const sheets = $$('[data-sh]').filter(c => c.checked).map(c => c.dataset.sh); if (!sheets.length) return toast('اختر قسم واحد على الأقل', true);
+        $('#bkGo').disabled = true; call('backup_restore', {id: b.dataset.bk, sheets, confirm: $('#bkC').value}).then(x => { closeModal(); toast('تم استرداد: ' + x.restored.join('، ')); V.backup(); }).catch(e => { fail(e); $('#bkGo').disabled = false; }); };
+    }).catch(e => { closeModal(); fail(e); });
+  });
 };
 
 /* ================= السجل ================= */
@@ -2030,6 +2226,7 @@ V.settings = async () => {
 };
 
 /* ================= البدء ================= */
+Object.keys(V).forEach(k => { const f = V[k]; V[k] = (...a) => { LASTV = {k, a}; RKEYS = new Set(); return f(...a); }; Object.assign(V[k], f); });
 if (TOKEN) start(); else { $('#login').classList.remove('hidden'); }
 }
 </script>
