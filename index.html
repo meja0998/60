@@ -1277,6 +1277,53 @@ function contractTag(e) {
   const t = new Date().toISOString().slice(0, 10), soon = new Date(Date.now() + 60 * 864e5).toISOString().slice(0, 10);
   return `<span class="tag ${e.contractEnd < t ? 'm' : e.contractEnd <= soon ? 'w' : ''}" title="نهاية العقد">${e.contractEnd < t ? 'انتهى ' : 'ينتهي '}${esc(e.contractEnd)}</span>`;
 }
+function contractsForm(d) {
+  const T = d.contractTypes || {}, today = new Date().toISOString().slice(0, 10);
+  const list = d.list.filter(e => e.active).sort((a, b) => (a.dept || 'ي').localeCompare(b.dept || 'ي', 'ar') || a.name.localeCompare(b.name, 'ar'));
+  const addY = (iso, n) => { const p = iso.split('-').map(Number), dt = new Date(Date.UTC(p[0] + n, p[1] - 1, p[2])); dt.setUTCDate(dt.getUTCDate() - 1); return dt.toISOString().slice(0, 10); };
+  const opts = sel => '<option value="">—</option>' + Object.keys(T).map(k => '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + esc(T[k]) + '</option>').join('');
+  const row = e => '<tr data-ct="' + esc(e.id) + '"><td><b>' + esc(e.name) + '</b></td><td>' + (e.dept ? '<span class="tag">' + esc(e.dept) + '</span>' : '<span class="note">—</span>') + '</td>'
+    + '<td><select data-f="contractType">' + opts(e.contractType || '') + '</select></td>'
+    + '<td><input type="date" data-f="contractStart" value="' + esc(e.contractStart || '') + '"></td>'
+    + '<td><input type="date" data-f="contractEnd" value="' + esc(e.contractEnd || '') + '"></td><td></td></tr>';
+  modal('<h2 style="margin-top:0">تواريخ العقود (' + list.length + ' موظفة)</h2>'
+    + '<p class="note">عبّي نوع العقد وبدايته ونهايته للكل من هنا، واحفظ مرة وحدة. بعدها ينبهك الموقع في صفحة «اليوم» قبل انتهاء أي عقد بـ60 يوم.</p>'
+    + '<div class="panel" style="margin-bottom:10px"><div class="split">' + fld('نوع العقد<select id="qT">' + opts('fixed') + '</select>') + fld('بداية العقد<input type="date" id="qS" value="' + today + '">')
+    + fld('المدة<select id="qY"><option value="1">سنة</option><option value="2">سنتين</option><option value="3">3 سنوات</option></select>') + '</div>'
+    + '<div class="row" style="margin-top:8px"><button class="btn ghost sm" id="qEmpty">عبّي الفاضي بس</button><button class="btn ghost sm" id="qAll">عبّي الكل</button>'
+    + '<span class="note">تاريخ النهاية ينحسب تلقائيًا، وتقدر تعدّل أي سطر بعدها.</span></div></div>'
+    + '<div class="scroll" style="max-height:46vh"><table><thead><tr><th>الموظفة</th><th>القسم</th><th>نوع العقد</th><th>بداية العقد</th><th>نهاية العقد</th><th>المتبقي</th></tr></thead><tbody id="ctB">'
+    + (list.length ? list.map(row).join('') : '<tr><td colspan="6" class="note">ما فيه موظفات على رأس العمل.</td></tr>') + '</tbody></table></div>'
+    + '<div class="row" style="margin-top:12px"><button class="btn" id="ctGo">حفظ الكل</button><button class="btn ghost" data-x>إلغاء</button></div>', m => {
+    m.firstElementChild.style.width = 'min(1040px,100%)';
+    const rows = () => $$('#ctB tr[data-ct]'), fieldOf = (tr, k) => tr.querySelector('[data-f="' + k + '"]');
+    const mark = tr => {
+      const en = fieldOf(tr, 'contractEnd').value, c = tr.lastElementChild;
+      if (!en) { c.innerHTML = '<span class="note">—</span>'; return; }
+      const n = Math.round((Date.parse(en) - Date.parse(today)) / 864e5);
+      c.innerHTML = n < 0 ? '<span class="tag m">انتهى من ' + (-n) + ' يوم</span>' : '<span class="tag' + (n <= 60 ? ' w' : '') + '">باقي ' + n + ' يوم</span>';
+    };
+    rows().forEach(tr => { mark(tr);
+      fieldOf(tr, 'contractEnd').onchange = () => mark(tr);
+      fieldOf(tr, 'contractStart').onchange = () => { const e = fieldOf(tr, 'contractEnd'), s = fieldOf(tr, 'contractStart').value; if (s && !e.value) { e.value = addY(s, +$('#qY').value || 1); mark(tr); } };
+    });
+    const fill = onlyEmpty => {
+      const ty = $('#qT').value, st = $('#qS').value, y = +$('#qY').value || 1;
+      if (!st) return toast('اختر تاريخ بداية العقد', true);
+      let n = 0;
+      rows().forEach(tr => { const s = fieldOf(tr, 'contractStart'), e = fieldOf(tr, 'contractEnd');
+        if (onlyEmpty && (s.value || e.value)) return;
+        fieldOf(tr, 'contractType').value = ty; s.value = st; e.value = ty === 'open' ? '' : addY(st, y); mark(tr); n++; });
+      toast(n ? 'انعبّى ' + n + ' سطر، راجعها واحفظ' : 'كل السطور معبّاة');
+    };
+    $('#qEmpty').onclick = () => fill(true);
+    $('#qAll').onclick = () => { if (confirm('تبغى تكتب نفس التواريخ على كل الموظفات، حتى اللي معبّاة؟')) fill(false); };
+    $('#ctGo').onclick = () => {
+      const payload = rows().map(tr => { const o = {id: tr.dataset.ct}; tr.querySelectorAll('[data-f]').forEach(x => o[x.dataset.f] = x.value); return o; });
+      call('contracts_save', {list: payload}).then(r => { closeModal(); toast(r.saved ? 'انحفظ ' + r.saved + ' عقد' : 'ما فيه تغيير جديد'); V.employees(); }).catch(fail);
+    };
+  });
+}
 const completeness = e => { const f = ['phone', 'email', 'iban', 'bank', 'nationalId']; return Math.round(f.filter(x => e[x]).length / f.length * 100); };
 const DEPTS = ['الإدارة', 'الاستقبال', 'التدريب', 'النظافة', 'الكافي', 'الأمن والسائق', 'التسويق', 'المحاسبة', 'الصيانة'];
 const DEPT_ICON = {'الإدارة': 'crown', 'الاستقبال': 'device-desktop', 'التدريب': 'barbell', 'النظافة': 'spray', 'الكافي': 'coffee', 'الأمن والسائق': 'shield-check', 'التسويق': 'speakerphone', 'المحاسبة': 'calculator', 'الصيانة': 'tool'};
@@ -1290,7 +1337,7 @@ V.employees = async (dept) => {
     .sort((a, b) => (a.dept || 'ي').localeCompare(b.dept || 'ي', 'ar') || a.name.localeCompare(b.name, 'ar'));
   const title = cur === '' ? '' : cur === '_none' ? 'بدون قسم' : cur === '_off' ? 'انتهت خدمتهم' : cur;
   page('<div class="top"><div><h1>ملفات الموظف' + (title ? ': ' + esc(title) : '') + ' (' + shown.length + ')</h1><p class="lede">اختر القسم. كل ملف فيه البيانات والقسم والعقد والتأمينات والمستندات. مالاكايت يعبّي الخانات الفاضية بس.</p></div>'
-    + '<div class="row">' + syncLine(d.sync) + '<button class="btn ghost" id="eSync">سحب من مالاكايت الآن</button><button class="btn ghost" id="eFromPay">إضافة الناقصين من المسير</button>' + (d.owner ? '<button class="btn ghost" id="eDepts">توزيع الأقسام</button>' : '') + '<button class="btn" id="eAdd">+ موظف</button></div></div>'
+    + '<div class="row">' + syncLine(d.sync) + '<button class="btn ghost" id="eSync">سحب من مالاكايت الآن</button><button class="btn ghost" id="eFromPay">إضافة الناقصين من المسير</button><button class="btn ghost" id="eContracts">تواريخ العقود</button>' + (d.owner ? '<button class="btn ghost" id="eDepts">توزيع الأقسام</button>' : '') + '<button class="btn" id="eAdd">+ موظف</button></div></div>'
     + (d.diag && d.diag.links === 0 ? '<div class="alert a">ما لقيت روابط ملفات الموظفات في مالاكايت. أرسل لمطور البوابة لقطة لصفحة موظفة في مالاكايت.</div>' : '')
     + '<div class="deptgrid">' + cards.map(([k, t, ic, n]) => '<button class="dept' + (cur === k ? ' on' : '') + '" data-dept="' + esc(k) + '"><i class="ti ti-' + ic + '" aria-hidden="true"></i><span>' + esc(t) + '</span><b>' + n + '</b></button>').join('') + '</div>'
     + '<div class="scroll panel"><table><thead><tr><th>الاسم</th><th>القسم</th><th>الوظيفة</th><th class="n">الجوال</th><th>الإيميل</th><th>الآيبان</th><th class="n">المستندات</th><th style="width:10%">اكتمال الملف</th><th>العقد</th><th></th></tr></thead><tbody>'
@@ -1301,6 +1348,7 @@ V.employees = async (dept) => {
   $$('[data-dept]').forEach(b => b.addEventListener('click', () => V.employees(b.dataset.dept)));
   $$('[data-open]').forEach(b => b.addEventListener('click', () => empView(b.dataset.open, true)));
   $$('[data-edel]').forEach(b => b.addEventListener('click', () => empView(b.dataset.edel, true).then(() => { const x = $('#eDel'); if (x) x.click(); })));
+  $('#eContracts').addEventListener('click', () => contractsForm(d));
   $('#eAdd').addEventListener('click', () => empForm({active: true, dept: DEPTS.includes(cur) ? cur : ''}, true));
   $('#eSync').addEventListener('click', e => { e.target.disabled = true; e.target.textContent = 'جاري السحب…'; call('emp_sync').then(r => { toast('تم: ' + r.parsed + ' ملف، تحديث ' + r.filled); V.employees(); }).catch(er => { fail(er); e.target.disabled = false; }); });
   $('#eFromPay').addEventListener('click', () => { if (!confirm('إضافة ملف لكل اسم في آخر مسير رواتب ما له ملف؟')) return; call('emp_from_payroll', {}).then(r => { modal('<h2 style="margin-top:0">من مسير ' + mlab(r.ym) + '</h2>' + (r.added.length ? '<p>انضاف ' + r.added.length + ' ملف:</p><p>' + r.added.map(esc).join('، ') + '</p>' : '<p>كل اللي في المسير لهم ملفات.</p>') + '<button class="btn" data-x>تمام</button>'); V.employees(); }).catch(fail); });
@@ -1460,7 +1508,7 @@ const NK = {circular: ['', 'تعميم'], notice: ['w', 'إشعار'], warning: 
 const nTag = (k, w) => '<span class="tag ' + (NK[k] || ['', k])[0] + '">' + (NK[k] || ['', k])[1] + (w ? ' رقم ' + w : '') + '</span>';
 /* ================= الأسعار ونوافذ العروض ================= */
 const W100 = 'width:100%;box-sizing:border-box';
-const fld = (lab, inner, full) => '<label' + (full ? ' style="display:block;margin-top:8px"' : '') + '>' + lab + inner + '</label>';
+const fld = (lab, inner, full) => '<label' + (full ? ' style="display:block;margin-top:8px"' : '') + '>' + lab + (inner == null ? '' : inner) + '</label>';
 const PST = {approved: ['معتمد', ''], proposed: ['مقترح', 'a'], archived: ['مؤرشف', 'm']};
 const dshort = iso => iso ? +iso.slice(8, 10) + ' ' + AR_MON[+iso.slice(5, 7) - 1] : '';
 V.prices = async () => {
