@@ -559,11 +559,11 @@ const VIEWS = [
   ['classes', 'الكلاسات', ['classes_run', 'classes_all']], ['schedule', 'جدول الكلاسات', ['schedule', 'classes_all', 'classes_run']], ['class_stats', 'تحليل الكلاسات', ['classes_stats']],
   ['dues', 'مستحقات المدربات', ['dues']], ['payroll', 'مسيرات الرواتب', ['payroll']], ['employees', 'ملفات الموظف', ['employees']], ['evals', 'تقييم الموظفات', ['evals', 'evals_approve']],
   ['profile', 'ملفي', ['profile']], ['hr', 'الموارد البشرية', null], ['meetings', 'الاجتماعات والمحاضر', null], ['notices', 'التعاميم والإشعارات', null], ['leaves', 'الإجازات', ['leaves_own', 'leaves_manage']], ['ops', 'البلاغات والصيانة', ['ops_report', 'ops_manage']], ['surveys', 'الاستبيانات والرضا', ['surveys']], ['spend', 'طلبات الصرف', ['spend_request', 'spend_approve', 'expenses']], ['finance', 'المالية والحسابات', ['finance', 'dashboard', 'expenses']], ['prices', 'الأسعار والعروض', ['prices', 'prices_edit']], ['events', 'الفعاليات والمناسبات', ['events']], ['marketing', 'التسويق والتصوير', ['marketing']], ['gifts', 'هدايا المشتركات', ['gifts']], ['org', 'الهيكل التنظيمي', null],
-  ['users', 'المستخدمون', ['users']], ['backup', 'النسخ الاحتياطي والاسترداد', 'owner'], ['log', 'سجل النشاط', ['log']], ['settings', 'الإعدادات والمزامنة', ['settings']]
+  ['month', 'ملف الشهر', ['month']], ['users', 'المستخدمون', ['users']], ['backup', 'النسخ الاحتياطي والاسترداد', 'owner'], ['log', 'سجل النشاط', ['log']], ['settings', 'الإعدادات والمزامنة', ['settings']]
 ];
 const allowed = () => VIEWS.filter(v => !v[2] || (v[2] === 'owner' ? ME.role === 'owner' : v[2].some(p => ME.perms.includes(p))));
-const ICON = {finance: 'chart-pie', prices: 'tag', events: 'calendar-event', marketing: 'camera', gifts: 'gift', org: 'hierarchy-2', hr: 'briefcase', meetings: 'users-group', notices: 'speakerphone', today: 'sun', dashboard: 'chart-bar', goals: 'target-arrow', shift: 'cash', review: 'checks', bank: 'building-bank', attendance: 'clock-hour-4', pt: 'barbell', classes: 'qrcode', class_stats: 'chart-dots', dues: 'coins', payroll: 'report-money', employees: 'id-badge-2', profile: 'user-circle', leaves: 'calendar-off', ops: 'tool', expenses: 'receipt', spend: 'file-invoice', schedule: 'calendar-week', evals: 'award', surveys: 'mood-smile', members: 'users-group', users: 'user-cog', backup: 'database-export', log: 'history', settings: 'settings'};
-const GROUPS = [['', ['today']], ['الإدارة والأهداف', ['goals']], ['التسويق والفعاليات', ['prices', 'events', 'marketing', 'gifts']], ['التشغيل اليومي', ['shift', 'review', 'ops', 'surveys']], ['التدريب والكلاسات', ['classes', 'schedule', 'class_stats', 'pt']], ['الموظفات', ['hr', 'profile', 'notices', 'meetings', 'leaves', 'employees', 'evals', 'org']], ['المالية', ['finance', 'spend', 'bank', 'payroll', 'dues']], ['النظام', ['users', 'backup', 'log', 'settings']]];
+const ICON = {month: 'calendar-stats', finance: 'chart-pie', prices: 'tag', events: 'calendar-event', marketing: 'camera', gifts: 'gift', org: 'hierarchy-2', hr: 'briefcase', meetings: 'users-group', notices: 'speakerphone', today: 'sun', dashboard: 'chart-bar', goals: 'target-arrow', shift: 'cash', review: 'checks', bank: 'building-bank', attendance: 'clock-hour-4', pt: 'barbell', classes: 'qrcode', class_stats: 'chart-dots', dues: 'coins', payroll: 'report-money', employees: 'id-badge-2', profile: 'user-circle', leaves: 'calendar-off', ops: 'tool', expenses: 'receipt', spend: 'file-invoice', schedule: 'calendar-week', evals: 'award', surveys: 'mood-smile', members: 'users-group', users: 'user-cog', backup: 'database-export', log: 'history', settings: 'settings'};
+const GROUPS = [['', ['today']], ['الإدارة والأهداف', ['goals', 'month']], ['التسويق والفعاليات', ['prices', 'events', 'marketing', 'gifts']], ['التشغيل اليومي', ['shift', 'review', 'ops', 'surveys']], ['التدريب والكلاسات', ['classes', 'schedule', 'class_stats', 'pt']], ['الموظفات', ['hr', 'profile', 'notices', 'meetings', 'leaves', 'employees', 'evals', 'org']], ['المالية', ['finance', 'spend', 'bank', 'payroll', 'dues']], ['النظام', ['users', 'backup', 'log', 'settings']]];
 const BPRI = ['classes', 'shift', 'goals', 'review', 'hr', 'ops', 'leaves', 'pt', 'profile', 'finance'];
 const BADGE = {}, SHORT = {finance: 'المالية', prices: 'الأسعار', events: 'الفعاليات', marketing: 'التسويق', gifts: 'الهدايا', org: 'الهيكل', hr: 'الموارد', meetings: 'الاجتماعات', notices: 'التعاميم', today: 'اليوم', shift: 'الوردية', classes: 'الكلاسات', goals: 'الأهداف', review: 'المطابقة', ops: 'البلاغات', leaves: 'الإجازات', pt: 'التدريب', profile: 'ملفي', dashboard: 'اللوحة', spend: 'الصرف', schedule: 'الجدول', surveys: 'الرضا', evals: 'التقييم'};
 const navItem = v => `<a data-v="${v[0]}"><i class="ti ti-${ICON[v[0]] || 'point'}" aria-hidden="true"></i><span>${v[1]}</span>${BADGE[v[0]] ? `<span class="bdg">${BADGE[v[0]]}</span>` : ''}</a>`;
@@ -866,28 +866,96 @@ V.attendance = async (ym) => {
 };
 
 /* ================= التدريب الشخصي ================= */
-V.pt = async () => {
-  const d = await call('pt');
-  const own = !ME.perms.includes('pt_all');
+V.pt = async (ym) => {
+  const d = await call('pt', {ym: ym || ''});
+  const own = !d.canAll, lock = d.closedMonth;
   const groups = {}; d.list.forEach(r => (groups[r.trainer || 'بدون مدربة'] = groups[r.trainer || 'بدون مدربة'] || []).push(r));
-  const eff = r => { const done = r.mine && r.mine.done != null ? r.mine.done : r.done; const rem = r.total != null && done != null ? Math.max(0, r.total - done) : r.remaining; return {done, rem}; };
-  const active = r => !(r.mine && r.mine.closed) && !/منته|ملغ/.test(r.status || '');
-  page(`<div class="top"><div><h1>${own ? 'كلاساتي ومتدرباتي' : 'التدريب الشخصي'}: ${d.list.filter(active).length} اشتراك مفتوح</h1>
-  <p class="lede">من جيماوي مباشرة: المدربة والمتدربة والكلاس وعدد الجلسات والمتبقي. ${own ? 'سجّلي الجلسات المنفذة، وأقفلي الكلاس لما تخلص جلساته. الإدارة تشوف كل تحديث.' : 'المدربة تسجل الجلسات وتقفل كلاساتها، وتشوف التحديث هنا مع اسمها ووقته.'}</p></div>${syncLine(d.sync)}</div>
-  ${!d.list.length ? `<div class="alert a">ما وصلت بيانات التدريب الشخصي من جيماوي بعد.${d.headers && d.headers.length ? ' أعمدة الصفحة: ' + esc(d.headers.join('، ')) : ' شغّل المزامنة من الإعدادات.'}</div>` : ''}
-  <div class="split">${(own ? d.trainers : d.trainers).map(t => { const list = Object.keys(groups).filter(n => sameName(n, t.name)).flatMap(n => groups[n]); const open = list.filter(active);
-    return `<div class="panel"><b>${esc(t.name)}</b><div class="note">${open.length} متدربة مفتوحة · ${fmt(open.reduce((a, r) => a + (eff(r).rem || 0), 0))} جلسة متبقية</div><div class="note">جيماوي: ${fmt(t.pending)} جلسة معلقة · عمولة معلقة <b>${fmt(t.due, 2)}</b></div></div>`; }).join('')}</div>
-  ${Object.keys(groups).sort().map(n => `<h2>${esc(n)} (${groups[n].filter(active).length} مفتوح)</h2>
-  <div class="scroll panel"><table><thead><tr><th>المتدربة</th><th>الكلاس</th><th class="n">الجلسات</th><th class="n">المنفذ (جيماوي)</th><th class="n">المنفذ (المدربة)</th><th class="n">المتبقي</th><th class="n">الانتهاء</th><th>الحالة</th><th>مقفل</th><th>آخر تحديث</th></tr></thead><tbody>
-  ${groups[n].sort((a, b) => active(b) - active(a)).map(r => { const e = eff(r); return `<tr class="${active(r) ? '' : 'off'}"><td>${esc(r.member)}</td><td>${esc(r.cls)}</td><td class="n">${fmt(r.total)}</td><td class="n">${fmt(r.done)}</td>
-  <td class="n"><input type="number" min="0" ${r.total ? 'max="' + r.total + '"' : ''} data-done="${esc(r.key)}" value="${r.mine && r.mine.done != null ? r.mine.done : ''}" placeholder="${r.done ?? ''}"></td>
-  <td class="n"><b>${fmt(e.rem)}</b></td><td class="n">${esc(r.end)}</td><td>${esc(r.status)}</td><td><input type="checkbox" data-close="${esc(r.key)}"${r.mine && r.mine.closed ? ' checked' : ''} aria-label="مقفل"></td>
-  <td class="note">${r.mine ? esc(r.mine.by + ' ' + r.mine.at.slice(0, 10)) : ''}</td></tr>`; }).join('')}</tbody></table></div>`).join('')}`);
+  const active = r => !(r.mine && r.mine.closed) && !/منته|ملغ/.test(r.status || '') && r.remaining !== 0;
+  const openList = d.list.filter(active);
+  const sessM = d.list.reduce((a, r) => a + r.month.length, 0);
+  const srcTag = r => r.src === 'yad' ? '<span class="tag a">يدوي</span>' : '<span class="tag">جيماوي</span>';
+  const chip = s => `<span class="tag" title="${esc(s.by)}">${dshort(s.date)}${lock ? '' : ` <a href="#" data-dels="${esc(s.id)}" aria-label="حذف">×</a>`}</span>`;
+  page(`<div class="top"><div><h1>${own ? 'متدرباتي' : 'التدريب الشخصي'}: ${openList.length} باقة مفتوحة</h1>
+  <p class="lede">كل باقة ومتدرباتها ومدربتها وجلساتها. سجّلي كل جلسة بتاريخها عشان تدخل في مؤشر الشهر ومستحقات المدربة. ${d.canAll ? 'تقدر تضيف باقة يدويًا إذا ما وصلت من جيماوي.' : ''}</p></div>
+  <div class="row">${monthSel('ptM', d.months, d.ym)}${d.canAll ? '<button class="btn" id="ptNew">+ باقة جديدة</button>' : ''}</div></div>
+  ${lock ? `<div class="alert a">شهر ${mlab(d.ym)} مقفل${lock.by ? ' — أقفله ' + esc(lock.by) : ''}. ما ينفع تسجيل أو حذف جلسات فيه.</div>` : ''}
+  <div class="cards">
+    <div class="card"><b>${fmt(openList.length)}</b><span>باقة مفتوحة</span></div>
+    <div class="card"><b>${fmt(sessM)}</b><span>جلسة في ${mlab(d.ym)}</span></div>
+    <div class="card"><b>${fmt(openList.reduce((a, r) => a + (r.remaining || 0), 0))}</b><span>جلسة متبقية</span></div>
+    <div class="card"><b>${fmt(Object.keys(groups).length)}</b><span>مدربة</span></div>
+  </div>
+  ${!d.list.length ? `<div class="alert a">ما فيه باقات تدريب شخصي بعد.${d.headers && d.headers.length ? ' أعمدة صفحة جيماوي المحفوظة: ' + esc(d.headers.join(' ، ')) + '. اربطها من «الإعدادات والمزامنة».' : ' شغّل المزامنة من «الإعدادات والمزامنة»، أو أضف باقة يدويًا.'}</div>` : ''}
+  ${Object.keys(groups).sort().map(n => {
+    const g = groups[n], op = g.filter(active);
+    return `<h2>${esc(n)} <span class="note">${op.length} باقة مفتوحة · ${fmt(g.reduce((a, r) => a + r.month.length, 0))} جلسة في ${mlab(d.ym)} · ${fmt(op.reduce((a, r) => a + (r.remaining || 0), 0))} متبقية</span></h2>
+    <div class="scroll panel"><table><thead><tr><th>المتدربة</th><th>الكلاس</th><th>المصدر</th><th class="n">جلسات الباقة</th><th class="n">المنفذ</th><th class="n">المتبقي</th><th>جلسات ${mlab(d.ym)}</th><th>النهاية</th><th>الحالة</th><th></th></tr></thead><tbody>
+    ${g.sort((a, b) => (active(b) - active(a)) || String(a.member).localeCompare(String(b.member), 'ar')).map(r => `<tr class="${active(r) ? '' : 'off'}" data-k="${esc(r.key)}">
+      <td>${esc(r.member)}${r.memberNo ? ' <span class="note">' + esc(r.memberNo) + '</span>' : ''}</td>
+      <td>${esc(r.cls)}</td><td>${srcTag(r)}</td><td class="n">${fmt(r.total)}</td>
+      <td class="n">${r.src === 'gym' ? `<input type="number" min="0" ${r.total ? 'max="' + r.total + '"' : ''} data-done="${esc(r.key)}" value="${r.mine && r.mine.done != null ? r.mine.done : ''}" placeholder="${r.done ?? ''}" aria-label="المنفذ">` : fmt(r.done)}</td>
+      <td class="n"><b>${fmt(r.remaining)}</b></td>
+      <td>${r.month.length ? r.month.map(chip).join(' ') : '<span class="note">—</span>'}</td>
+      <td>${esc(r.end)}</td><td>${esc(r.status)}</td>
+      <td class="row">${lock ? '' : `<button class="btn ghost sm" data-add="${esc(r.key)}">+ جلسة</button>`}
+        ${r.src === 'gym' ? `<label class="note"><input type="checkbox" data-close="${esc(r.key)}"${r.mine && r.mine.closed ? ' checked' : ''}> مقفل</label>`
+          : (d.canAll ? `<button class="btn ghost sm" data-edit="${esc(r.id)}">تعديل</button><button class="btn ghost sm" data-del="${esc(r.id)}">حذف</button>` : '')}</td></tr>`).join('')}
+    </tbody></table></div>`;
+  }).join('')}`);
+  $('#ptM').addEventListener('change', e => V.pt(e.target.value));
   const save = key => { const done = $(`[data-done="${CSS.escape(key)}"]`).value, closed = $(`[data-close="${CSS.escape(key)}"]`).checked;
-    call('pt_close', {key, done, closed}).then(() => toast(closed ? 'تم إقفال الكلاس' : 'تم الحفظ')).catch(fail); };
+    call('pt_close', {key, done, closed}).then(() => toast(closed ? 'تم إقفال الباقة' : 'تم الحفظ')).catch(fail); };
   $$('[data-done]').forEach(el => el.addEventListener('change', () => save(el.dataset.done)));
   $$('[data-close]').forEach(el => el.addEventListener('change', () => save(el.dataset.close)));
+  $$('[data-add]').forEach(b => b.addEventListener('click', () => ptSession(d, b.dataset.add)));
+  $$('[data-dels]').forEach(a => a.addEventListener('click', e => { e.preventDefault();
+    if (!confirm('نحذف الجلسة؟')) return;
+    call('pt_session_del', {id: a.dataset.dels}).then(() => { toast('انحذفت'); V.pt(d.ym); }).catch(fail); }));
+  if (d.canAll) {
+    $('#ptNew').addEventListener('click', () => ptSubForm(d, null));
+    $$('[data-edit]').forEach(b => b.addEventListener('click', () => ptSubForm(d, d.list.find(x => x.id === b.dataset.edit))));
+    $$('[data-del]').forEach(b => b.addEventListener('click', () => {
+      const r = d.list.find(x => x.id === b.dataset.del); if (!r) return;
+      if (!confirm(`نحذف باقة ${r.member}؟` + (r.all ? ` فيها ${r.all} جلسة مسجلة وراح تنحذف معها.` : ''))) return;
+      call('pt_sub_delete', {id: r.id, withSessions: true}).then(() => { toast('انحذفت الباقة'); V.pt(d.ym); }).catch(fail); }));
+  }
 };
+function ptSession(d, key) {
+  const r = d.list.find(x => x.key === key); if (!r) return;
+  const R = d.ym + '-01';
+  modal(`<h3>جلسة جديدة — ${esc(r.member)}</h3>
+  <p class="note">${esc(r.cls)} · المدربة ${esc(r.trainer)}${r.remaining != null ? ' · المتبقي ' + r.remaining + ' جلسة' : ''}</p>
+  ${fld('تاريخ الجلسة', `<input type="date" id="psD" value="${todayStr()}" min="${R}" style="${W100}">`, 1)}
+  ${fld('ملاحظة (اختياري)', `<input id="psN" placeholder="مثال: ركزنا على الإطالة" style="${W100}">`, 1)}
+  <div class="row" style="margin-top:12px"><button class="btn ghost" data-x>إلغاء</button><button class="btn" id="psGo">سجّلي الجلسة</button></div>`, () => {
+    $('#psGo').addEventListener('click', () => call('pt_session_add', {subId: key, date: $('#psD').value, note: $('#psN').value})
+      .then(() => { closeModal(); toast('انسجّلت الجلسة'); V.pt(d.ym); }).catch(fail));
+  });
+}
+function ptSubForm(d, r) {
+  r = r || {};
+  const names = (d.trainers || []).map(t => t.name);
+  modal(`<h3>${r.id ? 'تعديل باقة' : 'باقة تدريب شخصي جديدة'}</h3>
+  <div class="split">
+    ${fld('المتدربة', `<input id="pbM" value="${esc(r.member || '')}" style="${W100}">`)}
+    ${fld('رقم العضوية (اختياري)', `<input id="pbNo" class="ltr" value="${esc(r.memberNo || '')}" style="${W100}">`)}
+    ${fld('الباقة أو الكلاس', `<input id="pbC" value="${esc(r.cls || '')}" placeholder="مثال: 12 جلسة" style="${W100}">`)}
+    ${fld('المدربة', `<input id="pbT" list="pbTL" value="${esc(r.trainer || '')}" style="${W100}"><datalist id="pbTL">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>`)}
+    ${fld('عدد جلسات الباقة', `<input type="number" min="1" id="pbQ" value="${r.total ?? ''}" style="${W100}">`)}
+    ${fld('قيمة الباقة (ريال)', `<input type="number" min="0" id="pbP" value="${r.price ?? ''}" style="${W100}">`)}
+    ${fld('جلسات منفذة قبل التسجيل هنا', `<input type="number" min="0" id="pbO" value="${r.opening || 0}" style="${W100}">`)}
+    ${fld('الحالة', `<input id="pbS" value="${esc(r.status || 'نشط')}" style="${W100}">`)}
+    ${fld('بداية الباقة', `<input type="date" id="pbF" value="${esc((r.start || '').slice(0, 10))}" style="${W100}">`)}
+    ${fld('نهاية الباقة', `<input type="date" id="pbE" value="${esc((r.end || '').slice(0, 10))}" style="${W100}">`)}
+  </div>
+  ${fld('ملاحظة', `<input id="pbN" value="${esc(r.note || '')}" style="${W100}">`, 1)}
+  <div class="row" style="margin-top:12px"><button class="btn ghost" data-x>إلغاء</button><button class="btn" id="pbGo">حفظ</button></div>`, () => {
+    $('#pbGo').addEventListener('click', () => call('pt_sub_save', {id: r.id || '', member: $('#pbM').value, memberNo: $('#pbNo').value, cls: $('#pbC').value,
+      trainer: $('#pbT').value, total: $('#pbQ').value, price: $('#pbP').value, opening: $('#pbO').value, status: $('#pbS').value,
+      start: $('#pbF').value, end: $('#pbE').value, note: $('#pbN').value})
+      .then(() => { closeModal(); toast('انحفظت الباقة'); V.pt(d.ym); }).catch(fail));
+  });
+}
 /* ================= الأهداف والمؤشرات ================= */
 const TRG = {red: 'يحتاج قرار', amber: 'انتبه', ok: 'سليم', green: 'تحقق 🎉', na: 'غير مقاس'};
 V.today = async () => {
@@ -1012,7 +1080,7 @@ V.leaves = async (year) => {
   const b = d.balance, other = Object.entries(b.other || {}).map(([k, n]) => `${esc(d.types[k] ? d.types[k].name : k)} ${n}`).join('، ');
   page(`<div class="top"><div><h1>إجازاتي</h1><p class="lede">اطلبي إجازتك من هنا، وتوصل للإدارة مباشرة. الرصيد يتحدّث بعد الموافقة.</p></div></div>
   <div class="kpis"><div class="kpi lead"><small>رصيدي المتاح ${d.year}</small><b>${fmt(b.available, b.available % 1 ? 1 : 0)} يوم</b><em>${b.pending ? 'منها ' + b.pending + ' بانتظار الموافقة' : 'الإجازة السنوية'}</em></div>
-  <div class="kpi"><small>استحقاق السنة</small><b>${fmt(b.entitlement, b.entitlement % 1 ? 1 : 0)}</b><em>${b.opening ? 'ومرحّل ' + b.opening : 'يوم'}</em></div>
+  <div class="kpi"><small>استحقاق سنة العقد</small><b>${fmt(b.entitlement, b.entitlement % 1 ? 1 : 0)}</b><em>${b.cycle === 'contract' ? 'يوم · من ' + esc(b.from) + ' إلى ' + esc(b.to) : 'يوم'}</em></div>
   <div class="kpi"><small>المأخوذ</small><b>${b.used}</b><em>${other || 'يوم سنوية'}</em></div></div>
   ${leaveForm(d.types)}
   <div class="panel"><h2 style="margin-top:0">طلباتي</h2><table><thead><tr><th>النوع</th><th>الفترة</th><th>الأيام</th><th>الحالة</th><th>التفاصيل</th><th></th></tr></thead><tbody>${leaveRows(d.list, false)}</tbody></table></div>`);
@@ -1026,10 +1094,10 @@ async function leavesAdmin(year) {
   <div class="kpi"><small>في إجازة اليوم</small><b>${out.length}</b><em>${out.map(l => esc(l.name)).join('، ') || '—'}</em></div>
   <div class="kpi"><small>أيام سنوية مأخوذة ${d.year}</small><b>${fmt(d.balances.reduce((a, b) => a + b.used, 0))}</b><em>لكل الموظفات</em></div></div>
   <div class="panel"><h2 style="margin-top:0">الطلبات</h2><table><thead><tr><th>الموظفة والنوع</th><th>الفترة</th><th>الأيام</th><th>الحالة</th><th>التفاصيل</th><th></th></tr></thead><tbody>${leaveRows(d.list, true)}</tbody></table></div>
-  <div class="panel"><h2 style="margin-top:0">الأرصدة ${d.year}</h2><p class="note">«المرحّل» رصيد من السنة اللي قبل أو تعديل يدوي (يقبل سالب). اكتبيه واضغطي خارج الخانة يتحفظ.</p>
-  <table><thead><tr><th>الموظفة</th><th>سنوات الخدمة</th><th>الاستحقاق</th><th>المرحّل</th><th>المأخوذ</th><th>معلّق</th><th>المتاح</th></tr></thead><tbody>
-  ${d.balances.map(b => `<tr><td>${esc(b.name)}<br><span class="note">${esc(b.job)}</span></td><td>${b.years == null ? '<span class="tag a">بدون تاريخ مباشرة</span>' : b.years}</td><td>${b.entitlement}</td>
-   <td><input type="number" step="0.5" style="width:80px" data-lob="${esc(b.empId)}" value="${b.opening || ''}" placeholder="0"></td><td>${b.used}</td><td>${b.pending || ''}</td><td><b class="${b.available < 0 ? 'neg' : ''}">${b.available}</b></td></tr>`).join('') || '<tr><td colspan="7" class="note">ما فيه ملفات موظفات</td></tr>'}</tbody></table></div>
+  <div class="panel"><h2 style="margin-top:0">أرصدة الإجازات</h2><p class="note">رصيد كل موظفة يبدأ من <b>تاريخ عقدها</b>، لا من أول السنة الميلادية، وما فيه رصيد مرحّل: كل سنة عقد تبدأ من جديد. خانة «تسوية» للحالات الاستثنائية فقط (تقبل سالب)، اكتبيها واضغطي خارج الخانة يتحفظ.</p>
+  <table><thead><tr><th>الموظفة</th><th>سنة العقد الحالية</th><th>سنوات الخدمة</th><th>الاستحقاق</th><th>المستحق حتى اليوم</th><th>تسوية</th><th>المأخوذ</th><th>معلّق</th><th>المتاح</th></tr></thead><tbody>
+  ${d.balances.map(b => `<tr><td>${esc(b.name)}<br><span class="note">${esc(b.job)}</span></td><td>${b.cycle === 'contract' ? esc(b.from) + '<br><span class="note">إلى ' + esc(b.to) + ' · السنة ' + b.serviceYear + '</span>' : '<span class="tag a">بدون تاريخ عقد</span>'}</td><td>${b.years == null ? '—' : b.years}</td><td>${b.entitlement}</td><td>${fmt(b.accrued, b.accrued % 1 ? 1 : 0)}</td>
+   <td><input type="number" step="0.5" style="width:80px" data-lob="${esc(b.empId)}" value="${b.opening || ''}" placeholder="0"></td><td>${b.used}</td><td>${b.pending || ''}</td><td><b class="${b.available < 0 ? 'neg' : ''}">${b.available}</b></td></tr>`).join('') || '<tr><td colspan="9" class="note">ما فيه ملفات موظفات</td></tr>'}</tbody></table></div>
   ${d.balances.length ? leaveForm(d.types, d.balances) : ''}`);
   $('#lvY').addEventListener('change', e => V.leaves(+e.target.value));
   $$('[data-lob]').forEach(i => i.addEventListener('change', () => call('leave_balance_set', {empId: i.dataset.lob, year: d.year, opening: i.value}).then(() => { toast('تم حفظ الرصيد'); V.leaves(d.year); }).catch(fail)));
@@ -1164,6 +1232,67 @@ V.class_stats = async (range) => {
 };
 
 const sameName = (a, b) => { const n = s => String(s || '').replace(/[\sـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه'); a = n(a); b = n(b); return !!a && !!b && (a === b || a.startsWith(b) || b.startsWith(a)); };
+
+/* ================= ملف الشهر ================= */
+V.month = async (ym) => {
+  const d = await call('month_get', {ym: ym || ''});
+  const s = d.sum, stops = d.todo.filter(x => x.stop), warn = d.todo.filter(x => !x.stop);
+  const money = (v, suf) => v == null ? '—' : fmt(v) + (suf === false ? '' : ' ريال');
+  page(`<div class="top"><div><h1>ملف ${esc(d.label)}</h1>
+  <p class="lede">كل شيء عن الشهر في صفحة وحدة: الإيراد والمصروف والرواتب والكلاسات والتدريب الشخصي. وإذا خلص الشهر وراجعته، أقفله عشان ما أحد يعدّل فيه ويختلط بالشهر الجديد.</p></div>
+  <div class="row">${monthSel('moM', d.months, d.ym)}<button class="btn ghost" id="moX">تصدير الملف Excel</button>
+  ${d.closed ? (ME.role === 'owner' ? '<button class="btn ghost" id="moOpen">فتح الشهر للتعديل</button>' : '') : '<button class="btn" id="moClose">إقفال الشهر</button>'}</div></div>
+  ${d.closed ? `<div class="alert ok"><b>الشهر مقفل.</b> أقفله ${esc(d.closed.by)} في ${esc(String(d.closed.at).slice(0, 10))}${d.closed.note ? ' — ' + esc(d.closed.note) : ''}. ما أحد يقدر يعدّل بيانات هذا الشهر إلا المالك.</div>`
+    : d.running ? '<div class="alert">الشهر شغّال الحين. تقدر تقفله بعد ما ينتهي وتراجع أرقامه.</div>' : '<div class="alert a">الشهر انتهى وما انقفل بعد. راجع النواقص تحت وأقفله.</div>'}
+  <div class="cards">
+    <div class="card"><b>${money(s.income, false)}</b><span>إيراد الشهر</span></div>
+    <div class="card"><b>${money(s.expenses, false)}</b><span>المصروفات</span></div>
+    <div class="card"><b>${s.payroll == null ? '—' : fmt(s.payroll)}</b><span>الرواتب</span></div>
+    <div class="card"><b class="${s.net == null ? '' : s.net >= 0 ? 'pos' : 'neg'}">${s.net == null ? '—' : fmt(s.net)}</b><span>صافي الشهر</span></div>
+  </div>
+  <div class="cards">
+    <div class="card"><b>${fmt(s.classes)}</b><span>كلاس</span></div>
+    <div class="card"><b>${fmt(s.visits)}</b><span>حضور كلاسات</span></div>
+    <div class="card"><b>${fmt(s.sessions)}</b><span>جلسة تدريب شخصي</span></div>
+    <div class="card"><b>${fmt(s.members)}</b><span>متدربة في التدريب الشخصي</span></div>
+  </div>
+  <div class="cards">
+    <div class="card"><b>${fmt(s.shifts)}</b><span>وردية</span></div>
+    <div class="card"><b>${fmt(s.meetings)}</b><span>اجتماع</span></div>
+    <div class="card"><b>${fmt(s.tickets)}</b><span>بلاغ</span></div>
+    <div class="card"><b>${fmt(s.events)}</b><span>فعالية</span></div>
+  </div>
+  <h2>قبل ما تقفل الشهر</h2>
+  ${!d.todo.length ? '<div class="alert ok">كل شيء مكتمل. الشهر جاهز للإقفال.</div>'
+    : `<div class="panel"><ul style="margin:0;padding-inline-start:18px">
+      ${stops.map(x => `<li><span class="tag w">لازم</span> ${esc(x.what)}: <b>${fmt(x.n)}</b></li>`).join('')}
+      ${warn.map(x => `<li><span class="tag a">يفضّل</span> ${esc(x.what)}: <b>${fmt(x.n)}</b></li>`).join('')}
+    </ul></div>`}
+  ${d.trainers.length ? `<h2>المدربات في ${esc(d.label)}</h2>
+  <div class="scroll panel"><table><thead><tr><th>المدربة</th><th class="n">كلاسات</th><th class="n">حضور الكلاسات</th><th class="n">جلسات تدريب شخصي</th></tr></thead><tbody>
+  ${d.trainers.map(t => `<tr><td>${esc(t.name)}</td><td class="n">${fmt(t.classes)}</td><td class="n">${fmt(t.visits)}</td><td class="n">${fmt(t.sessions)}</td></tr>`).join('')}
+  </tbody></table></div>` : ''}`);
+  $('#moM').addEventListener('change', e => V.month(e.target.value));
+  $('#moX').addEventListener('click', async e => { await xlsDown(e.target, 'month_export', {ym: d.ym}); e.target.disabled = false; });
+  if ($('#moClose')) $('#moClose').addEventListener('click', () => monthCloseForm(d));
+  if ($('#moOpen')) $('#moOpen').addEventListener('click', () => {
+    const note = prompt('ليش نفتح ' + d.label + '؟ (تنكتب في السجل)');
+    if (note == null) return;
+    call('month_open', {ym: d.ym, note}).then(() => { toast('انفتح الشهر'); V.month(d.ym); }).catch(fail);
+  });
+};
+function monthCloseForm(d) {
+  const stops = d.todo.filter(x => x.stop);
+  modal(`<h3>إقفال ${esc(d.label)}</h3>
+  <p class="note">بعد الإقفال ما أحد يقدر يسجّل وردية أو كلاس أو مصروف أو جلسة تدريب في هذا الشهر، إلا المالك. تقدر تفتحه مرة ثانية وقت ما تبي.</p>
+  ${stops.length ? `<div class="alert a"><b>فيه نواقص:</b><ul style="margin:0;padding-inline-start:18px">${stops.map(x => `<li>${esc(x.what)}: ${fmt(x.n)}</li>`).join('')}</ul>
+    <label><input type="checkbox" id="moF"> أقفل الشهر مع النواقص</label></div>` : '<div class="alert ok">ما فيه نواقص.</div>'}
+  ${fld('ملاحظة الإقفال (اختياري)', `<input id="moN" placeholder="مثال: راجعته مع المحاسب" style="${W100}">`, 1)}
+  <div class="row" style="margin-top:12px"><button class="btn ghost" data-x>إلغاء</button><button class="btn" id="moGo">أقفل الشهر</button></div>`, () => {
+    $('#moGo').addEventListener('click', () => call('month_close', {ym: d.ym, note: $('#moN').value, force: $('#moF') ? $('#moF').checked : false})
+      .then(() => { closeModal(); toast('انقفل الشهر'); V.month(d.ym); }).catch(fail));
+  });
+}
 
 /* ================= مستحقات المدربات ================= */
 V.dues = async (ym) => {
@@ -1837,7 +1966,36 @@ const QUALN = ['', 'ضعيف', 'يحتاج تحسين', 'جيد', 'جيد جدً
 const scoreTag = v => v == null ? '<span class="note">—</span>' : '<b class="' + (v >= 85 ? 'sc-hi' : v < 65 ? 'sc-lo' : '') + '">' + v + '</b>';
 const stTag = st => '<span class="tag ' + (EVST[st] || EVST.none)[1] + '">' + (EVST[st] || EVST.none)[0] + '</span>';
 const lastYms = n => { const out = []; let [y, m] = thisYm().split('-').map(Number); for (let i = 0; i < n; i++) { out.push(y + '-' + String(m).padStart(2, '0')); if (--m < 1) { m = 12; y--; } } return out; };
-const evHead = t => '<div class="evtabs">' + [['m', 'التقييم الشهري'], ['q', 'التقييم الربعي'], ['f', 'الموظفة المميزة']].map(x => '<button class="btn ' + (x[0] === t ? '' : 'ghost') + ' sm" data-evt="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
+const evHead = t => '<div class="evtabs">' + [['m', 'التقييم الشهري'], ['q', 'التقييم الربعي'], ['f', 'الموظفة المميزة'], ['a', 'جوائز كل 3 أشهر']].map(x => '<button class="btn ' + (x[0] === t ? '' : 'ghost') + ' sm" data-evt="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
+async function evAwards(q) {
+  const d = await call('awards_get', {q: q || V.evals._q || ''}); V.evals._q = d.q;
+  const ql = x => x.replace('-Q', ' — الربع ');
+  const row = (c, x, i) => '<tr class="' + (x.ready ? '' : 'off') + '"><td class="n">' + (x.ready ? i + 1 : '—') + '</td><td><b>' + esc(x.name) + '</b>'
+    + (c.chosen && c.chosen.empId === x.empId ? ' <span class="tag">المختارة</span>' : (!c.chosen && c.auto && c.auto.empId === x.empId ? ' <span class="tag a">ترشيح البوابة</span>' : ''))
+    + '</td><td>' + esc(x.trackName || '') + '</td><td class="n">' + (x.score == null ? '—' : fmt(x.score, 1)) + '</td>'
+    + '<td class="n">' + x.n + ' من ' + d.allMonths.length + '</td><td class="n">' + x.approved + '</td>'
+    + '<td>' + (x.viol ? '<span class="tag w">عليها ' + x.viol + ' مخالفة</span>' : x.ready ? '<span class="tag">مؤهلة</span>' : '<span class="tag m">بيانات ناقصة</span>') + '</td>'
+    + '<td>' + (d.canApprove && x.viol === 0 && x.score != null ? '<button class="btn ghost sm" data-aw="' + c.key + '|' + esc(x.empId) + '">اعتمدها</button>' : '') + '</td></tr>';
+  page(evHead('a') + '<div class="top"><div><h1>جوائز كل ثلاثة أشهر</h1>'
+    + '<p class="lede">البوابة تقرأ مؤشرات الثلاثة أشهر وتعطيك الترشيح لحالها: أفضل موظفة استقبال، وأفضل مدربة، وأفضل موظفة في النادي. الترتيب بمتوسط درجة الشهور، والمخالفات تحرم من الترشيح. القرار الأخير يبقى لك.</p></div>'
+    + '<div class="row"><label>الربع<select id="awQ">' + d.qs.map(x => '<option value="' + x + '"' + (x === d.q ? ' selected' : '') + '>' + ql(x) + '</option>').join('') + '</select></label></div></div>'
+    + (d.done ? '' : '<div class="alert a">الربع ما خلص بعد: محسوبة على ' + d.months.length + ' شهر من 3. الترشيح يتغير لين يكمل الربع.</div>')
+    + '<div class="cards">' + Object.keys(d.cats).map(k => { const c = d.cats[k], w = c.chosen || c.auto;
+      return '<div class="card"><span>' + esc(c.name) + '</span><b>' + (w ? esc(w.name) : '—') + '</b>'
+        + '<span class="note">' + (w ? 'بدرجة ' + fmt(w.score, 1) + (c.chosen ? ' · معتمدة' : ' · ترشيح آلي') : 'ما فيه بيانات تكفي') + '</span></div>'; }).join('') + '</div>'
+    + Object.keys(d.cats).map(k => { const c = d.cats[k];
+      return '<h2>' + esc(c.name) + ' <span class="note">' + esc(c.prize) + '</span></h2>'
+        + (c.chosen ? '<div class="alert ok">المعتمدة: <b>' + esc(c.chosen.name) + '</b> — اعتمدها ' + esc(c.chosen.by) + (d.canApprove ? ' <button class="btn ghost sm" data-awx="' + k + '">إلغاء الاعتماد</button>' : '') + '</div>' : '')
+        + '<div class="scroll panel"><table><thead><tr><th class="n">#</th><th>الموظفة</th><th>الدور</th><th class="n">متوسط الدرجة</th><th class="n">شهور محسوبة</th><th class="n">معتمدة</th><th>الحالة</th><th></th></tr></thead><tbody>'
+        + (c.list.length ? c.list.map((x, i) => row(c, x, i)).join('') : '<tr><td colspan="8" class="note">ما فيه موظفات في هذي الفئة</td></tr>')
+        + '</tbody></table></div>'; }).join('')
+    + '<p class="note">«شهور محسوبة» = كم شهر فيه مؤشرات. لازم شهرين على الأقل عشان تترشح. «معتمدة» = كم تقييم شهري معتمد من المدير العام.</p>');
+  $('#awQ').addEventListener('change', e => evAwards(e.target.value));
+  $$('[data-aw]').forEach(b => b.addEventListener('click', () => { const [cat, empId] = b.dataset.aw.split('|');
+    call('awards_set', {q: d.q, cat, empId}).then(() => { toast('انعتمدت'); evAwards(d.q); }).catch(fail); }));
+  $$('[data-awx]').forEach(b => b.addEventListener('click', () => call('awards_set', {q: d.q, cat: b.dataset.awx, empId: ''})
+    .then(() => { toast('انلغى الاعتماد'); evAwards(d.q); }).catch(fail)));
+}
 function evPending(d) {
   const all = (d.pending || []).filter(x => d.canApprove || x.by === ME.name), p = all.filter(x => x.status !== 'approved'), done = all.filter(x => x.status === 'approved').slice(0, 15);
   if (!d.canApprove && !p.length) return '';
@@ -1852,7 +2010,7 @@ function evPending(d) {
     + '<p class="note">«مسودة» = انحفظ وما انرفع. «بانتظار الاعتماد» = رفعته المشرفة. الاعتماد يطلّعه للموظفة في «ملفي»، والرفض يرجعه للمشرفة مع سببك.</p></div>';
 }
 const evTabs = () => $$('[data-evt]').forEach(b => b.addEventListener('click', () => V.evals(b.dataset.evt)));
-V.evals = async (tab) => { tab = tab || V.evals._t || 'm'; V.evals._t = tab; return tab === 'q' ? evQuarter() : tab === 'f' ? evFeatured() : evMonthly(); };
+V.evals = async (tab) => { tab = tab || V.evals._t || 'm'; V.evals._t = tab; return tab === 'q' ? evQuarter() : tab === 'f' ? evFeatured() : tab === 'a' ? evAwards() : evMonthly(); };
 async function evMonthly(ym) {
   const d = await call('evals_list', {ym: ym || V.evals._ym}); V.evals._ym = d.ym;
   const st = d.staff.filter(x => x.track !== 'none'), ok = st.filter(x => x.status === 'approved'), pend = st.filter(x => x.status === 'submitted'), pen = st.filter(x => x.penalty);
@@ -2239,7 +2397,33 @@ V.backup = async () => {
         $('#bkGo').disabled = true; call('backup_restore', {id: b.dataset.bk, sheets, confirm: $('#bkC').value}).then(x => { closeModal(); toast('تم استرداد: ' + x.restored.join('، ')); V.backup(); }).catch(e => { fail(e); $('#bkGo').disabled = false; }); };
     }).catch(e => { closeModal(); fail(e); });
   });
+  if (ME.role === 'owner') resetSection();
 };
+
+async function resetSection() {
+  const d = await call('reset_groups');
+  const el = document.createElement('div');
+  el.innerHTML = '<h2>تجهيز الانطلاق</h2>'
+    + '<p class="lede">إحنا الحين في فترة تجربة. قبل ما نبدأ رسميًا، صفّر بيانات التجربة عشان الشهر الأول يبدأ نظيف. البوابة تأخذ نسخة احتياطية كاملة قبل أي تصفير، وتقدر ترجع لها من فوق.</p>'
+    + '<div class="panel"><b>وش تبي تصفّر؟</b><div class="split" style="margin-top:8px">'
+    + d.groups.map(g => '<label><input type="checkbox" data-rg="' + g.key + '"' + (g.rows ? '' : ' disabled') + '> ' + esc(g.name)
+      + ' <span class="note">(' + (g.rows ? fmt(g.rows) + ' سجل' : 'فاضي') + ')</span></label>').join('')
+    + '</div><div class="alert ok" style="margin-top:10px"><b>يبقى زي ما هو:</b> ' + d.keep.map(esc).join(' · ') + '</div>'
+    + '<div class="row" style="margin-top:10px"><button class="btn ghost sm" id="rgAll">اختر الكل</button>'
+    + '<label>اكتب كلمة «تصفير» للتأكيد<input id="rgC" placeholder="تصفير"></label>'
+    + '<button class="btn" id="rgGo">صفّر المختار</button></div></div>';
+  $('#main').insertBefore(el, $('#main .foot'));
+  $('#rgAll').addEventListener('click', () => $$('[data-rg]').forEach(c => { if (!c.disabled) c.checked = true; }));
+  $('#rgGo').addEventListener('click', () => {
+    const groups = $$('[data-rg]').filter(c => c.checked).map(c => c.dataset.rg);
+    if (!groups.length) return toast('اختر وش تبي تصفّر');
+    const names = d.groups.filter(g => groups.indexOf(g.key) >= 0).map(g => g.name);
+    if (!confirm('نصفّر: ' + names.join('، ') + '؟ بناخذ نسخة احتياطية قبلها.')) return;
+    $('#rgGo').disabled = true;
+    call('reset_run', {groups, confirm: $('#rgC').value}).then(x => { toast('انصفّر ' + fmt(x.rows) + ' سجل، والنسخة الاحتياطية محفوظة'); V.backup(); })
+      .catch(e => { $('#rgGo').disabled = false; fail(e); });
+  });
+}
 
 /* ================= السجل ================= */
 V.log = async () => {
@@ -2258,12 +2442,24 @@ V.settings = async () => {
   ${d.hasGym ? '' : '<div class="alert">ما أُضيفت بيانات يوزر جيماوي في خصائص السكربت (GYM_USER و GYM_PASS).</div>'}${d.hasMal ? '' : '<div class="alert">ما أُضيفت بيانات يوزر مالاكايت (MAL_USER و MAL_PASS).</div>'}
   <div class="split">${st('gym', 'جيماوي (كل ساعة)')}${st('malEmp', 'ملفات الموظفات من مالاكايت (عند الطلب من زر حسابات الموظفات)')}${st('backup', 'النسخ الاحتياطي (كل ليلة)')}</div>
   <div class="row" style="margin:12px 0"><button class="btn" data-sync="gym">سحب جيماوي الآن</button></div>
+  <h2>ربط أعمدة التدريب الشخصي</h2>
+  <p class="note">البوابة تحاول تعرف أعمدة صفحة التدريب الشخصي في جيماوي لحالها. إذا طلعت البيانات ناقصة أو في العمود الغلط، حدّد كل عمود بنفسك من هنا — بدون ما نعدّل الكود.</p>
+  ${!(d.ptHeaders || []).length ? '<div class="alert a">ما وصلت أعمدة من جيماوي بعد. اضغط «سحب جيماوي الآن» أولًا.</div>'
+    : '<div class="panel"><div class="split">' + Object.keys(d.ptFields).map(k => '<label>' + esc(d.ptFields[k]) + '<select data-ptf="' + k + '"><option value="">— تجاهل —</option>'
+      + d.ptHeaders.map((h, i) => '<option value="' + i + '"' + (d.ptMap && String(d.ptMap[k]) === String(i) ? ' selected' : '') + '>' + esc(h || ('عمود ' + (i + 1))) + '</option>').join('')
+      + '</select></label>').join('')
+    + '</div><div class="row" style="margin-top:10px"><button class="btn" id="ptMapGo">حفظ الربط</button><span class="note">'
+    + (d.ptMap ? 'فيه ربط محفوظ، ويُستخدم في السحب الجاي.' : 'ما فيه ربط محفوظ: البوابة تعرف الأعمدة بنفسها.') + '</span></div></div>'}
   <h2>الإعدادات</h2><div class="row panel">
   <label>الهدف الشهري<input id="sT" type="number" value="${s.target}" style="width:9em"></label><label>سماح التأخير (دقيقة)<input id="sG" type="number" value="${s.grace}"></label>
   <label>نسبة المدربة %<input id="sPc" type="number" value="${s.pct}"></label><label>فرق مقبول في الوردية (ريال)<input id="sTol" type="number" step="0.5" value="${s.tolerance}"></label>
   <label>نسبة التأمينات للمشترك القديم %<input id="sGo" type="number" step="0.05" value="${s.gosiOld}"></label><label>أقصى أجر اشتراك<input id="sGx" type="number" value="${s.gosiMax}"></label><label>أقل أجر اشتراك<input id="sGn" type="number" value="${s.gosiMin}"></label><label>مضاعف الإضافي في المسير<input id="sOt" type="number" step="0.5" value="${s.otMultiplier}"></label><label>الإجازة السنوية (يوم)<input id="sLv" type="number" value="${s.leaveDays}"></label><label>بعد 5 سنوات خدمة<input id="sLv5" type="number" value="${s.leaveDays5}"></label><label>صرف يعتمده المدير العام فوق<input id="sSg" type="number" value="${s.spendGm}"></label><label>ويعتمده ماجد فوق<input id="sSo" type="number" value="${s.spendOwner}"></label><label>سقف كلاسات المدربة أسبوعيًا<input id="sMc" type="number" value="${s.maxClasses}"></label><label>حصص عالية الشدة باليوم<input id="sMh" type="number" value="${s.maxHigh}"></label><label>سعة الكلاس الافتراضية<input id="sCc" type="number" value="${s.classCap}"></label><button class="btn" id="sSave">حفظ</button></div>
   <h2>قواعد تصنيف كشف البنك</h2><p class="note">أول قاعدة تنطبق على العملية تحدد تصنيفها. «الحقل» = عمود التفاصيل أو الوصف في الكشف.</p>
   <div class="scroll panel"><table><thead><tr><th>التصنيف</th><th>الاسم</th><th>الحقل</th><th>يحتوي على</th><th></th></tr></thead><tbody id="rB"></tbody></table><button class="btn ghost sm" id="rAdd" style="margin-top:8px">+ قاعدة</button> <button class="btn sm" id="rSave">حفظ القواعد</button></div>`);
+  if ($('#ptMapGo')) $('#ptMapGo').addEventListener('click', () => {
+    const map = {}; $$('[data-ptf]').forEach(el => map[el.dataset.ptf] = el.value);
+    call('pt_map_save', {map}).then(() => { toast('انحفظ الربط. اسحب جيماوي مرة ثانية عشان يطبّق'); V.settings(); }).catch(fail);
+  });
   const rules = s.bankRules.map(x => Object.assign({}, x));
   const drawR = () => { $('#rB').innerHTML = rules.map((r, i) => `<tr><td><select data-r="${i}" data-f="cat">${Object.keys(BANK_CATS).map(c => `<option value="${c}"${r.cat === c ? ' selected' : ''}>${BANK_CATS[c]}</option>`).join('')}</select></td><td><input data-r="${i}" data-f="label" value="${esc(r.label)}"></td><td><select data-r="${i}" data-f="field"><option value="desc"${r.field === 'desc' ? ' selected' : ''}>الوصف</option><option value="details"${r.field === 'details' ? ' selected' : ''}>التفاصيل</option><option value="any"${r.field === 'any' ? ' selected' : ''}>الاثنين</option></select></td><td><input data-r="${i}" data-f="contains" value="${esc(r.contains)}" class="ltr"></td><td><button class="btn ghost sm" data-rd="${i}">حذف</button></td></tr>`).join('');
     $$('[data-r]').forEach(el => el.onchange = () => rules[+el.dataset.r][el.dataset.f] = el.value); $$('[data-rd]').forEach(b => b.onclick = () => { rules.splice(+b.dataset.rd, 1); drawR(); }); };
