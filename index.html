@@ -531,7 +531,7 @@ $('#loginF').addEventListener('submit', e => {
   SMX().withSuccessHandler(r => {
     $('#lBtn').disabled = false;
     if (!r.ok) { $('#lErr').textContent = r.error; $('#lErr').classList.remove('hidden'); return; }
-    TOKEN = r.token; LS.set('tok', TOKEN); start();
+    TOKEN = r.token; LS.set('tok', TOKEN); JUSTPW = $('#lPw').value; start();
   }).withFailureHandler(err => { $('#lBtn').disabled = false; $('#lErr').textContent = err.message || 'تعذر الاتصال'; $('#lErr').classList.remove('hidden'); })
     .login($('#lId').value.trim(), $('#lPw').value);
 });
@@ -604,13 +604,45 @@ function boot(d) {
   $('#out').addEventListener('click', () => logout());
   $('#pwC').addEventListener('click', changePass);
 }
+let JUSTPW = '';
 function start() {
   let cached = null; try { cached = JSON.parse(LS.get('meta') || 'null'); } catch (e) {}
-  if (cached && cached.me) { boot(cached); go((location.hash || '').slice(1)); }
+  if (cached && cached.me && !cached.me.mustPass) { boot(cached); go((location.hash || '').slice(1)); }
   raw('me').then(d => {
     LS.set('meta', JSON.stringify(d));
-    if (!cached || JSON.stringify(cached) !== JSON.stringify(d)) { boot(d); if (!cached) go((location.hash || '').slice(1)); }
+    if (d.me && d.me.mustPass) return forcePass(d);
+    if (!cached || cached.me.mustPass || JSON.stringify(cached) !== JSON.stringify(d)) { boot(d); if (!cached || cached.me.mustPass) go((location.hash || '').slice(1)); }
   }).catch(e => { if (!cached || !/./.test(TOKEN)) logout(true); else if (/الجلسة/.test(e.message)) logout(true); });
+}
+/** أول دخول بكلمة مرور جهّزتها الإدارة: ما تفتح البوابة إلا بعد ما تختار كلمة مرورها */
+function forcePass(d) {
+  ME = d.me; META = d;
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  $('#nav').innerHTML = '';
+  $('#who').innerHTML = '<div class="whoName"><span class="av">' + esc(String(ME.name || '').trim().charAt(0)) + '</span><div><b>' + esc(ME.name) + '</b><small>' + esc(ME.roleName) + '</small></div></div>';
+  $('#main').innerHTML = '<div class="panel" style="max-width:560px;margin:32px auto">'
+    + '<h1 style="margin-top:0">أهلًا ' + esc(String(ME.name || '').split(' ')[0]) + ' 👋</h1>'
+    + '<div class="alert a">كلمة المرور الحالية جهّزتها لك الإدارة (غالبًا رقم جوالك)، وأي أحد يعرف الرقم يقدر يدخل باسمك. اختاري كلمة مرور تعرفينها أنتِ بس عشان نكمل.</div>'
+    + '<label style="display:block;margin-top:10px">كلمة المرور الحالية<input id="fpO" type="password" class="ltr" autocomplete="current-password" style="width:100%"></label>'
+    + '<label style="display:block;margin-top:8px">كلمة المرور الجديدة (6 أحرف أو أرقام على الأقل)<input id="fpN" type="password" class="ltr" autocomplete="new-password" style="width:100%"></label>'
+    + '<label style="display:block;margin-top:8px">أعيدي كتابتها<input id="fpN2" type="password" class="ltr" autocomplete="new-password" style="width:100%"></label>'
+    + '<div id="fpErr" class="alert hidden"></div>'
+    + '<div class="row" style="margin-top:14px"><button class="btn" id="fpGo">حفظ وادخلي</button>'
+    + '<button class="btn ghost" id="fpOut">خروج</button></div>'
+    + '<p class="note">ما تنفتح أي صفحة قبل هذي الخطوة. إذا نسيتيها بعدين، استخدمي «نسيت كلمة المرور» في صفحة الدخول.</p></div>';
+  if (JUSTPW) { $('#fpO').value = JUSTPW; JUSTPW = ''; }
+  const err = t => { const e = $('#fpErr'); e.textContent = t; e.className = 'alert'; };
+  $('#fpOut').addEventListener('click', () => logout());
+  $('#fpGo').addEventListener('click', () => {
+    const o = $('#fpO').value, n = $('#fpN').value;
+    if (!o) return err('اكتبي كلمة المرور الحالية');
+    if (n.length < 6) return err('الكلمة الجديدة 6 أحرف أو أرقام على الأقل');
+    if (n !== $('#fpN2').value) return err('التأكيد ما يطابق الكلمة الجديدة');
+    $('#fpGo').disabled = true;
+    call('my_password', {old: o, password: n})
+      .then(() => { LS.set('meta', ''); $('#main').innerHTML = '<div class="loading">جاري التحميل…</div>'; start(); })
+      .catch(e2 => { $('#fpGo').disabled = false; err(e2.message || 'ما انحفظت'); });
+  });
 }
 function changePass() {
   modal(`<h2 style="margin-top:0">تغيير كلمة المرور</h2><div class="split"><label>كلمة المرور الحالية<input id="cpO" type="password" class="ltr" autocomplete="current-password"></label><label>الجديدة<input id="cpN" type="password" class="ltr" autocomplete="new-password" placeholder="6 أحرف على الأقل"></label><label>تأكيد الجديدة<input id="cpN2" type="password" class="ltr" autocomplete="new-password"></label></div>
