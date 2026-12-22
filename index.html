@@ -9,7 +9,7 @@
 <title>بوابة ستون دقيقة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" integrity="sha384-hs5SINUk7GPohxRis+rS7grpSWEbtOIJ3sRoseBKg3CDPIKpG55RfSenbvA6ALOt" crossorigin="anonymous" media="print" onload="this.media='all'">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--lime:#c3f73a;--bg:#fff;--panel:#f7faf7;--ink:#17231a;--mute:#5d6a5f;--line:#e2e9e3;--g:#2f9e44;--g2:#1f6e30;--gsoft:#eaf6ec;--warn:#d9480f;--wsoft:#fdefe7;--amber:#b7791f;--asoft:#fdf6e3;--cost:#a9b8ac}
@@ -502,8 +502,13 @@ function raw(action, payload) {
 }
 const fail = e => toast(e.message, true);
 /* مكتبات خارجية تنحمّل وقت الحاجة بس، عشان ما تعطّل فتح الصفحة */
-const LIBS = {XLSX: 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', pdfjsLib: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', qrcode: 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'};
-const lib = g => window[g] ? Promise.resolve(window[g]) : new Promise((res, rej) => { const s = document.createElement('script'); s.src = LIBS[g]; s.async = true;
+// بصمة لكل مكتبة: لو تغيّر الملف على الإنترنت ولو بحرف، المتصفح يرفض تشغيله.
+const LIBS = {
+  XLSX: ['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', 'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw'],
+  pdfjsLib: ['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', 'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e'],
+  qrcode: ['https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js', 'sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1']
+};
+const lib = g => window[g] ? Promise.resolve(window[g]) : new Promise((res, rej) => { const s = document.createElement('script'); s.src = LIBS[g][0]; s.integrity = LIBS[g][1]; s.crossOrigin = 'anonymous'; s.async = true;
   s.onload = () => window[g] ? res(window[g]) : rej(new Error('تعذر تحميل أداة ' + g)); s.onerror = () => rej(new Error('تعذر تحميل أداة ' + g + '، تأكدي من الإنترنت')); document.head.appendChild(s); });
 setTimeout(() => lib('qrcode').catch(() => {}), 1500);
 
