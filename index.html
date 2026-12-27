@@ -472,7 +472,7 @@ const METHODS = {cash: 'نقدي', network: 'شبكة', transfer: 'تحويل', 
 /* ================= الاتصال بالخادم ================= */
 let TOKEN = LS.get('tok'), ME = null, META = null;
 const READS = new Set(['today', 'dashboard', 'shifts_list', 'recon_days', 'attendance', 'pt', 'class_list', 'class_stats', 'expenses', 'payroll', 'dues', 'employees', 'employee_get', 'my_profile',
-  'sched_get', 'surveys_list', 'survey_results', 'spend_list', 'evals_list', 'eval_history', 'eval_mine', 'evalq_list', 'featured_get', 'goals_get', 'ops_list', 'payroll_gosi', 'meetings_list', 'notices_list', 'hr_home',
+  'sched_get', 'surveys_list', 'survey_results', 'spend_list', 'evals_list', 'eval_history', 'eval_mine', 'permits_list', 'permits_mine', 'late_list', 'evalq_list', 'featured_get', 'goals_get', 'ops_list', 'payroll_gosi', 'meetings_list', 'notices_list', 'hr_home',
   'prices_get', 'mkt_get', 'gifts_get', 'org_get', 'finance_get', 'leave_my', 'leaves_all', 'members', 'users_list', 'log_list', 'settings_get', 'backups_list']);
 const MEM = {}, clone = d => d == null ? d : JSON.parse(JSON.stringify(d));
 let LASTV = null, RKEYS = new Set();
@@ -562,7 +562,7 @@ const VIEWS = [
   ['goals', 'الأهداف والمؤشرات', ['goals']], ['shift', 'إقفال الوردية', ['shift_submit']], ['review', 'مطابقة الورديات', ['shift_review']],
   ['bank', 'مطابقة البنك', ['bank']], ['pt', 'التدريب الشخصي', ['pt_all', 'pt_own']],
   ['classes', 'الكلاسات', ['classes_run', 'classes_all']], ['schedule', 'جدول الكلاسات', ['schedule', 'classes_all', 'classes_run']], ['class_stats', 'تحليل الكلاسات', ['classes_stats']],
-  ['dues', 'مستحقات المدربات', ['dues']], ['payroll', 'مسيرات الرواتب', ['payroll']], ['employees', 'ملفات الموظف', ['employees']], ['evals', 'تقييم الموظفات', ['evals', 'evals_approve', 'evals_dept']],
+  ['dues', 'مستحقات المدربات', ['dues']], ['payroll', 'مسيرات الرواتب', ['payroll']], ['employees', 'ملفات الموظف', ['employees']], ['evals', 'تقييم الموظفات', ['evals', 'evals_approve', 'evals_dept', 'late_entry']],
   ['profile', 'ملفي', ['profile']], ['hr', 'الموارد البشرية', null], ['meetings', 'الاجتماعات والمحاضر', null], ['notices', 'التعاميم والإشعارات', null], ['leaves', 'الإجازات', ['leaves_own', 'leaves_manage']], ['ops', 'البلاغات والصيانة', ['ops_report', 'ops_manage']], ['surveys', 'الاستبيانات والرضا', ['surveys']], ['spend', 'طلبات الصرف', ['spend_request', 'spend_approve', 'expenses']], ['finance', 'المالية والحسابات', ['finance', 'dashboard', 'expenses']], ['prices', 'الأسعار والعروض', ['prices', 'prices_edit']], ['events', 'الفعاليات والمناسبات', ['events']], ['marketing', 'التسويق والتصوير', ['marketing']], ['gifts', 'هدايا المشتركات', ['gifts']], ['org', 'الهيكل التنظيمي', ['org']],
   ['month', 'ملف الشهر', ['month']], ['users', 'المستخدمون', ['users']], ['backup', 'النسخ الاحتياطي والاسترداد', 'owner'], ['log', 'سجل النشاط', ['log']], ['settings', 'الإعدادات والمزامنة', ['settings']]
 ];
@@ -1151,7 +1151,7 @@ async function leavesAdmin(year) {
    <td><input type="number" step="0.5" style="width:80px" data-lob="${esc(b.empId)}" value="${b.opening || ''}" placeholder="0"></td><td>${b.used}</td><td>${b.pending || ''}</td><td><b class="${b.available < 0 ? 'neg' : ''}">${b.available}</b></td></tr>`).join('') || '<tr><td colspan="9" class="note">ما فيه ملفات موظفات</td></tr>'}</tbody></table></div>
   ${d.balances.length ? leaveForm(d.types, d.balances) : ''}`);
   $('#lvY').addEventListener('change', e => V.leaves(+e.target.value));
-  $('#lvPm').addEventListener('click', () => { V.evals._t = 'p'; if (allowed().some(v => v[0] === 'evals')) go('evals'); else evPermits(); });
+  $('#lvPm').addEventListener('click', () => { V.evals._t = 'p'; if (EVCARD()) go('evals'); else evPermits(); });
   $$('[data-lob]').forEach(i => i.addEventListener('change', () => call('leave_balance_set', {empId: i.dataset.lob, year: d.year, opening: i.value}).then(() => { toast('تم حفظ الرصيد'); V.leaves(d.year); }).catch(fail)));
   bindLeaveRows(() => V.leaves(d.year)); if ($('#lvSend')) bindLeaveForm(() => V.leaves(d.year));
 }
@@ -2020,9 +2020,10 @@ const QUALN = ['', 'ضعيف', 'يحتاج تحسين', 'جيد', 'جيد جدً
 const scoreTag = v => v == null ? '<span class="note">—</span>' : '<b class="' + (v >= 85 ? 'sc-hi' : v < 65 ? 'sc-lo' : '') + '">' + v + '</b>';
 const stTag = st => '<span class="tag ' + (EVST[st] || EVST.none)[1] + '">' + (EVST[st] || EVST.none)[0] + '</span>';
 const lastYms = n => { const out = []; let [y, m] = thisYm().split('-').map(Number); for (let i = 0; i < n; i++) { out.push(y + '-' + String(m).padStart(2, '0')); if (--m < 1) { m = 12; y--; } } return out; };
-const evHead = t => '<div class="evtabs">' + [['m', 'بطاقات التقييم'], ['p', 'الاستئذان'], ['q', 'التقييم الربعي'], ['f', 'الموظفة المميزة'], ['a', 'جوائز كل 3 أشهر']]
-  .filter(x => EVFULL() || x[0] === 'm' || x[0] === 'p')
+const evHead = t => '<div class="evtabs">' + [['m', 'بطاقات التقييم'], ['l', 'الحضور والتأخير'], ['p', 'الاستئذان'], ['q', 'التقييم الربعي'], ['f', 'الموظفة المميزة'], ['a', 'جوائز كل 3 أشهر']]
+  .filter(x => x[0] === 'l' ? ME.perms.includes('late_entry') : EVCARD() && (EVFULL() || x[0] === 'm' || x[0] === 'p'))
   .map(x => '<button class="btn ' + (x[0] === t ? '' : 'ghost') + ' sm" data-evt="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
+const EVCARD = () => ['evals', 'evals_approve', 'evals_dept'].some(p => ME.perms.includes(p));
 const EVFULL = () => ME.perms.includes('evals') || ME.perms.includes('evals_approve');
 const pbar = p => '<div class="evparts">' + p.map(x => '<div class="evpart' + (x.v == null ? ' off' : '') + '"><small>' + esc(x.label) + '</small><b>' + (x.v == null ? '—' : x.v) + '</b><em>' + (x.v == null ? 'ما فيه بيانات' : 'وزنه ' + x.eff + '%') + '</em></div>').join('') + '</div>';
 async function evAwards(q) {
@@ -2068,7 +2069,7 @@ function evPending(d) {
     + '<p class="note">«مسودة» = انحفظ وما انرفع. «بانتظار الاعتماد» = رفعته مسؤولة وحدة على الأقل. الاعتماد يطلّعه للموظفة في «ملفي»، والإرجاع يرجعه للمقيّمات مع سببك.</p></div>';
 }
 const evTabs = () => $$('[data-evt]').forEach(b => b.addEventListener('click', () => V.evals(b.dataset.evt)));
-V.evals = async (tab) => { tab = tab || V.evals._t || 'm'; if (!EVFULL() && tab !== 'p') tab = 'm'; V.evals._t = tab; return tab === 'p' ? evPermits() : tab === 'q' ? evQuarter() : tab === 'f' ? evFeatured() : tab === 'a' ? evAwards() : evMonthly(); };
+V.evals = async (tab) => { tab = tab || V.evals._t || 'm'; if (tab === 'l' && !ME.perms.includes('late_entry')) tab = 'm'; if (!EVCARD()) tab = 'l'; else if (!EVFULL() && tab !== 'p' && tab !== 'l') tab = 'm'; V.evals._t = tab; return tab === 'l' ? evLate() : tab === 'p' ? evPermits() : tab === 'q' ? evQuarter() : tab === 'f' ? evFeatured() : tab === 'a' ? evAwards() : evMonthly(); };
 async function evMonthly(ym) {
   const d = await call('evals_list', {ym: ym || V.evals._ym}); V.evals._ym = d.ym;
   const st = d.staff.filter(x => x.track !== 'none'), ok = st.filter(x => x.status === 'approved');
@@ -2076,7 +2077,7 @@ async function evMonthly(ym) {
   const avg = ok.length ? Math.round(ok.reduce((a, x) => a + (x.score || 0), 0) / ok.length) : null;
   const lvTag = x => (x.raters || []).filter(r => r.done).map(r => '<span class="tag">' + esc(d.levels[r.lv] || '') + '</span>').join(' ') || '<span class="note">ما قيّمها أحد</span>';
   page(evHead('m') + '<div class="top"><div><h1>تقييم الموظفات: ' + mlab(d.ym) + '</h1>'
-    + '<p class="lede">بطاقة التقييم من 100: ' + d.w.att + '% حضور وانصراف من جيماوي، و' + d.w.rate + '% تقييم المسؤولات (مشرفة القسم وأبرار ومشاعل)، و' + d.w.client + '% رأي العميلات، و' + d.w.kpi + '% أرقام شغلها. كل استئذان محسوب ينقص ' + d.w.permit + ' نقاط. الجزء اللي ما له بيانات ما يدخل، ووزنه يتوزع على الباقي. الموظفة تشوف تقييمها بعد الاعتماد في «ملفي».</p></div>'
+    + '<p class="lede">بطاقة التقييم من 100: ' + d.w.att + '% الالتزام بالدوام (التأخير)، و' + d.w.rate + '% تقييم المسؤولات (مشرفة القسم وأبرار ومشاعل)، و' + d.w.client + '% رأي العميلات، و' + d.w.kpi + '% أرقام شغلها. كل استئذان محسوب ينقص ' + d.w.permit + ' نقاط. الجزء اللي ما له بيانات ما يدخل، ووزنه يتوزع على الباقي. الموظفة تشوف تقييمها بعد الاعتماد في «ملفي».</p></div>'
     + '<div class="row">' + monthSel('evYm', d.months, d.ym) + (d.full ? '<button class="btn ghost" id="evX">تحميل Excel</button><button class="btn ghost" id="evAddEmp">+ موظفة</button>' : '') + (d.owner ? '<button class="btn ghost" id="evW">أوزان البطاقة</button><button class="btn ghost" id="evReset">تصفير التقييمات</button>' : '') + '</div></div>'
     + (d.full ? evPending(d) : '')
     + (mine.length ? '<div class="alert a">باقي عليك تقييم <b>' + mine.length + '</b> موظفة هذا الشهر: ' + mine.slice(0, 8).map(x => esc(x.name)).join('، ') + (mine.length > 8 ? '…' : '') + '</div>' : '<div class="alert ok">خلّصتي تقييم كل موظفات ' + mlab(d.ym) + '. شكرًا لك.</div>')
@@ -2084,14 +2085,14 @@ async function evMonthly(ym) {
     + '<div class="kpi' + (mine.length ? ' bad' : '') + '"><small>باقي عليك</small><b>' + mine.length + '</b><em>تقييم</em></div>'
     + (d.full ? '<div class="kpi"><small>متوسط الدرجات المعتمدة</small><b>' + (avg == null ? '—' : avg) + '</b></div>' : '')
     + '<div class="kpi"><small>الاستئذان المحسوب</small><b>' + st.reduce((a, x) => a + (x.permits || []).filter(p => p.c).length, 0) + '</b><em>ينقص ' + d.w.permit + ' نقاط للمرة</em></div></div>'
-    + '<div class="scroll panel"><table><thead><tr><th>الموظفة</th><th>الدور في التقييم</th><th class="n">الحضور</th><th class="n">المسؤولات</th><th class="n">العميلات</th><th class="n">الدرجة</th><th>مين قيّمها</th><th>الحالة</th><th></th></tr></thead><tbody>'
+    + '<div class="scroll panel"><table><thead><tr><th>الموظفة</th><th>الدور في التقييم</th><th class="n">الالتزام</th><th class="n">المسؤولات</th><th class="n">العميلات</th><th class="n">الدرجة</th><th>مين قيّمها</th><th>الحالة</th><th></th></tr></thead><tbody>'
     + (d.staff.map(x => { const part = k => { const p = (x.parts || []).find(y => y.key === k); return p && p.v != null ? p.v : null; };
       return '<tr class="' + (x.track === 'none' ? 'off' : '') + '"><td><b>' + esc(x.name) + '</b>' + ((x.thanks || []).length ? ' <span class="tag">شكر العضوات: ' + x.thanks.length + '</span>' : '') + '<br><span class="note">' + esc(x.job) + (x.dept ? ' · ' + esc(x.dept) : '') + '</span></td>'
       + '<td>' + esc(x.trackName) + (x.penalty ? ' <span class="tag w">محرومة من التميز</span>' : '') + ((x.permits || []).filter(p => p.c).length ? '<br><span class="note">استئذان: ' + x.permits.filter(p => p.c).length + ' (−' + x.minus + ')</span>' : '') + '</td>'
       + '<td class="n">' + (part('att') == null ? '—' : part('att')) + '</td><td class="n">' + (x.qual == null ? '—' : x.qual) + '</td><td class="n">' + (part('client') == null ? '—' : part('client')) + '</td>'
       + '<td class="n">' + scoreTag(x.score) + '</td><td>' + (x.track === 'none' ? '' : lvTag(x)) + '</td><td>' + (x.track === 'none' ? '' : stTag(x.status)) + '</td>'
       + '<td><button class="btn sm ' + (x.status === 'submitted' && d.canApprove ? '' : 'ghost') + '" data-ev="' + esc(x.empId) + '">' + (x.status === 'approved' ? 'عرض' : x.track === 'none' ? 'عرض' : 'بطاقة التقييم') + '</button></td></tr>'; }).join('') || '<tr><td colspan="9" class="note">ما فيه موظفات في قسمك.</td></tr>') + '</tbody></table></div>'
-    + '<p class="note">الحضور ينسحب من جيماوي كل ساعة: أيام الحضور من المتوقع، والالتزام بوقت البداية، وتسجيل الانصراف. رأي العميلات من الاستبيانات (لازم ' + d.w.clientMin + ' تقييمات على الأقل). الدرجة تتثبت وقت الاعتماد.</p>');
+    + '<p class="note">الالتزام من صفحة «الحضور والتأخير»: يبدأ 100، وكل يوم له ' + d.w.grace + ' دقائق سماح، وكل دقيقة زيادة تنقص ' + d.w.perMin + '. رأي العميلات من الاستبيانات (لازم ' + d.w.clientMin + ' تقييمات على الأقل). الدرجة تتثبت وقت الاعتماد.</p>');
   evTabs();
   if ($('#evX')) $('#evX').addEventListener('click', e => xlsDown(e.currentTarget, 'evals_export', {ym: d.ym}));
   $('#evYm').addEventListener('change', e => evMonthly(e.target.value));
@@ -2117,26 +2118,62 @@ function evApprove(ym, empId, after) {
 function evWeights(d) {
   const w = d.w, f = (id, lab, v, hint) => '<label>' + lab + '<input id="' + id + '" type="number" min="0" max="100" value="' + v + '">' + (hint ? '<span class="note">' + hint + '</span>' : '') + '</label>';
   modal('<h2 style="margin-top:0">أوزان بطاقة التقييم</h2><p class="note">المجموع المفضل 100. الجزء اللي ما له بيانات ما يدخل، ووزنه يتوزع على الباقي.</p>'
-    + '<div class="split">' + f('wA', 'الحضور والانصراف %', w.att) + f('wR', 'تقييم المسؤولات %', w.rate) + f('wC', 'رأي العميلات %', w.client) + f('wK', 'أرقام الشغل %', w.kpi) + '</div>'
+    + '<div class="split">' + f('wA', 'الالتزام بالدوام %', w.att) + f('wR', 'تقييم المسؤولات %', w.rate) + f('wC', 'رأي العميلات %', w.client) + f('wK', 'أرقام الشغل %', w.kpi) + '</div>'
     + '<h3>وزن كل مسؤولة داخل تقييم المسؤولات</h3><div class="split">' + f('wD', 'مشرفة القسم %', w.lv.dept) + f('wB', 'أبرار %', w.lv.club) + f('wG', 'مشاعل %', w.lv.gm) + '</div>'
-    + '<h3>قواعد ثانية</h3><div class="split">' + f('wP', 'خصم كل استئذان', w.permit) + f('wPM', 'أقصى خصم للاستئذان', w.permitMax) + f('wCM', 'أقل عدد تقييمات عميلات', w.clientMin) + f('wW', 'أيام الدوام بالأسبوع', w.week, 'تُستخدم لحساب الأيام المتوقعة') + '</div>'
+    + '<h3>قواعد ثانية</h3><div class="split">' + f('wP', 'خصم كل استئذان', w.permit) + f('wPM', 'أقصى خصم للاستئذان', w.permitMax) + f('wCM', 'أقل عدد تقييمات عميلات', w.clientMin) + f('wGr', 'دقائق السماح كل يوم', w.grace) + f('wPer', 'خصم كل دقيقة تأخير', w.perMin, 'من نسبة الالتزام') + '</div>'
     + '<div class="row" style="margin-top:12px"><button class="btn" id="wOk">حفظ</button><button class="btn ghost" id="wNo">إغلاق</button></div>', () => {
     $('#wNo').onclick = closeModal;
     $('#wOk').onclick = () => call('eval_weights', {att: $('#wA').value, rate: $('#wR').value, client: $('#wC').value, kpi: $('#wK').value,
-      lv_dept: $('#wD').value, lv_club: $('#wB').value, lv_gm: $('#wG').value, permit: $('#wP').value, permitMax: $('#wPM').value, clientMin: $('#wCM').value, week: $('#wW').value})
+      lv_dept: $('#wD').value, lv_club: $('#wB').value, lv_gm: $('#wG').value, permit: $('#wP').value, permitMax: $('#wPM').value, clientMin: $('#wCM').value, grace: $('#wGr').value, perMin: $('#wPer').value})
       .then(() => { closeModal(); toast('انحفظت الأوزان'); evMonthly(d.ym); }).catch(fail);
   });
 }
 const hmOf = m => m == null || m < 0 ? '—' : String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 function attPanel(a) {
-  if (!a || a.v == null) return '<div class="alert a">الحضور: ' + esc((a && a.why) || 'ما فيه بيانات') + '. الجزء هذا ما يدخل في الدرجة.</div>';
-  return '<div class="kpis"><div class="kpi"><small>أيام الحضور</small><b>' + a.present + ' من ' + a.expected + '</b><em>' + (a.absent ? a.absent + ' يوم غياب' : 'ما فيه غياب') + (a.leave ? ' · ' + a.leave + ' إجازة' : '') + '</em></div>'
-    + '<div class="kpi' + (a.late ? ' bad' : '') + '"><small>تأخير</small><b>' + a.late + '</b><em>' + (a.lateMin ? 'مجموع ' + a.lateMin + ' دقيقة' : 'ملتزمة') + '</em></div>'
-    + '<div class="kpi' + (a.noOut ? ' bad' : '') + '"><small>بدون بصمة انصراف</small><b>' + a.noOut + '</b><em>من ' + a.timed + ' يوم</em></div>'
-    + '<div class="kpi lead"><small>درجة الحضور</small><b>' + a.v + '</b><em>من 100</em></div></div>'
-    + '<details><summary>أيام الحضور (' + a.from + ' إلى ' + a.to + ')</summary><div class="scroll"><table><thead><tr><th>اليوم</th><th class="n">دخول</th><th class="n">خروج</th><th>ملاحظة</th></tr></thead><tbody>'
-    + (a.days || []).map(x => '<tr><td class="ltr">' + x.d + '</td><td class="n ltr">' + hmOf(x.i) + '</td><td class="n ltr">' + hmOf(x.o) + '</td><td>' + (x.l ? '<span class="tag w">متأخرة ' + x.l + ' د</span>' : x.o < 0 ? '<span class="tag a">ما سجلت انصراف</span>' : '<span class="tag">تمام</span>') + '</td></tr>').join('')
-    + '</tbody></table></div></details>';
+  if (!a || a.v == null) return '<div class="alert a">الالتزام بالدوام: ' + esc((a && a.why) || 'ما فيه بيانات') + '.</div>';
+  if (a.counted == null) return '<p>درجة الحضور: <b>' + a.v + '</b> من 100.</p>';
+  return '<div class="kpis"><div class="kpi' + (a.lateDays ? ' bad' : '') + '"><small>أيام التأخير</small><b>' + a.lateDays + '</b></div>'
+    + '<div class="kpi"><small>مجموع التأخير</small><b>' + a.lateMin + '</b><em>دقيقة</em></div>'
+    + '<div class="kpi"><small>المحسوب بعد السماح</small><b>' + a.counted + '</b><em>دقيقة × ' + a.per + '</em></div>'
+    + '<div class="kpi lead"><small>نسبة الالتزام</small><b>' + a.v + '</b><em>من 100</em></div></div>'
+    + (a.days.length ? '<div class="scroll"><table><thead><tr><th>اليوم</th><th class="n">دخول</th><th class="n">خروج</th><th class="n">التأخير</th><th class="n">المحسوب</th><th>ملاحظة</th></tr></thead><tbody>'
+      + a.days.map(x => '<tr><td class="ltr">' + x.d + '</td><td class="n ltr">' + esc(x.i || '—') + '</td><td class="n ltr">' + esc(x.o || '—') + '</td><td class="n">' + x.m + ' د</td><td class="n">' + (x.c ? '<span class="tag w">' + x.c + ' د</span>' : '<span class="tag">ضمن السماح</span>') + '</td><td>' + esc(x.n || '') + '</td></tr>').join('')
+      + '</tbody></table></div>' : '<p class="note">ما انسجل عليها تأخير هذا الشهر.</p>');
+}
+async function evLate(ym) {
+  const d = await call('late_list', {ym: ym || V.evals._lym}); V.evals._lym = d.ym;
+  const late = d.staff.filter(x => x.lateMin > 0);
+  page(evHead('l') + '<div class="top"><div><h1>الحضور والتأخير: ' + mlab(d.ym) + '</h1><p class="lede">سجّلي من جيماوي يوم التأخير ومدته بالدقائق، في أي وقت بعده. كل يوم له <b>' + d.grace + '</b> دقائق سماح، وكل دقيقة زيادة تنقص <b>' + d.perMin + '</b> من نسبة الالتزام (تبدأ 100 كل شهر).</p></div><div class="row">' + monthSel('ltYm', d.months, d.ym) + '</div></div>'
+    + '<div class="kpis"><div class="kpi lead"><small>تأخرن هذا الشهر</small><b>' + late.length + ' من ' + d.staff.length + '</b></div><div class="kpi"><small>مجموع الدقائق</small><b>' + d.staff.reduce((a, x) => a + x.lateMin, 0) + '</b></div></div>'
+    + '<div class="scroll panel"><table><thead><tr><th>الموظفة</th><th class="n">أيام التأخير</th><th class="n">مجموع الدقائق</th><th class="n">المحسوب</th><th class="n">نسبة الالتزام</th><th></th></tr></thead><tbody>'
+    + d.staff.map(x => '<tr><td><b>' + esc(x.name) + '</b><br><span class="note">' + esc(x.job || '') + (x.dept ? ' · ' + esc(x.dept) : '') + (x.rated ? '' : ' · بدون بطاقة تقييم') + '</span></td><td class="n">' + x.lateDays + '</td><td class="n">' + x.lateMin + '</td><td class="n">' + x.counted + '</td><td class="n">' + scoreTag(x.v) + '</td><td>' + (x.self ? '' : '<button class="btn sm ghost" data-lt="' + esc(x.empId) + '">تسجيل</button>') + '</td></tr>').join('')
+    + '</tbody></table></div>');
+  evTabs();
+  $('#ltYm').addEventListener('change', e => evLate(e.target.value));
+  $$('[data-lt]').forEach(b => b.addEventListener('click', () => lateForm(d, b.dataset.lt)));
+}
+function lateForm(d, empId) {
+  const x = d.staff.find(s => s.empId === empId), day = d.ym === d.today.slice(0, 7) ? d.today : '';
+  modal('<h2 style="margin-top:0">تأخير ' + esc(x.name) + '</h2>'
+    + (x.approved ? '<div class="alert a">تقييم ' + mlab(d.ym) + ' معتمد، والتسجيل ما يغيّر درجته إلا إذا انلغى الاعتماد وانعتمد من جديد.</div>' : '')
+    + '<div class="split"><label>اليوم<input id="ltD" type="date" value="' + day + '" min="' + d.min + '" max="' + d.today + '"></label>'
+    + '<label>مدة التأخير بالدقائق<input id="ltM" type="number" min="0" max="720" inputmode="numeric"></label>'
+    + '<label>الحضور (اختياري)<input id="ltI" type="time"></label><label>الانصراف (اختياري)<input id="ltO" type="time"></label></div>'
+    + '<label style="display:block">ملاحظة (اختياري)<input id="ltN" maxlength="200"></label>'
+    + '<div class="row" style="margin:10px 0"><button class="btn" id="ltGo">حفظ</button><button class="btn ghost" id="ltNo">إغلاق</button></div>'
+    + '<p>نسبة التزامها في ' + mlab(d.ym) + ': <b id="ltV">' + x.v + '</b></p>'
+    + (x.days.length ? '<div class="scroll"><table><thead><tr><th>اليوم</th><th class="n">دخول</th><th class="n">خروج</th><th class="n">التأخير</th><th>سجلتها</th><th></th></tr></thead><tbody>'
+      + x.days.map(r => '<tr><td class="ltr">' + r.d + '</td><td class="n ltr">' + esc(r.i || '—') + '</td><td class="n ltr">' + esc(r.o || '—') + '</td><td class="n">' + r.m + ' د</td><td>' + esc(r.by) + (r.n ? '<br><span class="note">' + esc(r.n) + '</span>' : '') + '</td><td><button class="btn sm ghost" data-ltx="' + esc(r.id) + '">حذف</button></td></tr>').join('')
+      + '</tbody></table></div>' : '<p class="note">ما انسجل عليها شيء في هذا الشهر.</p>'), () => {
+    const again = ym => evLate(ym).then(() => { const b = $('[data-lt="' + empId + '"]'); if (b) b.click(); else closeModal(); });
+    $('#ltNo').onclick = closeModal;
+    $('#ltGo').onclick = () => { const date = $('#ltD').value;
+      if (!date) return toast('اختاري اليوم', true);
+      if ($('#ltM').value === '') return toast('اكتبي مدة التأخير بالدقائق', true);
+      call('late_save', {empId, date, mins: $('#ltM').value, in: $('#ltI').value, out: $('#ltO').value, note: $('#ltN').value})
+        .then(r => { toast(r.approved ? 'انحفظ، لكن تقييم ذاك الشهر معتمد' : 'انحفظ'); again(date.slice(0, 7)); }).catch(fail); };
+    $$('[data-ltx]').forEach(b => b.addEventListener('click', () => { if (confirm('حذف هذا السجل؟')) call('late_delete', {id: b.dataset.ltx}).then(() => { toast('انحذف'); again(d.ym); }).catch(fail); }));
+  });
 }
 function evOpen(x, d) {
   if (!x) return;
@@ -2167,7 +2204,7 @@ function evOpen(x, d) {
       + (x.raters || []).map(r => '<tr><td>' + esc(r.name) + '</td><td>' + esc(d.levels[r.lv] || r.lv) + '</td><td class="n">' + (r.score == null ? '—' : r.score) + '</td><td>' + (r.done ? '<span class="tag">رفعته</span>' : '<span class="tag m">مسودة</span>') + '</td></tr>').join('')
       + ((x.waiting || []).map(lv => '<tr class="off"><td colspan="2">' + esc(d.levels[lv] || lv) + '</td><td class="n">—</td><td><span class="tag a">ما قيّمت بعد</span></td></tr>').join(''))
       + '</tbody></table></div>' + (d.full ? '' : '<p class="note">درجات بقية المقيّمات ما تظهر لك، عشان كل وحدة تقيّم بشكل مستقل.</p>'))
-    + '<h3>الحضور والانصراف (جيماوي)</h3>' + attPanel(x.att)
+    + '<h3>الالتزام بالدوام</h3>' + attPanel(x.att)
     + '<h3>الاستئذان</h3>' + ((x.permits || []).length ? '<div class="scroll"><table><thead><tr><th>اليوم</th><th class="n">من</th><th class="n">إلى</th><th>السبب</th><th>النقاط</th></tr></thead><tbody>'
       + x.permits.map(p => '<tr><td class="ltr">' + p.d + '</td><td class="n ltr">' + esc(p.f) + '</td><td class="n ltr">' + esc(p.t || '—') + '</td><td>' + esc(p.r || '') + '</td><td>' + (p.c ? '<span class="tag w">−' + d.w.permit + '</span>' : '<span class="tag">معذورة</span>') + '</td></tr>').join('')
       + '</tbody></table></div><p class="note">مجموع الخصم: ' + (x.minus || 0) + ' نقطة.</p>' : '<p class="note">ما فيه استئذان هذا الشهر.</p>')
@@ -2608,8 +2645,8 @@ V.settings = async () => {
   ${d.sections.map(x => `<label class="inline"><input type="checkbox" data-sec="${x.key}"${x.on ? ' checked' : ''}> ${esc(x.name)}</label>`).join(' ')}
   <div class="row" style="margin-top:8px"><button class="btn sm" id="secGo">حفظ الأقسام</button></div></div>` : ''}
   ${d.hasGym ? '' : '<div class="alert">ما أُضيفت بيانات يوزر جيماوي في خصائص السكربت (GYM_USER و GYM_PASS).</div>'}${d.hasMal ? '' : '<div class="alert">ما أُضيفت بيانات يوزر مالاكايت (MAL_USER و MAL_PASS).</div>'}
-  <div class="split">${st('gym', 'جيماوي (كل ساعة)')}${st('gymAtt', 'حضور وانصراف الموظفات من جيماوي (كل ساعة)')}${st('malEmp', 'ملفات الموظفات من مالاكايت (عند الطلب من زر حسابات الموظفات)')}${st('backup', 'النسخ الاحتياطي (كل ليلة)')}</div>
-  <div class="row" style="margin:12px 0"><button class="btn" data-sync="gym">سحب جيماوي الآن</button><button class="btn ghost" data-sync="att">سحب حضور الموظفات للشهر كامل</button></div>
+  <div class="split">${st('gym', 'جيماوي (كل ساعة)')}${st('malEmp', 'ملفات الموظفات من مالاكايت (عند الطلب من زر حسابات الموظفات)')}${st('backup', 'النسخ الاحتياطي (كل ليلة)')}</div>
+  <div class="row" style="margin:12px 0"><button class="btn" data-sync="gym">سحب جيماوي الآن</button></div>
   ${ptOn ? `<h2>ربط أعمدة التدريب الشخصي</h2>
   <p class="note">البوابة تحاول تعرف أعمدة صفحة التدريب الشخصي في جيماوي لحالها. إذا طلعت البيانات ناقصة أو في العمود الغلط، حدّد كل عمود بنفسك من هنا — بدون ما نعدّل الكود.</p>
   ${!(d.ptHeaders || []).length ? '<div class="alert a">ما وصلت أعمدة من جيماوي بعد. اضغط «سحب جيماوي الآن» أولًا.</div>'
