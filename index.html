@@ -100,7 +100,7 @@ input.ltr{direction:ltr;text-align:left}
 .btn.warn{background:var(--warn)}
 .svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:10px 0 18px}.svc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:right;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;box-shadow:0 10px 24px -20px rgba(15,61,34,.35);transition:border-color .15s,transform .15s,box-shadow .15s}.svc:hover{border-color:var(--gold2,#c8a96a);transform:translateY(-2px);box-shadow:0 16px 30px -20px rgba(15,61,34,.45)}.svc .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--gsoft);color:var(--g2);margin-bottom:4px;border:1px solid #d4ecd9}.svc .ic i{font-size:24px}.svc b{font-size:15.5px}.svc small{color:var(--mute);font-size:12.5px;line-height:1.5}.svc em{position:absolute;top:14px;left:14px;font-style:normal;font-size:11.5px;background:var(--asoft);color:var(--amber);border-radius:99px;padding:1px 8px}.hrme{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-radius:18px;padding:16px 18px;margin:12px 0 4px;color:#fff;background:var(--patw,none),linear-gradient(150deg,var(--g),var(--g2) 60%,var(--deep,#0f3d22));background-size:56px 56px,auto}.hrme b{display:block;font-size:19px}.hrme span{display:block;font-size:13px;opacity:.9}.hrbal{text-align:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 16px}.hrbal b{font-size:28px;line-height:1.1}.hrbal small{display:block;font-size:12px;opacity:.9}@media(max-width:600px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.svc{padding:13px}.svc em{position:static}}
 .evtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.deptgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:4px 0 14px}.dept{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;text-align:right;font:inherit}.dept i{font-size:20px;color:#2f9e44}.dept span{font-size:13px;color:var(--mute)}.dept b{font-size:22px}.dept.on{border-color:#2f9e44;background:#ebfbee}.sc-hi{color:var(--g2)}.sc-lo{color:var(--warn)}.feat{margin:10px 0}.feat .ti{color:var(--g)}
-.evk td input{width:7em}.evrank{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.evk td input{width:7em}.evk td select{min-width:11em}.evscore{display:flex;align-items:baseline;gap:10px;margin:4px 0 8px}.evscore b{font-size:42px;color:#2f9e44;line-height:1}.evscore b.none{font-size:22px;color:var(--mute,#6b7280)}.evscore span{color:var(--mute,#6b7280)}.evparts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:12px}.evpart{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.evpart small,.evpart em{display:block;font-style:normal;color:var(--mute,#6b7280);font-size:12px}.evpart b{font-size:22px}.evpart.off{opacity:.55}.evrank{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
 .btn.sm{min-height:30px;padding:4px 10px;font-size:13px}
 .btn:disabled{opacity:.5;cursor:default}
 .note{font-size:12.5px;color:var(--mute)}
@@ -562,7 +562,7 @@ const VIEWS = [
   ['goals', 'الأهداف والمؤشرات', ['goals']], ['shift', 'إقفال الوردية', ['shift_submit']], ['review', 'مطابقة الورديات', ['shift_review']],
   ['bank', 'مطابقة البنك', ['bank']], ['pt', 'التدريب الشخصي', ['pt_all', 'pt_own']],
   ['classes', 'الكلاسات', ['classes_run', 'classes_all']], ['schedule', 'جدول الكلاسات', ['schedule', 'classes_all', 'classes_run']], ['class_stats', 'تحليل الكلاسات', ['classes_stats']],
-  ['dues', 'مستحقات المدربات', ['dues']], ['payroll', 'مسيرات الرواتب', ['payroll']], ['employees', 'ملفات الموظف', ['employees']], ['evals', 'تقييم الموظفات', ['evals', 'evals_approve']],
+  ['dues', 'مستحقات المدربات', ['dues']], ['payroll', 'مسيرات الرواتب', ['payroll']], ['employees', 'ملفات الموظف', ['employees']], ['evals', 'تقييم الموظفات', ['evals', 'evals_approve', 'evals_dept']],
   ['profile', 'ملفي', ['profile']], ['hr', 'الموارد البشرية', null], ['meetings', 'الاجتماعات والمحاضر', null], ['notices', 'التعاميم والإشعارات', null], ['leaves', 'الإجازات', ['leaves_own', 'leaves_manage']], ['ops', 'البلاغات والصيانة', ['ops_report', 'ops_manage']], ['surveys', 'الاستبيانات والرضا', ['surveys']], ['spend', 'طلبات الصرف', ['spend_request', 'spend_approve', 'expenses']], ['finance', 'المالية والحسابات', ['finance', 'dashboard', 'expenses']], ['prices', 'الأسعار والعروض', ['prices', 'prices_edit']], ['events', 'الفعاليات والمناسبات', ['events']], ['marketing', 'التسويق والتصوير', ['marketing']], ['gifts', 'هدايا المشتركات', ['gifts']], ['org', 'الهيكل التنظيمي', ['org']],
   ['month', 'ملف الشهر', ['month']], ['users', 'المستخدمون', ['users']], ['backup', 'النسخ الاحتياطي والاسترداد', 'owner'], ['log', 'سجل النشاط', ['log']], ['settings', 'الإعدادات والمزامنة', ['settings']]
 ];
@@ -1122,7 +1122,20 @@ V.leaves = async (year) => {
   ${leaveForm(d.types)}
   <div class="panel"><h2 style="margin-top:0">طلباتي</h2><table><thead><tr><th>النوع</th><th>الفترة</th><th>الأيام</th><th>الحالة</th><th>التفاصيل</th><th></th></tr></thead><tbody>${leaveRows(d.list, false)}</tbody></table></div>`);
   bindLeaveForm(() => V.leaves(year)); bindLeaveRows(() => V.leaves(year));
+  myPermits(() => V.leaves(year));
 };
+async function myPermits(after) {
+  let d; try { d = await call('permits_mine'); } catch (e) { return; }
+  if (!d.linked || !$('#main') || $('#myPm')) return;
+  const box = document.createElement('div'); box.id = 'myPm'; box.className = 'panel';
+  box.innerHTML = '<div class="top"><div><h2 style="margin-top:0">استئذاناتي</h2><p class="note">هذا الشهر: ' + d.counted + ' استئذان محسوب. كل واحد ينقص ' + d.minus + ' نقاط من تقييمك، إلا اللي بعذر.</p></div><button class="btn" id="pmNew">طلب استئذان</button></div>'
+    + '<div class="scroll"><table><thead><tr><th>اليوم</th><th class="n">من</th><th class="n">إلى</th><th>السبب</th><th>الحالة</th><th></th></tr></thead><tbody>'
+    + (d.list.map(p => '<tr><td class="ltr">' + p.date + '</td><td class="n ltr">' + esc(p.from) + '</td><td class="n ltr">' + esc(p.to || '—') + '</td><td>' + esc(p.reason || '') + (p.note ? '<br><span class="note">' + esc(p.note) + '</span>' : '') + '</td><td><span class="tag ' + (PMST[p.status] || ['', 'm'])[1] + '">' + (PMST[p.status] || [p.statusName])[0] + '</span>' + (p.status === 'approved' && !p.counted ? ' <span class="tag">بعذر</span>' : '') + '</td><td>' + (p.status === 'pending' ? '<button class="btn ghost sm" data-pmx="' + p.id + '">إلغاء</button>' : '') + '</td></tr>').join('') || '<tr><td colspan="6" class="note">ما فيه استئذانات</td></tr>')
+    + '</tbody></table></div>';
+  const f = $('#main .foot'); f ? $('#main').insertBefore(box, f) : $('#main').appendChild(box);
+  $('#pmNew').addEventListener('click', () => permitForm(null, after));
+  $$('[data-pmx]').forEach(b => b.addEventListener('click', () => { if (confirm('تلغين طلب الاستئذان؟')) call('permit_cancel', {id: b.dataset.pmx}).then(() => { toast('انلغى'); after(); }).catch(fail); }));
+}
 async function leavesAdmin(year) {
   const d = await call('leaves_all', {year}), pend = d.list.filter(l => l.status === 'pending'), out = d.list.filter(l => l.status === 'approved' && l.from <= d.today && l.to >= d.today);
   page(`<div class="top"><div><h1>الإجازات</h1><p class="lede">الطلبات والأرصدة. الاستحقاق ${d.defaults.days} يوم بالسنة، و${d.defaults.days5} بعد 5 سنوات خدمة (يتعدل من الإعدادات). الإجازة السنوية بس تنخصم من الرصيد.</p></div>
@@ -1130,6 +1143,7 @@ async function leavesAdmin(year) {
   <div class="kpis"><div class="kpi ${pend.length ? 'bad' : 'lead'}"><small>بانتظار الموافقة</small><b>${pend.length}</b><em>طلب</em></div>
   <div class="kpi"><small>في إجازة اليوم</small><b>${out.length}</b><em>${out.map(l => esc(l.name)).join('، ') || '—'}</em></div>
   <div class="kpi"><small>أيام سنوية مأخوذة ${d.year}</small><b>${fmt(d.balances.reduce((a, b) => a + b.used, 0))}</b><em>لكل الموظفات</em></div></div>
+  <div class="row" style="margin-bottom:10px"><button class="btn ghost" id="lvPm">طلبات الاستئذان</button></div>
   <div class="panel"><h2 style="margin-top:0">الطلبات</h2><table><thead><tr><th>الموظفة والنوع</th><th>الفترة</th><th>الأيام</th><th>الحالة</th><th>التفاصيل</th><th></th></tr></thead><tbody>${leaveRows(d.list, true)}</tbody></table></div>
   <div class="panel"><h2 style="margin-top:0">أرصدة الإجازات</h2><p class="note">رصيد كل موظفة يبدأ من <b>تاريخ عقدها</b>، لا من أول السنة الميلادية، وما فيه رصيد مرحّل: كل سنة عقد تبدأ من جديد. خانة «تسوية» للحالات الاستثنائية فقط (تقبل سالب)، اكتبيها واضغطي خارج الخانة يتحفظ.</p>
   <table><thead><tr><th>الموظفة</th><th>سنة العقد الحالية</th><th>سنوات الخدمة</th><th>الاستحقاق</th><th>المستحق حتى اليوم</th><th>تسوية</th><th>المأخوذ</th><th>معلّق</th><th>المتاح</th></tr></thead><tbody>
@@ -1137,6 +1151,7 @@ async function leavesAdmin(year) {
    <td><input type="number" step="0.5" style="width:80px" data-lob="${esc(b.empId)}" value="${b.opening || ''}" placeholder="0"></td><td>${b.used}</td><td>${b.pending || ''}</td><td><b class="${b.available < 0 ? 'neg' : ''}">${b.available}</b></td></tr>`).join('') || '<tr><td colspan="9" class="note">ما فيه ملفات موظفات</td></tr>'}</tbody></table></div>
   ${d.balances.length ? leaveForm(d.types, d.balances) : ''}`);
   $('#lvY').addEventListener('change', e => V.leaves(+e.target.value));
+  $('#lvPm').addEventListener('click', () => { V.evals._t = 'p'; if (allowed().some(v => v[0] === 'evals')) go('evals'); else evPermits(); });
   $$('[data-lob]').forEach(i => i.addEventListener('change', () => call('leave_balance_set', {empId: i.dataset.lob, year: d.year, opening: i.value}).then(() => { toast('تم حفظ الرصيد'); V.leaves(d.year); }).catch(fail)));
   bindLeaveRows(() => V.leaves(d.year)); if ($('#lvSend')) bindLeaveForm(() => V.leaves(d.year));
 }
@@ -1276,7 +1291,7 @@ V.month = async (ym) => {
   const s = d.sum, stops = d.todo.filter(x => x.stop), warn = d.todo.filter(x => !x.stop);
   const money = (v, suf) => v == null ? '—' : fmt(v) + (suf === false ? '' : ' ريال');
   page(`<div class="top"><div><h1>ملف ${esc(d.label)}</h1>
-  <p class="lede">كل شيء عن الشهر في صفحة وحدة: الإيراد والمصروف والرواتب والكلاسات والتدريب الشخصي. وإذا خلص الشهر وراجعته، أقفله عشان ما أحد يعدّل فيه ويختلط بالشهر الجديد.</p></div>
+  <p class="lede">كل شيء عن الشهر في صفحة وحدة: الإيراد والمصروف والرواتب والتشغيل. وإذا خلص الشهر وراجعته، أقفله عشان ما أحد يعدّل فيه ويختلط بالشهر الجديد.</p></div>
   <div class="row">${monthSel('moM', d.months, d.ym)}<button class="btn ghost" id="moX">تصدير الملف Excel</button>
   ${d.closed ? (ME.role === 'owner' ? '<button class="btn ghost" id="moOpen">فتح الشهر للتعديل</button>' : '') : '<button class="btn" id="moClose">إقفال الشهر</button>'}</div></div>
   ${d.closed ? `<div class="alert ok"><b>الشهر مقفل.</b> أقفله ${esc(d.closed.by)} في ${esc(String(d.closed.at).slice(0, 10))}${d.closed.note ? ' — ' + esc(d.closed.note) : ''}. ما أحد يقدر يعدّل بيانات هذا الشهر إلا المالك.</div>`
@@ -1287,12 +1302,12 @@ V.month = async (ym) => {
     <div class="card"><b>${s.payroll == null ? '—' : fmt(s.payroll)}</b><span>الرواتب</span></div>
     <div class="card"><b class="${s.net == null ? '' : s.net >= 0 ? 'pos' : 'neg'}">${s.net == null ? '—' : fmt(s.net)}</b><span>صافي الشهر</span></div>
   </div>
-  <div class="cards">
-    <div class="card"><b>${fmt(s.classes)}</b><span>كلاس</span></div>
-    <div class="card"><b>${fmt(s.visits)}</b><span>حضور كلاسات</span></div>
-    <div class="card"><b>${fmt(s.sessions)}</b><span>جلسة تدريب شخصي</span></div>
-    <div class="card"><b>${fmt(s.members)}</b><span>متدربة في التدريب الشخصي</span></div>
-  </div>
+  ${d.show.classes || d.show.pt ? `<div class="cards">
+    ${d.show.classes ? `<div class="card"><b>${fmt(s.classes)}</b><span>كلاس</span></div>
+    <div class="card"><b>${fmt(s.visits)}</b><span>حضور كلاسات</span></div>` : ''}
+    ${d.show.pt ? `<div class="card"><b>${fmt(s.sessions)}</b><span>جلسة تدريب شخصي</span></div>
+    <div class="card"><b>${fmt(s.members)}</b><span>متدربة في التدريب الشخصي</span></div>` : ''}
+  </div>` : ''}
   <div class="cards">
     <div class="card"><b>${fmt(s.shifts)}</b><span>وردية</span></div>
     <div class="card"><b>${fmt(s.meetings)}</b><span>اجتماع</span></div>
@@ -1306,8 +1321,8 @@ V.month = async (ym) => {
       ${warn.map(x => `<li><span class="tag a">يفضّل</span> ${esc(x.what)}: <b>${fmt(x.n)}</b></li>`).join('')}
     </ul></div>`}
   ${d.trainers.length ? `<h2>المدربات في ${esc(d.label)}</h2>
-  <div class="scroll panel"><table><thead><tr><th>المدربة</th><th class="n">كلاسات</th><th class="n">حضور الكلاسات</th><th class="n">جلسات تدريب شخصي</th></tr></thead><tbody>
-  ${d.trainers.map(t => `<tr><td>${esc(t.name)}</td><td class="n">${fmt(t.classes)}</td><td class="n">${fmt(t.visits)}</td><td class="n">${fmt(t.sessions)}</td></tr>`).join('')}
+  <div class="scroll panel"><table><thead><tr><th>المدربة</th>${d.show.classes ? '<th class="n">كلاسات</th><th class="n">حضور الكلاسات</th>' : ''}${d.show.pt ? '<th class="n">جلسات تدريب شخصي</th>' : ''}</tr></thead><tbody>
+  ${d.trainers.map(t => `<tr><td>${esc(t.name)}</td>${d.show.classes ? `<td class="n">${fmt(t.classes)}</td><td class="n">${fmt(t.visits)}</td>` : ''}${d.show.pt ? `<td class="n">${fmt(t.sessions)}</td>` : ''}</tr>`).join('')}
   </tbody></table></div>` : ''}`);
   $('#moM').addEventListener('change', e => V.month(e.target.value));
   $('#moX').addEventListener('click', async e => { await xlsDown(e.target, 'month_export', {ym: d.ym}); e.target.disabled = false; });
@@ -1540,6 +1555,7 @@ V.hr = async () => {
       + svc('leave', 'calendar-plus', 'طلب إجازة', 'اعتيادية، مرضية، اضطرارية وغيرها')
       + svc('cancel', 'calendar-x', 'إلغاء طلب إجازة', 'قبل ما ينرد عليه', pendL ? pendL + ' معلّق' : '')
       + svc('balance', 'calendar-stats', 'رصيد الاستحقاق', 'المتاح والمأخوذ والمرحّل')
+      + svc('permit', 'door-exit', 'طلب استئذان', 'خروج أثناء الدوام، وتوافق عليه مشرفتك')
       + svc('advance', 'cash-banknote', 'طلب سلفة', 'تنخصم من الراتب على أقساط')
       + svc('letter', 'file-certificate', 'خطاب تعريف', 'لجهة حكومية أو بنك أو غيره')
       + svc('log', 'list-details', 'سجل طلباتي', 'كل طلباتك وحالتها', pendR ? pendR + ' بانتظار الرد' : '')
@@ -1569,6 +1585,7 @@ const hrDetail = r => r.type === 'advance' ? fmt(r.amount) + ' ريال على '
 function hrOpen(k, d) {
   const back = () => { closeModal(); V.hr(); };
   if (k === 'leave') return go('leaves');
+  if (k === 'permit') return permitForm(null, () => V.hr());
   if (k === 'balance') { const b = d.balance; return modal('<h2 style="margin-top:0">رصيد الاستحقاق ' + d.year + '</h2><div class="kpis"><div class="kpi lead"><small>المتاح</small><b>' + fmt(b.available, b.available % 1 ? 1 : 0) + ' يوم</b></div><div class="kpi"><small>استحقاق السنة</small><b>' + fmt(b.entitlement, b.entitlement % 1 ? 1 : 0) + '</b></div><div class="kpi"><small>المأخوذ</small><b>' + b.used + '</b></div><div class="kpi"><small>بانتظار الموافقة</small><b>' + (b.pending || 0) + '</b></div></div>'
     + (b.opening ? '<p>مرحّل من قبل: <b>' + b.opening + '</b> يوم' + (b.openingNote ? ' (' + esc(b.openingNote) + ')' : '') + '</p>' : '') + (b.years != null ? '<p class="note">سنوات الخدمة: ' + b.years + '. الاستحقاق يزيد بعد 5 سنوات.</p>' : '<p class="note">تاريخ مباشرتك مو مسجل في ملفك، فالاستحقاق محسوب كامل.</p>')
     + '<div class="row"><button class="btn ghost" data-x>إغلاق</button></div>'); }
@@ -2003,7 +2020,11 @@ const QUALN = ['', 'ضعيف', 'يحتاج تحسين', 'جيد', 'جيد جدً
 const scoreTag = v => v == null ? '<span class="note">—</span>' : '<b class="' + (v >= 85 ? 'sc-hi' : v < 65 ? 'sc-lo' : '') + '">' + v + '</b>';
 const stTag = st => '<span class="tag ' + (EVST[st] || EVST.none)[1] + '">' + (EVST[st] || EVST.none)[0] + '</span>';
 const lastYms = n => { const out = []; let [y, m] = thisYm().split('-').map(Number); for (let i = 0; i < n; i++) { out.push(y + '-' + String(m).padStart(2, '0')); if (--m < 1) { m = 12; y--; } } return out; };
-const evHead = t => '<div class="evtabs">' + [['m', 'التقييم الشهري'], ['q', 'التقييم الربعي'], ['f', 'الموظفة المميزة'], ['a', 'جوائز كل 3 أشهر']].map(x => '<button class="btn ' + (x[0] === t ? '' : 'ghost') + ' sm" data-evt="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
+const evHead = t => '<div class="evtabs">' + [['m', 'بطاقات التقييم'], ['p', 'الاستئذان'], ['q', 'التقييم الربعي'], ['f', 'الموظفة المميزة'], ['a', 'جوائز كل 3 أشهر']]
+  .filter(x => EVFULL() || x[0] === 'm' || x[0] === 'p')
+  .map(x => '<button class="btn ' + (x[0] === t ? '' : 'ghost') + ' sm" data-evt="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
+const EVFULL = () => ME.perms.includes('evals') || ME.perms.includes('evals_approve');
+const pbar = p => '<div class="evparts">' + p.map(x => '<div class="evpart' + (x.v == null ? ' off' : '') + '"><small>' + esc(x.label) + '</small><b>' + (x.v == null ? '—' : x.v) + '</b><em>' + (x.v == null ? 'ما فيه بيانات' : 'وزنه ' + x.eff + '%') + '</em></div>').join('') + '</div>';
 async function evAwards(q) {
   const d = await call('awards_get', {q: q || V.evals._q || ''}); V.evals._q = d.q;
   const ql = x => x.replace('-Q', ' — الربع ');
@@ -2042,80 +2063,183 @@ function evPending(d) {
     + (d.owner ? ' <button class="btn ghost sm" data-evd="' + esc(x.ym) + '|' + esc(x.empId) + '">حذف</button>' : '');
   const row = x => '<tr><td>' + esc(x.name) + '</td><td>' + mlab(x.ym) + '</td><td class="n">' + scoreTag(x.score) + '</td><td>' + stTag(x.status) + '</td><td style="white-space:nowrap">' + btns(x) + '</td></tr>';
   return '<div class="panel" id="evQueue" style="border-color:#2f9e44"><h2 style="margin-top:0">التقييمات بانتظار الإدارة (' + p.length + ')</h2>'
-    + (p.length ? '<div class="scroll"><table><thead><tr><th>الموظفة</th><th>الشهر</th><th class="n">الدرجة</th><th>الحالة</th><th></th></tr></thead><tbody>' + p.map(row).join('') + '</tbody></table></div>' : '<p class="note">ما فيه تقييم بانتظارك الحين. أي تقييم تحفظه المشرفة أو ترفعه يطلع هنا.</p>')
+    + (p.length ? '<div class="scroll"><table><thead><tr><th>الموظفة</th><th>الشهر</th><th class="n">الدرجة</th><th>الحالة</th><th></th></tr></thead><tbody>' + p.map(row).join('') + '</tbody></table></div>' : '<p class="note">ما فيه تقييم بانتظارك الحين. أي تقييم ترفعه مسؤولة يطلع هنا.</p>')
     + (done.length ? '<details style="margin-top:8px"><summary>آخر التقييمات المعتمدة (' + done.length + ')</summary><div class="scroll"><table><tbody>' + done.map(row).join('') + '</tbody></table></div></details>' : '')
-    + '<p class="note">«مسودة» = انحفظ وما انرفع. «بانتظار الاعتماد» = رفعته المشرفة. الاعتماد يطلّعه للموظفة في «ملفي»، والرفض يرجعه للمشرفة مع سببك.</p></div>';
+    + '<p class="note">«مسودة» = انحفظ وما انرفع. «بانتظار الاعتماد» = رفعته مسؤولة وحدة على الأقل. الاعتماد يطلّعه للموظفة في «ملفي»، والإرجاع يرجعه للمقيّمات مع سببك.</p></div>';
 }
 const evTabs = () => $$('[data-evt]').forEach(b => b.addEventListener('click', () => V.evals(b.dataset.evt)));
-V.evals = async (tab) => { tab = tab || V.evals._t || 'm'; V.evals._t = tab; return tab === 'q' ? evQuarter() : tab === 'f' ? evFeatured() : tab === 'a' ? evAwards() : evMonthly(); };
+V.evals = async (tab) => { tab = tab || V.evals._t || 'm'; if (!EVFULL() && tab !== 'p') tab = 'm'; V.evals._t = tab; return tab === 'p' ? evPermits() : tab === 'q' ? evQuarter() : tab === 'f' ? evFeatured() : tab === 'a' ? evAwards() : evMonthly(); };
 async function evMonthly(ym) {
   const d = await call('evals_list', {ym: ym || V.evals._ym}); V.evals._ym = d.ym;
-  const st = d.staff.filter(x => x.track !== 'none'), ok = st.filter(x => x.status === 'approved'), pend = st.filter(x => x.status === 'submitted'), pen = st.filter(x => x.penalty);
+  const st = d.staff.filter(x => x.track !== 'none'), ok = st.filter(x => x.status === 'approved');
+  const mine = st.filter(x => !(x.raters || []).some(r => r.id === d.meId && r.done));
   const avg = ok.length ? Math.round(ok.reduce((a, x) => a + (x.score || 0), 0) / ok.length) : null;
-  page(evHead('m') + '<div class="top"><div><h1>تقييم الموظفات: ' + mlab(d.ym) + '</h1><p class="lede">الدرجة من 100 = ' + d.weights.num + '% مؤشرات الدور (البوابة تحسب اللي عندها بياناته، والباقي تعبّيه المشرفة) + ' + d.weights.qual + '% تقييم المشرفة. المشرفة ترفع التقييم، والمدير العام يعتمده، والموظفة تشوف تقييمها المعتمد في «ملفي». آخر موعد 10 من الشهر التالي.</p></div><div class="row">' + monthSel('evYm', d.months, d.ym) + '<button class="btn ghost" id="evX">تحميل Excel</button><button class="btn ghost" id="evAddEmp">+ موظفة</button>' + (d.owner ? '<button class="btn ghost" id="evReset">تصفير التقييمات</button>' : '') + '</div></div>'
-    + evPending(d)
-    + '<div class="alert ok" style="margin-bottom:10px">وين يطلع التقييم؟ هنا في الجدول (الدرجة والحالة)، وبعد <b>الاعتماد</b> يطلع للموظفة في «ملفي»، ويدخل في التقييم الربعي والموظفة المميزة. افتح أي موظفة من زر «تقييم» أو «عرض» تشوف درجتها وسجل تقييماتها.</div>'
-    + '<div class="kpis"><div class="kpi lead"><small>معتمد</small><b>' + ok.length + ' من ' + st.length + '</b></div><div class="kpi ' + (pend.length && d.canApprove ? 'bad' : '') + '"><small>بانتظار الاعتماد</small><b>' + pend.length + '</b></div><div class="kpi"><small>متوسط الدرجات المعتمدة</small><b>' + (avg == null ? '—' : avg) + '</b></div><div class="kpi ' + (pen.length ? 'bad' : '') + '"><small>محرومة من التميز</small><b>' + pen.length + '</b><em>تغيير حصة بدون إشعار</em></div></div>'
-    + '<div class="scroll panel"><table><thead><tr><th>الموظفة</th><th>الدور في التقييم</th><th class="n">المؤشرات</th><th class="n">المشرفة</th><th class="n">الدرجة</th><th>الحالة</th><th></th></tr></thead><tbody>'
-    + (d.staff.map(x => '<tr class="' + (x.track === 'none' ? 'off' : '') + '"><td><b>' + esc(x.name) + '</b>' + (x.thanks.length ? ' <span class="tag">شكر العضوات: ' + x.thanks.length + '</span>' : '') + '<br><span class="note">' + esc(x.job) + '</span></td><td>' + esc(x.trackName) + (x.penalty ? ' <span class="tag w">محرومة من التميز</span>' : '') + (x.missing.length && x.status !== 'approved' && x.track !== 'none' ? '<br><span class="note">ناقص: ' + x.missing.length + ' مؤشر</span>' : '') + '</td><td class="n">' + (x.num == null ? '—' : x.num) + '</td><td class="n">' + (x.qual == null ? '—' : x.qual) + '</td><td class="n">' + scoreTag(x.score) + '</td><td>' + (x.track === 'none' ? '' : stTag(x.status)) + '</td>'
-      + '<td><button class="btn sm ' + (x.status === 'submitted' && d.canApprove ? '' : 'ghost') + '" data-ev="' + esc(x.empId) + '">' + (x.status === 'submitted' && d.canApprove ? 'مراجعة واعتماد' : d.canEdit && x.status !== 'approved' && x.track !== 'none' ? 'تقييم' : 'عرض') + '</button></td></tr>').join('') || '<tr><td colspan="7" class="note">ما فيه موظفات في «ملفات الموظفات».</td></tr>') + '</tbody></table></div>'
-    + '<p class="note">البوابة تحسب لحالها: امتلاء الحصص وعائداتها وتقييم العضوات وفتح الحصص المجدولة (من الباركود والجدول)، والتدريب الشخصي (من جيماوي)، وفروقات الورديات، وهدف الإيراد، ومتابعة الناقدات خلال 48 ساعة. الأرقام تتثبت وقت الاعتماد.</p>');
+  const lvTag = x => (x.raters || []).filter(r => r.done).map(r => '<span class="tag">' + esc(d.levels[r.lv] || '') + '</span>').join(' ') || '<span class="note">ما قيّمها أحد</span>';
+  page(evHead('m') + '<div class="top"><div><h1>تقييم الموظفات: ' + mlab(d.ym) + '</h1>'
+    + '<p class="lede">بطاقة التقييم من 100: ' + d.w.att + '% حضور وانصراف من جيماوي، و' + d.w.rate + '% تقييم المسؤولات (مشرفة القسم وأبرار ومشاعل)، و' + d.w.client + '% رأي العميلات، و' + d.w.kpi + '% أرقام شغلها. كل استئذان محسوب ينقص ' + d.w.permit + ' نقاط. الجزء اللي ما له بيانات ما يدخل، ووزنه يتوزع على الباقي. الموظفة تشوف تقييمها بعد الاعتماد في «ملفي».</p></div>'
+    + '<div class="row">' + monthSel('evYm', d.months, d.ym) + (d.full ? '<button class="btn ghost" id="evX">تحميل Excel</button><button class="btn ghost" id="evAddEmp">+ موظفة</button>' : '') + (d.owner ? '<button class="btn ghost" id="evW">أوزان البطاقة</button><button class="btn ghost" id="evReset">تصفير التقييمات</button>' : '') + '</div></div>'
+    + (d.full ? evPending(d) : '')
+    + (mine.length ? '<div class="alert a">باقي عليك تقييم <b>' + mine.length + '</b> موظفة هذا الشهر: ' + mine.slice(0, 8).map(x => esc(x.name)).join('، ') + (mine.length > 8 ? '…' : '') + '</div>' : '<div class="alert ok">خلّصتي تقييم كل موظفات ' + mlab(d.ym) + '. شكرًا لك.</div>')
+    + '<div class="kpis"><div class="kpi lead"><small>' + (d.full ? 'معتمد' : 'موظفات قسمك') + '</small><b>' + (d.full ? ok.length + ' من ' + st.length : String(st.length)) + '</b></div>'
+    + '<div class="kpi' + (mine.length ? ' bad' : '') + '"><small>باقي عليك</small><b>' + mine.length + '</b><em>تقييم</em></div>'
+    + (d.full ? '<div class="kpi"><small>متوسط الدرجات المعتمدة</small><b>' + (avg == null ? '—' : avg) + '</b></div>' : '')
+    + '<div class="kpi"><small>الاستئذان المحسوب</small><b>' + st.reduce((a, x) => a + (x.permits || []).filter(p => p.c).length, 0) + '</b><em>ينقص ' + d.w.permit + ' نقاط للمرة</em></div></div>'
+    + '<div class="scroll panel"><table><thead><tr><th>الموظفة</th><th>الدور في التقييم</th><th class="n">الحضور</th><th class="n">المسؤولات</th><th class="n">العميلات</th><th class="n">الدرجة</th><th>مين قيّمها</th><th>الحالة</th><th></th></tr></thead><tbody>'
+    + (d.staff.map(x => { const part = k => { const p = (x.parts || []).find(y => y.key === k); return p && p.v != null ? p.v : null; };
+      return '<tr class="' + (x.track === 'none' ? 'off' : '') + '"><td><b>' + esc(x.name) + '</b>' + ((x.thanks || []).length ? ' <span class="tag">شكر العضوات: ' + x.thanks.length + '</span>' : '') + '<br><span class="note">' + esc(x.job) + (x.dept ? ' · ' + esc(x.dept) : '') + '</span></td>'
+      + '<td>' + esc(x.trackName) + (x.penalty ? ' <span class="tag w">محرومة من التميز</span>' : '') + ((x.permits || []).filter(p => p.c).length ? '<br><span class="note">استئذان: ' + x.permits.filter(p => p.c).length + ' (−' + x.minus + ')</span>' : '') + '</td>'
+      + '<td class="n">' + (part('att') == null ? '—' : part('att')) + '</td><td class="n">' + (x.qual == null ? '—' : x.qual) + '</td><td class="n">' + (part('client') == null ? '—' : part('client')) + '</td>'
+      + '<td class="n">' + scoreTag(x.score) + '</td><td>' + (x.track === 'none' ? '' : lvTag(x)) + '</td><td>' + (x.track === 'none' ? '' : stTag(x.status)) + '</td>'
+      + '<td><button class="btn sm ' + (x.status === 'submitted' && d.canApprove ? '' : 'ghost') + '" data-ev="' + esc(x.empId) + '">' + (x.status === 'approved' ? 'عرض' : x.track === 'none' ? 'عرض' : 'بطاقة التقييم') + '</button></td></tr>'; }).join('') || '<tr><td colspan="9" class="note">ما فيه موظفات في قسمك.</td></tr>') + '</tbody></table></div>'
+    + '<p class="note">الحضور ينسحب من جيماوي كل ساعة: أيام الحضور من المتوقع، والالتزام بوقت البداية، وتسجيل الانصراف. رأي العميلات من الاستبيانات (لازم ' + d.w.clientMin + ' تقييمات على الأقل). الدرجة تتثبت وقت الاعتماد.</p>');
   evTabs();
-  $('#evX').addEventListener('click', e => xlsDown(e.currentTarget, 'evals_export', {ym: d.ym}));
+  if ($('#evX')) $('#evX').addEventListener('click', e => xlsDown(e.currentTarget, 'evals_export', {ym: d.ym}));
   $('#evYm').addEventListener('change', e => evMonthly(e.target.value));
   const evk = b => b.dataset.eva || b.dataset.evr || b.dataset.evd;
-  $$('[data-eva]').forEach(b => b.addEventListener('click', () => { const [ym, empId] = evk(b).split('|'); call('eval_decide', {ym, empId, approve: true}).then(() => { toast('اعتُمد. يطلع لها الحين في «ملفي»'); evMonthly(d.ym); }).catch(fail); }));
-  $$('[data-evr]').forEach(b => b.addEventListener('click', () => { const [ym, empId] = evk(b).split('|'); const note = prompt('سبب الرفض أو الإرجاع (يوصل للمشرفة):', ''); if (note === null) return; call('eval_decide', {ym, empId, approve: false, note}).then(() => { toast('رجع للمشرفة'); evMonthly(d.ym); }).catch(fail); }));
+  $$('[data-eva]').forEach(b => b.addEventListener('click', () => { const [ym, empId] = evk(b).split('|'); evApprove(ym, empId, () => evMonthly(d.ym)); }));
+  $$('[data-evr]').forEach(b => b.addEventListener('click', () => { const [ym, empId] = evk(b).split('|'); const note = prompt('سبب الإرجاع (يوصل للمقيّمات):', ''); if (note === null) return; call('eval_decide', {ym, empId, approve: false, note}).then(() => { toast('رجع للمقيّمات'); evMonthly(d.ym); }).catch(fail); }));
   $$('[data-evd]').forEach(b => b.addEventListener('click', () => { const [ym, empId] = evk(b).split('|'); if (!confirm('حذف هذا التقييم نهائيًا؟')) return; call('eval_delete', {ym, empId}).then(() => { toast('انحذف'); evMonthly(d.ym); }).catch(fail); }));
   $$('[data-evp]').forEach(b => b.addEventListener('click', () => { const [ym, id] = b.dataset.evp.split('|'); if (ym === d.ym) { const x = $('[data-ev="' + id + '"]'); if (x) return x.click(); } evMonthly(ym).then(() => { const x = $('[data-ev="' + id + '"]'); if (x) x.click(); }); }));
-  $('#evAddEmp').addEventListener('click', () => { if (!ME.perms.includes('employees')) return toast('إضافة موظفة تحتاج صلاحية «ملفات الموظفات»', true); empForm({active: true}); });
+  if ($('#evAddEmp')) $('#evAddEmp').addEventListener('click', () => { if (!ME.perms.includes('employees')) return toast('إضافة موظفة تحتاج صلاحية «ملفات الموظفات»', true); empForm({active: true}); });
+  if ($('#evW')) $('#evW').addEventListener('click', () => evWeights(d));
   if ($('#evReset')) $('#evReset').addEventListener('click', () => resetAsk('تصفير تقييم الموظفات',
-    '<label>وش تبغى تصفّر؟<select id="rsS"><option value="m">تقييمات ' + mlab(d.ym) + ' بس</option><option value="all">كل التقييمات من كل الشهور</option></select></label><p class="note">«شهر واحد» يحذف تقييماته والموظفة المميزة فيه. «كل التقييمات» يحذف الشهري والربعي (مع التقييم الذاتي والخطط) والموظفة المميزة. أدوار الموظفات، وتقييمات العضوات للكلاسات، وردود الاستبيانات ما تنحذف من هنا.</p>',
+    '<label>وش تبغى تصفّر؟<select id="rsS"><option value="m">تقييمات ' + mlab(d.ym) + ' بس</option><option value="all">كل التقييمات من كل الشهور</option></select></label><p class="note">«شهر واحد» يحذف تقييماته وبطاقات المقيّمات فيه والموظفة المميزة. «كل التقييمات» يحذف الشهري والربعي (مع التقييم الذاتي والخطط) والموظفة المميزة. أدوار الموظفات والاستئذان وردود الاستبيانات ما تنحذف من هنا.</p>',
     ['evals_export', {ym: d.ym}], () => { const all = $('#rsS').value === 'all'; return () => call('eval_delete', all ? {scope: 'everything', confirm: 'تصفير'} : {ym: d.ym, all: true}); }, () => evMonthly(d.ym)));
   $$('[data-ev]').forEach(b => b.addEventListener('click', () => evOpen(d.staff.find(x => x.empId === b.dataset.ev), d)));
   return d;
 }
+function evApprove(ym, empId, after) {
+  call('eval_decide', {ym, empId, approve: true}).then(() => { toast('اعتُمد. يطلع لها الحين في «ملفي»'); after(); })
+    .catch(e => { if (!/ناقص تقييم/.test(e.message)) return fail(e);
+      if (!confirm(e.message + '\n\nتبي تعتمده بدونهم؟')) return;
+      call('eval_decide', {ym, empId, approve: true, force: true}).then(() => { toast('اعتُمد'); after(); }).catch(fail); });
+}
+function evWeights(d) {
+  const w = d.w, f = (id, lab, v, hint) => '<label>' + lab + '<input id="' + id + '" type="number" min="0" max="100" value="' + v + '">' + (hint ? '<span class="note">' + hint + '</span>' : '') + '</label>';
+  modal('<h2 style="margin-top:0">أوزان بطاقة التقييم</h2><p class="note">المجموع المفضل 100. الجزء اللي ما له بيانات ما يدخل، ووزنه يتوزع على الباقي.</p>'
+    + '<div class="split">' + f('wA', 'الحضور والانصراف %', w.att) + f('wR', 'تقييم المسؤولات %', w.rate) + f('wC', 'رأي العميلات %', w.client) + f('wK', 'أرقام الشغل %', w.kpi) + '</div>'
+    + '<h3>وزن كل مسؤولة داخل تقييم المسؤولات</h3><div class="split">' + f('wD', 'مشرفة القسم %', w.lv.dept) + f('wB', 'أبرار %', w.lv.club) + f('wG', 'مشاعل %', w.lv.gm) + '</div>'
+    + '<h3>قواعد ثانية</h3><div class="split">' + f('wP', 'خصم كل استئذان', w.permit) + f('wPM', 'أقصى خصم للاستئذان', w.permitMax) + f('wCM', 'أقل عدد تقييمات عميلات', w.clientMin) + f('wW', 'أيام الدوام بالأسبوع', w.week, 'تُستخدم لحساب الأيام المتوقعة') + '</div>'
+    + '<div class="row" style="margin-top:12px"><button class="btn" id="wOk">حفظ</button><button class="btn ghost" id="wNo">إغلاق</button></div>', () => {
+    $('#wNo').onclick = closeModal;
+    $('#wOk').onclick = () => call('eval_weights', {att: $('#wA').value, rate: $('#wR').value, client: $('#wC').value, kpi: $('#wK').value,
+      lv_dept: $('#wD').value, lv_club: $('#wB').value, lv_gm: $('#wG').value, permit: $('#wP').value, permitMax: $('#wPM').value, clientMin: $('#wCM').value, week: $('#wW').value})
+      .then(() => { closeModal(); toast('انحفظت الأوزان'); evMonthly(d.ym); }).catch(fail);
+  });
+}
+const hmOf = m => m == null || m < 0 ? '—' : String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+function attPanel(a) {
+  if (!a || a.v == null) return '<div class="alert a">الحضور: ' + esc((a && a.why) || 'ما فيه بيانات') + '. الجزء هذا ما يدخل في الدرجة.</div>';
+  return '<div class="kpis"><div class="kpi"><small>أيام الحضور</small><b>' + a.present + ' من ' + a.expected + '</b><em>' + (a.absent ? a.absent + ' يوم غياب' : 'ما فيه غياب') + (a.leave ? ' · ' + a.leave + ' إجازة' : '') + '</em></div>'
+    + '<div class="kpi' + (a.late ? ' bad' : '') + '"><small>تأخير</small><b>' + a.late + '</b><em>' + (a.lateMin ? 'مجموع ' + a.lateMin + ' دقيقة' : 'ملتزمة') + '</em></div>'
+    + '<div class="kpi' + (a.noOut ? ' bad' : '') + '"><small>بدون بصمة انصراف</small><b>' + a.noOut + '</b><em>من ' + a.timed + ' يوم</em></div>'
+    + '<div class="kpi lead"><small>درجة الحضور</small><b>' + a.v + '</b><em>من 100</em></div></div>'
+    + '<details><summary>أيام الحضور (' + a.from + ' إلى ' + a.to + ')</summary><div class="scroll"><table><thead><tr><th>اليوم</th><th class="n">دخول</th><th class="n">خروج</th><th>ملاحظة</th></tr></thead><tbody>'
+    + (a.days || []).map(x => '<tr><td class="ltr">' + x.d + '</td><td class="n ltr">' + hmOf(x.i) + '</td><td class="n ltr">' + hmOf(x.o) + '</td><td>' + (x.l ? '<span class="tag w">متأخرة ' + x.l + ' د</span>' : x.o < 0 ? '<span class="tag a">ما سجلت انصراف</span>' : '<span class="tag">تمام</span>') + '</td></tr>').join('')
+    + '</tbody></table></div></details>';
+}
 function evOpen(x, d) {
-  const self = d.me && d.me === x.empId && !d.owner, edit = d.canEdit && !self && x.status !== 'approved' && x.track !== 'none', appr = d.canApprove && !self;
-  const val = k => k.v == null ? '—' : fmt(k.v, k.v % 1 ? 2 : 0), tgt = k => k.kind === 'zero' ? 'صفر' : k.target == null ? (k.key === 'sessions' ? '<span class="note">حدد الهدف</span>' : '—') : (k.kind === 'max' ? 'أقل من ' : '') + fmt(k.target, k.target % 1 ? 1 : 0);
+  if (!x) return;
+  const self = d.me && d.me === x.empId && !d.owner;
+  const mine = (x.raters || []).find(r => r.id === d.meId) || {items: {}, note: '', done: false};
+  const edit = !!d.lv && !self && x.status !== 'approved' && x.track !== 'none';
+  const appr = d.canApprove && !self, old = x.v === 1;
+  const val = k => k.v == null ? '—' : fmt(k.v, k.v % 1 ? 2 : 0);
+  const tgt = k => k.kind === 'zero' ? 'صفر' : k.target == null ? (k.key === 'sessions' ? '<span class="note">حدد الهدف</span>' : '—') : (k.kind === 'max' ? 'أقل من ' : '') + fmt(k.target, k.target % 1 ? 1 : 0);
   const reopen = () => evMonthly(d.ym).then(n => { const y = n.staff.find(z => z.empId === x.empId); if (y) evOpen(y, n); });
-  modal('<h2 style="margin-top:0">' + esc(x.name) + ' · ' + mlab(d.ym) + ' ' + stTag(x.status) + '</h2>'
-    + '<div class="row"><label>الدور في التقييم<select id="evTr"' + (d.canEdit ? '' : ' disabled') + '>' + Object.keys(d.tracks).map(t => '<option value="' + t + '"' + (t === x.track ? ' selected' : '') + '>' + d.tracks[t] + '</option>').join('') + '</select></label>'
-    + (['classes', 'pt'].includes(x.track) ? '<label>اسمها في الكلاسات وجيماوي<input id="evAl" value="' + esc(x.alias) + '"' + (d.canEdit ? '' : ' disabled') + '></label>' : '')
-    + (x.track === 'pt' ? '<label>هدف الجلسات بالشهر<input id="evPg" type="number" min="0" value="' + esc(x.ptGoal) + '"' + (d.canEdit ? '' : ' disabled') + '></label>' : '')
-    + (d.canEdit ? '<button class="btn ghost sm" id="evCfg">حفظ الدور</button>' : '') + '</div>'
-    + (x.track === 'reception' && !x.linked ? '<div class="alert a">ما لها حساب في البوابة مربوط بملفها، فما نقدر نحسب فروقات ورديّاتها. اربطها من «المستخدمون».</div>' : '')
-    + (x.track === 'none' ? '<p class="note">هذي الموظفة بدون تقييم. اختر دورها وحفظ عشان تتقيّم.</p>' : '<h3>مؤشرات الدور (' + d.weights.num + '%)</h3>'
-    + (x.kpis.length ? '<div class="scroll"><table class="evk"><thead><tr><th>المؤشر</th><th class="n">الهدف</th><th class="n">الفعلي</th><th class="n">الإنجاز</th></tr></thead><tbody>' + x.kpis.map(k => '<tr><td>' + esc(k.label) + (k.auto ? ' <span class="tag">تلقائي</span>' : '') + '<br><span class="note">' + esc(k.detail || k.unit) + '</span></td><td class="n">' + tgt(k) + '</td><td class="n">' + (k.auto || !edit ? val(k) : '<input data-mk="' + k.key + '" type="number" step="any" min="0" value="' + (k.v == null ? '' : k.v) + '">') + '</td><td class="n">' + (k.ratio == null ? '<span class="note">ما فيه بيانات</span>' : k.ratio + '%') + '</td></tr>').join('') + '</tbody></table></div><p class="note">المؤشر اللي ما فيه بيانات ما يدخل في الحساب.</p>' : '<p class="note">هذا الدور بدون مؤشرات أرقام، فالدرجة كلها من تقييم المشرفة.</p>')
-    + (x.track === 'classes' ? '<div class="' + (x.viol ? 'alert' : 'note') + '" style="margin:8px 0">تغيير الحصص بدون إشعار 48 ساعة: ' + x.autoLate + ' حالة من سجل البديلات' + (x.lateList.length ? ' (' + x.lateList.map(esc).join('، ') + ')' : '') + '.'
-      + (edit ? ' <label class="inline" style="display:inline-flex">حالات ما انسجلت <input data-mk="violExtra" type="number" min="0" style="width:4em" value="' + (x.manual.violExtra == null ? '' : x.manual.violExtra) + '"></label> <label class="inline" style="display:inline-flex">معذورة بتقرير طبي <input data-mk="violExcused" type="number" min="0" style="width:4em" value="' + (x.manual.violExcused == null ? '' : x.manual.violExcused) + '"></label>' : '')
-      + (x.viol ? '<br><b>محرومة من نقاط التميز والحوافز هذا الشهر.</b>' : '') + '</div>' : '')
-    + '<h3>تقييم المشرفة (' + d.weights.qual + '%)</h3><div class="split">' + d.qual.map(q => '<label>' + q[1] + '<select data-mk="' + q[0] + '"' + (edit ? '' : ' disabled') + '><option value="">—</option>' + [5, 4, 3, 2, 1].map(n => '<option value="' + n + '"' + (+x.manual[q[0]] === n ? ' selected' : '') + '>' + n + ' ' + QUALN[n] + '</option>').join('') + '</select></label>').join('') + '</div>'
-    + '<label style="display:block;margin-top:8px">ملاحظات للموظفة<textarea id="evNote" rows="2" style="width:100%"' + (edit ? '' : ' disabled') + '>' + esc(x.note) + '</textarea></label>'
-    + '<div class="kpis" style="margin-top:10px"><div class="kpi lead"><small>الدرجة</small><b>' + (x.score == null ? '—' : x.score) + '</b></div><div class="kpi"><small>المؤشرات</small><b>' + (x.num == null ? '—' : x.num) + '</b></div><div class="kpi"><small>المشرفة</small><b>' + (x.qual == null ? '—' : x.qual) + '</b></div></div>')
-    + (x.decisionNote ? '<div class="alert a">ملاحظة المعتمد: ' + esc(x.decisionNote) + '</div>' : '')
-    + (x.status === 'approved' ? '<p class="note">اعتمده ' + esc(x.approvedBy) + ' ' + esc(x.approvedAt) + '. الأرقام مثبتة وقت الاعتماد.</p>' : x.by ? '<p class="note">آخر تعديل: ' + esc(x.by) + ' ' + esc(x.at.slice(0, 16).replace('T', ' ')) + '</p>' : '')
-    + (self ? '<p class="note">هذا تقييمك، يقيّمه ويعتمده غيرك.</p>' : '')
-    + (x.thanks.length ? '<h3>شكر العضوات في الاستبيانات (' + x.thanks.length + ')</h3>' + x.thanks.slice(-20).reverse().map(t => '<div>«' + esc(t.t) + '» <span class="note">' + esc(t.at) + '</span></div>').join('') + '<p class="note">ما يدخل في الدرجة، ويُستخدم للترجيح في «الموظفة المميزة».</p>' : '')
+  const pc = x.client || {n: 0, avg: null, v: null, min: 3};
+  modal('<h2 style="margin-top:0">بطاقة ' + esc(x.name) + ' · ' + mlab(d.ym) + ' ' + stTag(x.status) + '</h2>'
+    + (old ? '<div class="alert a">هذا تقييم قديم بالمعادلة السابقة (مؤشرات + تقييم المشرفة). يبقى مثل ما هو.</div>' : '')
+    + '<div class="evscore"><b class="' + (x.score == null ? 'none' : '') + '">' + (x.score == null ? '—' : x.score) + '</b><span>الدرجة من 100' + (x.minus ? ' (بعد خصم ' + x.minus + ' للاستئذان)' : '') + '</span></div>'
+    + pbar(x.parts || [])
+    + (d.full ? '<div class="row"><label>الدور في التقييم<select id="evTr"' + (d.canEdit ? '' : ' disabled') + '>' + Object.keys(d.tracks).map(t => '<option value="' + t + '"' + (t === x.track ? ' selected' : '') + '>' + d.tracks[t] + '</option>').join('') + '</select></label>'
+      + (['classes', 'pt'].includes(x.track) ? '<label>اسمها في جيماوي<input id="evAl" value="' + esc(x.alias) + '"' + (d.canEdit ? '' : ' disabled') + '></label>' : '')
+      + (x.track === 'pt' ? '<label>هدف الجلسات بالشهر<input id="evPg" type="number" min="0" value="' + esc(x.ptGoal) + '"' + (d.canEdit ? '' : ' disabled') + '></label>' : '')
+      + (d.canEdit ? '<button class="btn ghost sm" id="evCfg">حفظ الدور</button>' : '') + '</div>' : '')
+    + (x.track === 'none' ? '<p class="note">هذي الموظفة بدون تقييم. اختر دورها وحفظ عشان تتقيّم.</p>' : '')
+    + (old ? '' : '<h3>تقييمك أنت: ' + esc(d.levels[d.lv] || 'بدون صلاحية تقييم') + '</h3>'
+      + (d.lv ? '<div class="scroll"><table class="evk"><thead><tr><th>البند</th><th>الدرجة من 5</th></tr></thead><tbody>'
+        + (x.items || []).map(q => '<tr><td>' + esc(q.label) + '<br><span class="note">' + esc(q.hint) + '</span></td><td><select data-it="' + q.key + '"' + (edit ? '' : ' disabled') + '><option value="">ما ينطبق / ما شفتها</option>'
+          + [5, 4, 3, 2, 1].map(n => '<option value="' + n + '"' + (+mine.items[q.key] === n ? ' selected' : '') + '>' + n + ' ' + QUALN[n] + '</option>').join('') + '</select></td></tr>').join('')
+        + '</tbody></table></div><label style="display:block;margin-top:8px">ملاحظتك للموظفة (تشوفها بعد الاعتماد)<textarea id="evNote" rows="2"' + (edit ? '' : ' disabled') + '>' + esc(mine.note || '') + '</textarea></label>'
+        + (mine.done ? '<p class="note">رفعتي تقييمك ' + esc(mine.at || '') + '. تقدرين تعدلينه لين ما ينعتمد.</p>' : '') : '<p class="note">ما عندك صلاحية تقييم، هذي بطاقة للعرض بس.</p>'))
+    + (old ? '' : '<h3>المقيّمات</h3><div class="scroll"><table><thead><tr><th>المقيّمة</th><th>مستواها</th><th class="n">درجتها</th><th>الحالة</th></tr></thead><tbody>'
+      + (x.raters || []).map(r => '<tr><td>' + esc(r.name) + '</td><td>' + esc(d.levels[r.lv] || r.lv) + '</td><td class="n">' + (r.score == null ? '—' : r.score) + '</td><td>' + (r.done ? '<span class="tag">رفعته</span>' : '<span class="tag m">مسودة</span>') + '</td></tr>').join('')
+      + ((x.waiting || []).map(lv => '<tr class="off"><td colspan="2">' + esc(d.levels[lv] || lv) + '</td><td class="n">—</td><td><span class="tag a">ما قيّمت بعد</span></td></tr>').join(''))
+      + '</tbody></table></div>' + (d.full ? '' : '<p class="note">درجات بقية المقيّمات ما تظهر لك، عشان كل وحدة تقيّم بشكل مستقل.</p>'))
+    + '<h3>الحضور والانصراف (جيماوي)</h3>' + attPanel(x.att)
+    + '<h3>الاستئذان</h3>' + ((x.permits || []).length ? '<div class="scroll"><table><thead><tr><th>اليوم</th><th class="n">من</th><th class="n">إلى</th><th>السبب</th><th>النقاط</th></tr></thead><tbody>'
+      + x.permits.map(p => '<tr><td class="ltr">' + p.d + '</td><td class="n ltr">' + esc(p.f) + '</td><td class="n ltr">' + esc(p.t || '—') + '</td><td>' + esc(p.r || '') + '</td><td>' + (p.c ? '<span class="tag w">−' + d.w.permit + '</span>' : '<span class="tag">معذورة</span>') + '</td></tr>').join('')
+      + '</tbody></table></div><p class="note">مجموع الخصم: ' + (x.minus || 0) + ' نقطة.</p>' : '<p class="note">ما فيه استئذان هذا الشهر.</p>')
+    + '<h3>رأي العميلات</h3>' + (pc.v == null ? '<p class="note">' + (pc.n ? pc.n + ' تقييم بس، ولازم ' + pc.min + ' على الأقل عشان يدخل في الدرجة.' : 'ما فيه عميلة أعطتها نقاط في الاستبيانات هذا الشهر.') + '</p>'
+      : '<p>' + pc.n + ' عميلة أعطتها نقاط، بمتوسط <b>' + pc.avg + '</b> من 10 (الدرجة ' + pc.v + ' من 100).</p>')
+    + ((x.kpis || []).length ? '<h3>أرقام شغلها</h3><div class="scroll"><table class="evk"><thead><tr><th>المؤشر</th><th class="n">الهدف</th><th class="n">الفعلي</th><th class="n">الإنجاز</th></tr></thead><tbody>'
+      + x.kpis.map(k => '<tr><td>' + esc(k.label) + (k.auto ? ' <span class="tag">تلقائي</span>' : '') + '<br><span class="note">' + esc(k.detail || k.unit) + '</span></td><td class="n">' + tgt(k) + '</td><td class="n">'
+        + (k.auto || !edit || !d.full ? val(k) : '<input data-mk="' + k.key + '" type="number" step="any" min="0" value="' + (k.v == null ? '' : k.v) + '">') + '</td><td class="n">' + (k.ratio == null ? '<span class="note">ما فيه بيانات</span>' : k.ratio + '%') + '</td></tr>').join('')
+      + '</tbody></table></div>' : '')
+    + (x.track === 'classes' && d.full ? '<div class="' + (x.viol ? 'alert' : 'note') + '" style="margin:8px 0">تغيير الحصص بدون إشعار 48 ساعة: ' + x.autoLate + ' حالة.'
+      + (edit ? ' <label class="inline" style="display:inline-flex">حالات ما انسجلت <input data-mk="violExtra" type="number" min="0" style="width:4em" value="' + (x.manual.violExtra == null ? '' : x.manual.violExtra) + '"></label> <label class="inline" style="display:inline-flex">معذورة بتقرير طبي <input data-mk="violExcused" type="number" min="0" style="width:4em" value="' + (x.manual.violExcused == null ? '' : x.manual.violExcused) + '"></label>' : '') + '</div>' : '')
+    + ((x.thanks || []).length ? '<h3>شكر العضوات (' + x.thanks.length + ')</h3>' + x.thanks.slice(-20).reverse().map(t => '<div>«' + esc(t.t) + '» <span class="note">' + esc(t.at) + '</span></div>').join('') : '')
+    + (x.decisionNote ? '<div class="alert a">ملاحظة الإدارة: ' + esc(x.decisionNote) + '</div>' : '')
+    + (x.status === 'approved' ? '<p class="note">اعتمده ' + esc(x.approvedBy) + ' ' + esc(x.approvedAt) + '. الأرقام مثبتة وقت الاعتماد.</p>' : '')
+    + (self ? '<p class="note">هذا تقييمك أنت، يقيّمه غيرك.</p>' : '')
     + '<h3>سجل تقييماتها</h3><div id="evHist" class="note">جاري التحميل…</div>'
-    + '<div class="row" style="margin-top:12px">' + (edit ? '<button class="btn ghost" id="evSave">حفظ مسودة</button>' + (d.owner ? '<button class="btn" id="evSA">حفظ واعتماد</button>' : '<button class="btn" id="evSub">رفع للاعتماد</button>') : '')
+    + '<div class="row" style="margin-top:12px">' + (edit && d.lv ? '<button class="btn ghost" id="evSave">حفظ مسودة</button><button class="btn" id="evSub">رفع تقييمي</button>' : '')
+    + (edit && d.lv && d.owner ? '<button class="btn" id="evSA">حفظ واعتماد</button>' : '')
     + (d.owner && x.status !== 'none' ? '<button class="btn ghost" id="evDel">حذف التقييم</button>' : '')
     + (appr && (x.status === 'submitted' || (d.owner && x.status === 'draft')) ? '<button class="btn" id="evOk">اعتماد</button>' : '')
     + (appr && (x.status === 'submitted' || (d.owner && x.status === 'approved')) ? '<button class="btn warn" id="evBack">إرجاع</button>' : '') + '<button class="btn ghost" id="evNo">إغلاق</button></div>', () => {
     $('#evNo').onclick = closeModal;
     const collect = () => { const m = {}; $$('[data-mk]').forEach(el => { m[el.dataset.mk] = el.value; }); return m; };
-    const save = submit => call('eval_save', {ym: d.ym, empId: x.empId, manual: collect(), note: $('#evNote').value, submit}).then(() => { toast(submit ? 'انرفع للاعتماد' : 'انحفظت المسودة'); reopen(); }).catch(fail);
+    const items = () => { const m = {}; $$('[data-it]').forEach(el => { m[el.dataset.it] = el.value; }); return m; };
+    const save = submit => call('eval_save', {ym: d.ym, empId: x.empId, manual: collect(), items: items(), note: $('#evNote') ? $('#evNote').value : '', submit})
+      .then(() => { toast(submit ? 'انرفع تقييمك' : 'انحفظت المسودة'); reopen(); }).catch(fail);
     if ($('#evSave')) $('#evSave').onclick = () => save(false);
     if ($('#evSub')) $('#evSub').onclick = () => save(true);
-    if ($('#evSA')) $('#evSA').onclick = () => call('eval_save', {ym: d.ym, empId: x.empId, manual: collect(), note: $('#evNote').value, submit: true})
-      .then(() => call('eval_decide', {ym: d.ym, empId: x.empId, approve: true})).then(() => { toast('انحفظ واعتُمد. يطلع لها الحين في «ملفي»'); reopen(); }).catch(e => { fail(e); reopen(); });
+    if ($('#evSA')) $('#evSA').onclick = () => call('eval_save', {ym: d.ym, empId: x.empId, manual: collect(), items: items(), note: $('#evNote') ? $('#evNote').value : '', submit: true})
+      .then(() => call('eval_decide', {ym: d.ym, empId: x.empId, approve: true, force: true})).then(() => { toast('انحفظ واعتُمد. يطلع لها الحين في «ملفي»'); reopen(); }).catch(e => { fail(e); reopen(); });
     if ($('#evDel')) $('#evDel').onclick = () => { if (confirm('حذف تقييم ' + x.name + ' لشهر ' + mlab(d.ym) + '؟')) call('eval_delete', {ym: d.ym, empId: x.empId}).then(() => { closeModal(); toast('انحذف التقييم'); evMonthly(d.ym); }).catch(fail); };
     call('eval_history', {empId: x.empId}).then(h => { const el = $('#evHist'); if (!el) return; el.innerHTML = h.length ? '<table><tbody>' + h.map(r => '<tr><td>' + mlab(r.ym) + '</td><td class="n">' + scoreTag(r.score) + '</td><td>' + stTag(r.status) + '</td><td class="note">' + esc(r.approvedBy || r.by) + '</td></tr>').join('') + '</tbody></table>' : 'ما فيه تقييمات سابقة.'; }).catch(() => {});
     if ($('#evCfg')) $('#evCfg').onclick = () => call('eval_cfg', {empId: x.empId, track: $('#evTr').value, alias: $('#evAl') ? $('#evAl').value : null, ptGoal: $('#evPg') ? $('#evPg').value : null}).then(() => { toast('انحفظ الدور'); reopen(); }).catch(fail);
-    if ($('#evOk')) $('#evOk').onclick = () => call('eval_decide', {ym: d.ym, empId: x.empId, approve: true}).then(() => { closeModal(); toast('تم الاعتماد'); evMonthly(d.ym); }).catch(fail);
+    if ($('#evOk')) $('#evOk').onclick = () => evApprove(d.ym, x.empId, () => { closeModal(); evMonthly(d.ym); });
     if ($('#evBack')) $('#evBack').onclick = () => modal('<h2 style="margin-top:0">إرجاع تقييم ' + esc(x.name) + '</h2><textarea id="mNote" rows="3" style="width:100%" placeholder="وش المطلوب تعديله؟"></textarea><div class="row" style="margin-top:12px"><button class="btn warn" id="mOk">إرجاع</button><button class="btn ghost" id="mNo">رجوع</button></div>', () => {
       $('#mNo').onclick = () => evOpen(x, d);
-      $('#mOk').onclick = () => { const n = $('#mNote').value.trim(); if (!n) return toast('اكتب سبب الإرجاع', true); call('eval_decide', {ym: d.ym, empId: x.empId, approve: false, note: n}).then(() => { closeModal(); toast('رجع للمشرفة'); evMonthly(d.ym); }).catch(fail); }; });
+      $('#mOk').onclick = () => { const n = $('#mNote').value.trim(); if (!n) return toast('اكتب سبب الإرجاع', true); call('eval_decide', {ym: d.ym, empId: x.empId, approve: false, note: n}).then(() => { closeModal(); toast('رجع للمقيّمات'); evMonthly(d.ym); }).catch(fail); }; });
+  });
+}
+const PMST = {pending: ['بانتظار الموافقة', 'a'], approved: ['موافق عليه', ''], rejected: ['مرفوض', 'w'], cancelled: ['ملغي', 'm']};
+async function evPermits(ym) {
+  const d = await call('permits_list', {ym: ym || V.evals._pym}); V.evals._pym = d.ym;
+  const row = p => '<tr><td><b>' + esc(p.name) + '</b></td><td class="ltr">' + p.date + '</td><td class="ltr n">' + esc(p.from) + '</td><td class="ltr n">' + esc(p.to || '—') + '</td><td>' + esc(p.reason || '') + '</td>'
+    + '<td><span class="tag ' + (PMST[p.status] || ['', 'm'])[1] + '">' + (PMST[p.status] || [p.statusName])[0] + '</span>' + (p.status === 'approved' ? (p.counted ? ' <span class="tag w">−' + d.minus + '</span>' : ' <span class="tag">معذورة</span>') : '') + '<br><span class="note">' + esc(p.by) + (p.decidedBy ? ' · ' + esc(p.decidedBy) : '') + '</span></td>'
+    + '<td style="white-space:nowrap">' + (p.status === 'pending' ? '<button class="btn sm" data-pok="' + p.id + '">موافقة</button> <button class="btn ghost sm" data-pex="' + p.id + '">موافقة بعذر</button> <button class="btn ghost sm" data-pno="' + p.id + '">رفض</button>' : p.status === 'approved' ? '<button class="btn ghost sm" data-pcx="' + p.id + '">إلغاء</button>' : '') + '</td></tr>';
+  page(evHead('p') + '<div class="top"><div><h1>الاستئذان</h1><p class="lede">كل استئذان موافق عليه ومحسوب ينقص <b>' + d.minus + '</b> نقاط من بطاقة تقييم الموظفة، وبحد أقصى ' + d.max + ' نقطة في الشهر. «موافقة بعذر» تعني توافقين عليه بدون ما ينقص نقاطها.</p></div>'
+    + '<div class="row">' + monthSel('pYm', d.months, d.ym) + '<button class="btn" id="pNew">تسجيل استئذان</button></div></div>'
+    + '<div class="panel"><h2 style="margin-top:0">بانتظار موافقتك (' + d.pending.length + ')</h2>'
+    + (d.pending.length ? '<div class="scroll"><table><thead><tr><th>الموظفة</th><th>اليوم</th><th class="n">من</th><th class="n">إلى</th><th>السبب</th><th>الحالة</th><th></th></tr></thead><tbody>' + d.pending.map(row).join('') + '</tbody></table></div>' : '<p class="note">ما فيه طلبات بانتظارك.</p>') + '</div>'
+    + '<div class="scroll panel"><h2 style="margin-top:0">استئذان ' + mlab(d.ym) + ' (' + d.list.length + ')</h2><table><thead><tr><th>الموظفة</th><th>اليوم</th><th class="n">من</th><th class="n">إلى</th><th>السبب</th><th>الحالة</th><th></th></tr></thead><tbody>'
+    + (d.list.map(row).join('') || '<tr><td colspan="7" class="note">ما فيه استئذان هذا الشهر</td></tr>') + '</tbody></table></div>');
+  evTabs();
+  $('#pYm').addEventListener('change', e => evPermits(e.target.value));
+  const act = (id, p) => call('permit_decide', Object.assign({id}, p)).then(() => { toast('انحفظ'); evPermits(d.ym); }).catch(fail);
+  $$('[data-pok]').forEach(b => b.addEventListener('click', () => act(b.dataset.pok, {decision: 'approve', counted: true})));
+  $$('[data-pex]').forEach(b => b.addEventListener('click', () => act(b.dataset.pex, {decision: 'approve', counted: false})));
+  $$('[data-pno]').forEach(b => b.addEventListener('click', () => { const note = prompt('سبب الرفض (يوصل للموظفة):', ''); if (note === null) return; act(b.dataset.pno, {decision: 'reject', note}); }));
+  $$('[data-pcx]').forEach(b => b.addEventListener('click', () => { if (confirm('إلغاء هذا الاستئذان؟')) call('permit_cancel', {id: b.dataset.pcx}).then(() => { toast('انلغى'); evPermits(d.ym); }).catch(fail); }));
+  $('#pNew').addEventListener('click', () => permitForm(d.staff, () => evPermits(d.ym)));
+}
+function permitForm(staff, after) {
+  modal('<h2 style="margin-top:0">تسجيل استئذان</h2>'
+    + '<div class="row">' + (staff ? '<label style="flex:1">الموظفة<select id="pE">' + staff.map(s => '<option value="' + esc(s.empId) + '">' + esc(s.name) + '</option>').join('') + '</select></label>' : '')
+    + '<label>اليوم<input type="date" id="pD" value="' + todayStr() + '"></label><label>من<input type="time" id="pF"></label><label>إلى<input type="time" id="pT"></label></div>'
+    + '<label style="display:block;margin-top:8px">السبب<input id="pR" maxlength="300"></label>'
+    + (staff ? '<label style="display:block;margin-top:8px"><input type="checkbox" id="pC"> بعذر: ما ينقص من نقاطها</label>' : '<p class="note">الاستئذان الموافق عليه ينقص من نقاط تقييمك، إلا إذا قررت مشرفتك إنه بعذر.</p>')
+    + '<div class="row" style="margin-top:12px"><button class="btn" id="pGo">حفظ</button><button class="btn ghost" id="pNo">إغلاق</button></div>', () => {
+    $('#pNo').onclick = closeModal;
+    $('#pGo').onclick = e => { const p = {date: $('#pD').value, from: $('#pF').value, to: $('#pT').value, reason: $('#pR').value};
+      if (staff) { p.empId = $('#pE').value; p.counted = !$('#pC').checked; }
+      e.target.disabled = true;
+      call('permit_request', p).then(() => { closeModal(); toast(staff ? 'انسجل الاستئذان' : 'انرسل الطلب لمشرفتك'); after(); }).catch(er => { fail(er); e.target.disabled = false; }); };
   });
 }
 async function evQuarter(q) {
@@ -2159,7 +2283,10 @@ async function myEvals() {
     + (d.thanks || []).map(x => '<div class="alert ok"><i class="ti ti-heart" aria-hidden="true"></i> عضوات ذكروك بالشكر في استبيانات ' + mlab(x.ym) + ': ' + x.n + '</div>').join('')
     + (d.self.open ? (d.self.done ? '<div class="alert ok">سلّمتي تقييمك الذاتي لـ' + qlab(d.self.q) + ': ' + d.self.self + ' من 5. تقدرين تعدّلينه لين ' + esc(d.self.dates[1]) + '.</div>' : '')
       + '<div class="panel"><b>التقييم الذاتي: ' + qlab(d.self.q) + '</b><div class="split" style="margin-top:8px"><label>قيّمي أداءك في الربع<select id="sfS"><option value="">—</option>' + [5, 4, 3, 2, 1].map(n => '<option value="' + n + '"' + (d.self.self === n ? ' selected' : '') + '>' + n + ' ' + QUALN[n] + '</option>').join('') + '</select></label><label>هدف واحد للربع الجاي<input id="sfG" value="' + esc(d.self.goal) + '" placeholder="مثال: أرفع امتلاء حصتي إلى 75%"></label></div><button class="btn" id="sfOk" style="margin-top:8px">حفظ</button></div>' : '')
-    + (d.list.length ? '<div class="scroll panel"><table><thead><tr><th>الشهر</th><th class="n">الدرجة</th><th class="n">المؤشرات</th><th class="n">المشرفة</th><th>التفاصيل</th></tr></thead><tbody>' + d.list.map(x => '<tr><td>' + mlab(x.ym) + (x.penalty ? '<br><span class="tag w">محرومة من التميز</span>' : '') + '</td><td class="n">' + scoreTag(x.score) + '</td><td class="n">' + (x.num == null ? '—' : x.num) + '</td><td class="n">' + (x.qual == null ? '—' : x.qual) + '</td><td><details><summary>عرض</summary>' + x.kpis.map(k => '<div class="note">' + esc(k.label) + ': ' + (k.v == null ? '—' : fmt(k.v, k.v % 1 ? 2 : 0)) + (k.target != null ? ' من ' + fmt(k.target, k.target % 1 ? 1 : 0) : '') + '</div>').join('') + (x.note ? '<div>' + esc(x.note) + '</div>' : '') + '</details></td></tr>').join('') + '</tbody></table></div>' : '<p class="note">ما فيه تقييم معتمد لك بعد.</p>')
+    + (d.live ? '<div class="panel"><b>مؤشري في ' + esc(d.live.label) + ' (لين الحين)</b><p class="note">هذي الأجزاء اللي تنحسب لحالها. درجتك الكاملة تطلع بعد ما تقيّمك مشرفتك وتنعتمد.</p>' + attPanel(d.live.att)
+      + '<p>الاستئذان المحسوب: <b>' + d.live.permits.filter(p => p.c).length + '</b>' + (d.live.minus ? ' <span class="tag w">−' + d.live.minus + ' نقاط</span>' : '') + '</p>'
+      + '<p>نقاط العميلات: ' + (d.live.client.n >= d.live.client.min ? '<b>' + d.live.client.avg + '</b> من 10 (' + d.live.client.n + ' عميلة)' : '<span class="note">' + d.live.client.n + ' تقييم لين الحين، ويظهر المتوسط بعد ' + d.live.client.min + '</span>') + '</p></div>' : '')
+    + (d.list.length ? '<div class="scroll panel"><table><thead><tr><th>الشهر</th><th class="n">الدرجة</th><th class="n">المؤشرات</th><th class="n">المسؤولات</th><th>التفاصيل</th></tr></thead><tbody>' + d.list.map(x => '<tr><td>' + mlab(x.ym) + (x.penalty ? '<br><span class="tag w">محرومة من التميز</span>' : '') + '</td><td class="n">' + scoreTag(x.score) + '</td><td class="n">' + (x.num == null ? '—' : x.num) + '</td><td class="n">' + (x.qual == null ? '—' : x.qual) + '</td><td><details><summary>عرض</summary>' + (x.v === 2 ? pbar(x.parts || []) + (x.minus ? '<div class="note">خصم الاستئذان: ' + x.minus + ' نقاط</div>' : '') : '') + x.kpis.map(k => '<div class="note">' + esc(k.label) + ': ' + (k.v == null ? '—' : fmt(k.v, k.v % 1 ? 2 : 0)) + (k.target != null ? ' من ' + fmt(k.target, k.target % 1 ? 1 : 0) : '') + '</div>').join('') + (x.note ? '<div>' + esc(x.note) + '</div>' : '') + '</details></td></tr>').join('') + '</tbody></table></div>' : '<p class="note">ما فيه تقييم معتمد لك بعد.</p>')
     + d.quarters.map(x => '<div class="panel" style="margin-top:8px"><b>' + qlab(x.q) + ': ' + esc(x.clsName) + '</b> · المتوسط ' + scoreTag(x.avg) + (x.plan ? '<div class="note">الخطة: ' + esc(x.plan) + '</div>' : '') + '</div>').join('');
   const f = $('#main .foot'); f ? $('#main').insertBefore(box, f) : $('#main').appendChild(box);
   if ($('#sfOk')) $('#sfOk').addEventListener('click', () => call('evalq_self', {q: d.self.q, self: $('#sfS').value, goal: $('#sfG').value}).then(() => { toast('انحفظ تقييمك الذاتي'); V.profile(); }).catch(fail));
@@ -2248,9 +2375,9 @@ function resetAsk(title, body, backup, del, done) {
 const SV_T = {rating: 'تقييم 1–5', nps: 'توصية 0–10', choice: 'اختيار واحد', multi: 'اختيار متعدد', text: 'نص'};
 V.surveys = async () => {
   const d = await call('surveys_list'), last = d.nps.length ? d.nps[d.nps.length - 1] : null;
-  page(`<div class="top"><div><h1>الاستبيانات ورضا العضوات</h1><p class="lede">كل استبيان له رابط وباركود. العضوة تمسحه وتجاوب من جوالها بدون دخول. أي تقييم توصية من 0 إلى 6 أو تقييم 1–2 (مع رقم الاشتراك) يطلع هنا عشان المشرفة تتصل بالعضوة خلال 48 ساعة. وتقييم الحصص يجي لحاله بعد ما العضوة تسجل حضورها بباركود الكلاس.</p></div><button class="btn ghost" id="svXall">تحميل الكل Excel</button></div>
+  page(`<div class="top"><div><h1>الاستبيانات ورضا العضوات</h1><p class="lede">كل استبيان له رابط وباركود. العضوة تمسحه وتجاوب من جوالها بدون دخول. أي تقييم توصية من 0 إلى 6 أو تقييم 1–2 (مع رقم الاشتراك) يطلع هنا عشان المشرفة تتصل بالعضوة خلال 48 ساعة. وآخر الاستبيان تقدر العميلة تختار أي مدربة أو موظفة استقبال وتعطيها نقاط، وتنحسب في تقييمها.</p></div><button class="btn ghost" id="svXall">تحميل الكل Excel</button></div>
   <div class="kpis"><div class="kpi lead"><small>صافي التوصية NPS ${last ? '(' + mlab(last.ym) + ')' : ''}</small><b>${last && last.nps != null ? last.nps : '—'}</b><em>${last ? last.n + ' رد · الهدف 50+' : 'ما فيه ردود بعد'}</em></div>
-  <div class="kpi ${d.follow.length ? 'bad' : ''}"><small>تنتظر اتصال</small><b>${d.follow.length}</b><em>خلال 48 ساعة</em></div><div class="kpi"><small>تقييمات الحصص</small><b>${fmt(d.classCount)}</b><em><a href="javascript:void(0)" id="svCls">عرض النتائج</a></em></div><div class="kpi"><small>الاستبيانات</small><b>${d.list.length}</b><em>${d.list.filter(x => x.active).length} مفتوح</em></div></div>
+  <div class="kpi ${d.follow.length ? 'bad' : ''}"><small>تنتظر اتصال</small><b>${d.follow.length}</b><em>خلال 48 ساعة</em></div>${META.show && META.show.classes ? `<div class="kpi"><small>تقييمات الحصص</small><b>${fmt(d.classCount)}</b><em><a href="javascript:void(0)" id="svCls">عرض النتائج</a></em></div>` : ''}<div class="kpi"><small>الاستبيانات</small><b>${d.list.length}</b><em>${d.list.filter(x => x.active).length} مفتوح</em></div></div>
   ${d.follow.length ? `<h2>عضوات يحتجن اتصال</h2><div class="todo">${d.follow.map(a => `<div><span class="dt red"></span><div class="tx">رقم الاشتراك <b>${esc(a.subNo)}</b> · ${esc(a.survey)}${a.cls ? ' · ' + esc(a.cls) + ' مع ' + esc(a.trainer) : ''}<small>${a.nps != null ? 'التوصية ' + a.nps + ' من 10' : ''}${a.rating != null ? 'التقييم ' + a.rating + ' من 5' : ''}${a.answers.renew ? ' · التجديد: ' + esc(a.answers.renew) : ''} · ${esc(a.at.slice(0, 16).replace('T', ' '))}${Object.keys(a.answers).filter(k => typeof a.answers[k] === 'string' && a.answers[k].length > 12).map(k => '<br>«' + esc(a.answers[k]) + '»').join('')}</small></div><button class="btn ghost sm" data-svf="${esc(a.id)}">تم الاتصال</button></div>`).join('')}</div>` : ''}
   ${d.nps.length > 1 ? `<h2>صافي التوصية شهريًا</h2><div class="panel">${d.nps.map(m => `<div class="hbar"><span>${mlab(m.ym)}</span><div class="bar"><i style="width:${Math.max(0, m.nps || 0)}%;${(m.nps || 0) < 30 ? 'background:var(--warn)' : ''}"></i></div><span class="n">${m.nps} (${m.n})</span></div>`).join('')}</div>` : ''}
   <h2>الاستبيانات</h2><div class="scroll panel"><table><thead><tr><th>الاستبيان</th><th class="n">الأسئلة</th><th class="n">الردود</th><th>آخر رد</th><th>الحالة</th><th></th></tr></thead><tbody>
@@ -2258,7 +2385,7 @@ V.surveys = async () => {
     <td style="white-space:nowrap"><button class="btn sm" data-svr="${esc(x.id)}">النتائج والباركود</button> <button class="btn ghost sm" data-svt="${esc(x.id)}">${x.active ? 'قفل' : 'فتح'}</button></td></tr>`).join('') || '<tr><td colspan="6" class="note">ابدأ باستبيان من القوالب تحت.</td></tr>'}</tbody></table></div>
   <h2>استبيان جديد من قوالب الاستراتيجية</h2><div class="split">${d.templates.map(t => `<div class="panel"><b>${esc(t.title)}</b><div class="note">${esc(t.when)} · ${t.n} سؤال</div><button class="btn ghost sm" style="margin-top:8px" data-svn="${t.key}">إنشاء</button></div>`).join('')}</div>`);
   $('#svXall').addEventListener('click', e => xlsDown(e.currentTarget, 'survey_export', {id: 'all'}));
-  $('#svCls').addEventListener('click', () => svResults('class'));
+  if ($('#svCls')) $('#svCls').addEventListener('click', () => svResults('class'));
   $$('[data-svr]').forEach(b => b.addEventListener('click', () => svResults(b.dataset.svr)));
   $$('[data-svt]').forEach(b => b.addEventListener('click', () => call('survey_toggle', {id: b.dataset.svt}).then(() => V.surveys()).catch(fail)));
   $$('[data-svf]').forEach(b => b.addEventListener('click', () => modal('<h2 style="margin-top:0">وش صار مع العضوة؟</h2><textarea id="mNote" rows="3" style="width:100%" placeholder="اتصلت فيها، وعدناها نعدل وقت الكلاس"></textarea><div class="row" style="margin-top:12px"><button class="btn" id="mOk">حفظ</button><button class="btn ghost" id="mNo">رجوع</button></div>', () => {
@@ -2291,7 +2418,7 @@ async function svResults(id, ym) {
       else body = (x.texts || []).slice(0, 40).map(t => `<div style="border-top:1px solid var(--line);padding:6px 0">«${esc(t.t)}» <span class="note">${esc(t.at)}${t.sub ? ' · ' + esc(t.sub) : ''}</span></div>`).join('') || '<div class="note">ما فيه إجابات.</div>';
       return `<div class="panel"><b>${esc(x.text)}</b><div class="note" style="margin-bottom:6px">${SV_T[x.type] || ''} · ${x.n} إجابة</div>${body}</div>`; }).join('');
     page(`<div class="top"><div><h1>${esc(r.survey.title)}</h1><p class="lede">${fmt(r.count)} رد${r.survey.active ? '' : ' · الاستبيان مقفل'}</p></div><div class="row"><input type="month" id="svYm" value="${ym || ''}">${back}</div></div>
-    <div class="cols"><div class="split" style="grid-template-columns:minmax(0,1fr)">${q}</div><div><div class="panel" style="text-align:center"><b>باركود الاستبيان</b><div class="qr" id="qrBox">${qrSvg(r.url)}</div><button class="btn ghost sm" id="svCopy">نسخ الرابط (للواتساب)</button> <button class="btn ghost sm" id="svPrint">طباعة للاستقبال</button></div></div></div>`);
+    <div class="cols"><div class="split" style="grid-template-columns:minmax(0,1fr)">${q}${(r.staff || []).length ? `<div class="panel"><b>نقاط العميلات للموظفات</b><table><thead><tr><th>الموظفة</th><th class="n">عدد العميلات</th><th class="n">المتوسط من 10</th></tr></thead><tbody>${r.staff.map(x => `<tr><td>${esc(x.name)}</td><td class="n">${x.n}</td><td class="n"><b>${x.avg}</b></td></tr>`).join('')}</tbody></table></div>` : ''}</div><div><div class="panel" style="text-align:center"><b>باركود الاستبيان</b><div class="qr" id="qrBox">${qrSvg(r.url)}</div><button class="btn ghost sm" id="svCopy">نسخ الرابط (للواتساب)</button> <button class="btn ghost sm" id="svPrint">طباعة للاستقبال</button></div></div></div>`);
     $('#svCopy').addEventListener('click', () => navigator.clipboard.writeText(r.url).then(() => toast('انسخ الرابط')).catch(() => modal(`<p>انسخ الرابط:</p><input class="ltr" style="width:100%" value="${esc(r.url)}" onclick="this.select()">`)));
     $('#svPrint').addEventListener('click', () => { const w = window.open('', '_blank'); if (!w) return toast('اسمح بالنوافذ المنبثقة', true);
       w.document.write(`<html dir="rtl"><head><title>${esc(r.survey.title)}</title><style>body{font-family:Tahoma,sans-serif;text-align:center;padding:30px}svg{width:60vmin;height:auto}</style></head><body><h1>${esc(r.survey.title)}</h1><p>رأيك يهمنا! امسحي الباركود بكاميرا الجوال</p>${qrSvg(r.url)}<p>نادي ستون دقيقة</p></body></html>`); w.document.close(); setTimeout(() => w.print(), 400); });
@@ -2475,24 +2602,30 @@ V.log = async () => {
 V.settings = async () => {
   const d = await call('settings_get'), s = d.settings;
   const st = (k, lab) => `<div class="panel"><b>${lab}</b><div>${syncLine(d.sync[k])}</div><pre class="note" style="white-space:pre-wrap;direction:ltr;text-align:left;margin:8px 0 0">${esc(JSON.stringify(d.diag[k] || {}, null, 1))}</pre></div>`;
+  const ptOn = (d.sections.find(x => x.key === 'pt') || {}).on;
   page(`<h1>الإعدادات والمزامنة</h1>
+  ${d.owner ? `<div class="panel"><h2 style="margin-top:0">الأقسام الظاهرة في البوابة</h2><p class="note">القسم المطفي يختفي من القوائم والصلاحيات عند الكل، وبياناته تبقى محفوظة. شغّله وقت ما تبي يرجع مثل ما كان.</p>
+  ${d.sections.map(x => `<label class="inline"><input type="checkbox" data-sec="${x.key}"${x.on ? ' checked' : ''}> ${esc(x.name)}</label>`).join(' ')}
+  <div class="row" style="margin-top:8px"><button class="btn sm" id="secGo">حفظ الأقسام</button></div></div>` : ''}
   ${d.hasGym ? '' : '<div class="alert">ما أُضيفت بيانات يوزر جيماوي في خصائص السكربت (GYM_USER و GYM_PASS).</div>'}${d.hasMal ? '' : '<div class="alert">ما أُضيفت بيانات يوزر مالاكايت (MAL_USER و MAL_PASS).</div>'}
-  <div class="split">${st('gym', 'جيماوي (كل ساعة)')}${st('malEmp', 'ملفات الموظفات من مالاكايت (عند الطلب من زر حسابات الموظفات)')}${st('backup', 'النسخ الاحتياطي (كل ليلة)')}</div>
-  <div class="row" style="margin:12px 0"><button class="btn" data-sync="gym">سحب جيماوي الآن</button></div>
-  <h2>ربط أعمدة التدريب الشخصي</h2>
+  <div class="split">${st('gym', 'جيماوي (كل ساعة)')}${st('gymAtt', 'حضور وانصراف الموظفات من جيماوي (كل ساعة)')}${st('malEmp', 'ملفات الموظفات من مالاكايت (عند الطلب من زر حسابات الموظفات)')}${st('backup', 'النسخ الاحتياطي (كل ليلة)')}</div>
+  <div class="row" style="margin:12px 0"><button class="btn" data-sync="gym">سحب جيماوي الآن</button><button class="btn ghost" data-sync="att">سحب حضور الموظفات للشهر كامل</button></div>
+  ${ptOn ? `<h2>ربط أعمدة التدريب الشخصي</h2>
   <p class="note">البوابة تحاول تعرف أعمدة صفحة التدريب الشخصي في جيماوي لحالها. إذا طلعت البيانات ناقصة أو في العمود الغلط، حدّد كل عمود بنفسك من هنا — بدون ما نعدّل الكود.</p>
   ${!(d.ptHeaders || []).length ? '<div class="alert a">ما وصلت أعمدة من جيماوي بعد. اضغط «سحب جيماوي الآن» أولًا.</div>'
     : '<div class="panel"><div class="split">' + Object.keys(d.ptFields).map(k => '<label>' + esc(d.ptFields[k]) + '<select data-ptf="' + k + '"><option value="">— تجاهل —</option>'
       + d.ptHeaders.map((h, i) => '<option value="' + i + '"' + (d.ptMap && String(d.ptMap[k]) === String(i) ? ' selected' : '') + '>' + esc(h || ('عمود ' + (i + 1))) + '</option>').join('')
       + '</select></label>').join('')
     + '</div><div class="row" style="margin-top:10px"><button class="btn" id="ptMapGo">حفظ الربط</button><span class="note">'
-    + (d.ptMap ? 'فيه ربط محفوظ، ويُستخدم في السحب الجاي.' : 'ما فيه ربط محفوظ: البوابة تعرف الأعمدة بنفسها.') + '</span></div></div>'}
+    + (d.ptMap ? 'فيه ربط محفوظ، ويُستخدم في السحب الجاي.' : 'ما فيه ربط محفوظ: البوابة تعرف الأعمدة بنفسها.') + '</span></div></div>'}` : ''}
   <h2>الإعدادات</h2><div class="row panel">
   <label>الهدف الشهري<input id="sT" type="number" value="${s.target}" style="width:9em"></label><label>سماح التأخير (دقيقة)<input id="sG" type="number" value="${s.grace}"></label>
   <label>نسبة المدربة %<input id="sPc" type="number" value="${s.pct}"></label><label>فرق مقبول في الوردية (ريال)<input id="sTol" type="number" step="0.5" value="${s.tolerance}"></label>
   <label>نسبة التأمينات للمشترك القديم %<input id="sGo" type="number" step="0.05" value="${s.gosiOld}"></label><label>أقصى أجر اشتراك<input id="sGx" type="number" value="${s.gosiMax}"></label><label>أقل أجر اشتراك<input id="sGn" type="number" value="${s.gosiMin}"></label><label>مضاعف الإضافي في المسير<input id="sOt" type="number" step="0.5" value="${s.otMultiplier}"></label><label>الإجازة السنوية (يوم)<input id="sLv" type="number" value="${s.leaveDays}"></label><label>بعد 5 سنوات خدمة<input id="sLv5" type="number" value="${s.leaveDays5}"></label><label>صرف يعتمده المدير العام فوق<input id="sSg" type="number" value="${s.spendGm}"></label><label>ويعتمده ماجد فوق<input id="sSo" type="number" value="${s.spendOwner}"></label><label>سقف كلاسات المدربة أسبوعيًا<input id="sMc" type="number" value="${s.maxClasses}"></label><label>حصص عالية الشدة باليوم<input id="sMh" type="number" value="${s.maxHigh}"></label><label>سعة الكلاس الافتراضية<input id="sCc" type="number" value="${s.classCap}"></label><button class="btn" id="sSave">حفظ</button></div>
   <h2>قواعد تصنيف كشف البنك</h2><p class="note">أول قاعدة تنطبق على العملية تحدد تصنيفها. «الحقل» = عمود التفاصيل أو الوصف في الكشف.</p>
   <div class="scroll panel"><table><thead><tr><th>التصنيف</th><th>الاسم</th><th>الحقل</th><th>يحتوي على</th><th></th></tr></thead><tbody id="rB"></tbody></table><button class="btn ghost sm" id="rAdd" style="margin-top:8px">+ قاعدة</button> <button class="btn sm" id="rSave">حفظ القواعد</button></div>`);
+  if ($('#secGo')) $('#secGo').addEventListener('click', () => { const show = {}; $$('[data-sec]').forEach(c => { show[c.dataset.sec] = c.checked; });
+    call('settings_save', {show}).then(() => raw('me')).then(m => { LS.set('meta', JSON.stringify(m)); ME = m.me; META = m; renderNav(); toast('انحفظ وتحدثت القوائم'); V.settings(); }).catch(fail); });
   if ($('#ptMapGo')) $('#ptMapGo').addEventListener('click', () => {
     const map = {}; $$('[data-ptf]').forEach(el => map[el.dataset.ptf] = el.value);
     call('pt_map_save', {map}).then(() => { toast('انحفظ الربط. اسحب جيماوي مرة ثانية عشان يطبّق'); V.settings(); }).catch(fail);
