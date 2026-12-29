@@ -1772,6 +1772,17 @@ V.events = async () => {
 
 /* ================= التسويق: خطة المحتوى وجدول التصوير ================= */
 const MST2 = {idea: 'm', design: 'a', review: 'w', approved: '', published: ''};
+const SHOOT_ACCEPT = '.pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx,.ppt,.pptx';
+function shootUpload(id, f) {
+  if (f.size > 15 * 1024 * 1024) return Promise.reject(new Error('الملف أكبر من 15 ميجا'));
+  return new Promise((ok, no) => { const rd = new FileReader(); rd.onerror = () => no(new Error('ما قدرنا نقرأ الملف'));
+    rd.onload = () => { toast('جاري الرفع…'); call('shoot_file_add', {id, fileName: f.name, mime: f.type || 'application/pdf', base64: String(rd.result).split(',')[1]}).then(r => { toast('انرفع الملف وانحفظ في درايف'); ok(r); }).catch(no); };
+    rd.readAsDataURL(f); });
+}
+function saveFile(r) {
+  const bin = atob(r.base64), arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  const url = URL.createObjectURL(new Blob([arr], {type: r.mime})), a = document.createElement('a'); a.href = url; a.download = r.name; a.target = '_blank'; document.body.appendChild(a); a.click(); a.remove();
+}
 V.marketing = async (tab, ym) => {
   tab = tab || 'plan';
   const d = await call('mkt_get', {ym}), ev = Object.fromEntries(d.events.map(e => [e.id, e]));
@@ -1790,7 +1801,9 @@ V.marketing = async (tab, ym) => {
     const S = d.shoots, up = S.filter(s => s.status === 'planned'), old = S.filter(s => s.status !== 'planned');
     const sc = s => '<div class="panel" style="margin-bottom:10px"><div class="top" style="margin:0"><div><b>' + esc(s.title) + '</b> <span class="tag ' + (s.status === 'planned' ? (s.date < d.today ? 'w' : 'a') : (s.status === 'done' ? '' : 'm')) + '">' + (s.status === 'planned' && s.date < d.today ? 'فات موعده' : s.statusName) + '</span><br><span class="note">' + arDate(s.date) + (s.time ? ' · ' + s.time : '') + (s.duration ? ' · ' + s.duration + ' دقيقة' : '') + (s.place ? ' · ' + esc(s.place) : '') + '</span></div><div class="row"><button class="btn ghost sm" data-se="' + s.id + '">تعديل</button></div></div>'
       + '<p class="note" style="margin:6px 0 0">' + [s.photographer ? 'المصورة: ' + esc(s.photographer) : '', s.owner ? 'المسؤولة: ' + esc(s.owner) : '', s.models ? 'في التصوير: ' + esc(s.models) : '', s.eventId && ev[s.eventId] ? 'الفعالية: ' + esc(ev[s.eventId].title) : '', s.cost ? 'التكلفة ' + fmt(s.cost) + ' ريال' : ''].filter(Boolean).join(' · ') + '</p>'
-      + (s.shotlist ? '<details style="margin-top:6px"><summary>قائمة اللقطات</summary><div style="white-space:pre-line">' + esc(s.shotlist) + '</div></details>' : '') + (s.files ? '<p style="margin:6px 0 0"><a href="' + esc(s.files) + '" target="_blank" rel="noopener">الصور والفيديو</a></p>' : '') + '</div>';
+      + (s.shotlist ? '<details style="margin-top:6px"><summary>قائمة اللقطات</summary><div style="white-space:pre-line">' + esc(s.shotlist) + '</div></details>' : '') + (s.files ? '<p style="margin:6px 0 0"><a href="' + esc(s.files) + '" target="_blank" rel="noopener">الصور والفيديو</a></p>' : '')
+      + (s.docs.length ? '<div style="margin:8px 0 0">' + s.docs.map(f => '<div class="row" style="gap:8px;margin:3px 0"><a href="#" data-sfo="' + s.id + '|' + f.id + '">' + esc(f.name) + '</a><span class="note">' + esc(f.by) + ' · ' + f.at + '</span>' + (ME.role === 'owner' || f.userId === ME.id ? '<button class="btn ghost sm" data-sfd="' + s.id + '|' + f.id + '">حذف</button>' : '') + '</div>').join('') + '</div>' : '')
+      + '<div style="margin-top:8px"><label class="btn ghost sm" style="cursor:pointer">رفع ملف<input type="file" data-sfu="' + s.id + '" accept="' + SHOOT_ACCEPT + '" style="display:none"></label></div></div>';
     h += '<div class="row" style="margin:10px 0"><button class="btn" id="sNew">جدولة تصوير</button></div><p class="note">قاعدة النادي: التصوير بدون وجوه المشتركات إلا بموافقتها.</p>'
       + (up.length ? up.map(sc).join('') : '<p class="note">ما فيه تصوير مجدول.</p>') + (old.length ? '<details><summary>المنتهية والملغاة (' + old.length + ')</summary>' + old.map(sc).join('') + '</details>' : '');
   }
@@ -1819,9 +1832,11 @@ V.marketing = async (tab, ym) => {
       + fld('التكلفة (ريال)<input type="number" min="0" id="sC" value="' + (s.cost || '') + '">') + fld('الحالة<select id="sS">' + [['planned', 'مجدول'], ['done', 'تم التصوير'], ['cancelled', 'ملغي']].map(([k, v]) => '<option value="' + k + '"' + (k === s.status ? ' selected' : '') + '>' + v + '</option>').join('') + '</select>') + '</div>'
       + fld('مين في التصوير (مدربات، موظفات)<input id="sM" style="' + W100 + '" value="' + esc(s.models) + '">', '', 1) + fld('قائمة اللقطات المطلوبة (كل لقطة في سطر)<textarea id="sL" rows="5" style="' + W100 + '">' + esc(s.shotlist) + '</textarea>', '', 1)
       + fld('رابط الصور والفيديو (مطلوب عند «تم التصوير»)<input id="sF" style="' + W100 + '" value="' + esc(s.files) + '">', '', 1) + fld('ملاحظات<input id="sN" style="' + W100 + '" value="' + esc(s.notes) + '">', '', 1)
+      + fld('رفع ملف اللي بتسوينه (خطة التصوير)<input type="file" id="sUp" accept="' + SHOOT_ACCEPT + '"><span class="note">PDF أو صورة أو Word أو Excel أو PowerPoint، لين 15 ميجا. ينحفظ في درايف ويظهر رابطه تحت التصوير.</span>', '', 1)
       + '<p class="note">تكلفة التصوير تنسجل من «طلبات الصرف» عشان تمر على الاعتماد وتدخل المصروفات.</p><div class="row" style="margin-top:12px"><button class="btn" id="sGo">حفظ</button>' + (s.id ? '<button class="btn ghost" id="sDel">حذف</button>' : '') + '<button class="btn ghost" data-x>إلغاء</button></div>', () => {
-      $('#sGo').onclick = () => call('shoot_save', {id: s.id, title: $('#sT').value, date: $('#sD').value, time: $('#sH').value, duration: $('#sU').value, place: $('#sP').value, photographer: $('#sG').value, owner: $('#sO').value, eventId: $('#sE').value, cost: $('#sC').value, status: $('#sS').value, models: $('#sM').value, shotlist: $('#sL').value, files: $('#sF').value, notes: $('#sN').value})
-        .then(() => { closeModal(); toast('انحفظ التصوير'); V.marketing('shoots', d.ym); }).catch(fail);
+      $('#sGo').onclick = () => { const up = $('#sUp').files && $('#sUp').files[0]; if (up && up.size > 15 * 1024 * 1024) return toast('الملف أكبر من 15 ميجا', true); call('shoot_save', {id: s.id, title: $('#sT').value, date: $('#sD').value, time: $('#sH').value, duration: $('#sU').value, place: $('#sP').value, photographer: $('#sG').value, owner: $('#sO').value, eventId: $('#sE').value, cost: $('#sC').value, status: $('#sS').value, models: $('#sM').value, shotlist: $('#sL').value, files: $('#sF').value, notes: $('#sN').value})
+        .then(x => { closeModal(); const done = () => V.marketing('shoots', d.ym); if (!up) { toast('انحفظ التصوير'); return done(); }
+          shootUpload(x.id, up).then(done).catch(e => { fail(e); done(); }); }).catch(fail); };
       if ($('#sDel')) $('#sDel').onclick = () => { if (confirm('تحذف هذا التصوير؟')) call('shoot_delete', {id: s.id}).then(() => { closeModal(); toast('انحذف'); V.marketing('shoots', d.ym); }).catch(fail); };
     });
   };
@@ -1830,6 +1845,9 @@ V.marketing = async (tab, ym) => {
   if ($('#sNew')) $('#sNew').onclick = () => shootEdit(null);
   $$('[data-me]').forEach(b => b.onclick = () => postEdit(d.posts.find(p => p.id === b.dataset.me)));
   $$('[data-se]').forEach(b => b.onclick = () => shootEdit(d.shoots.find(s => s.id === b.dataset.se)));
+  $$('[data-sfu]').forEach(el => el.onchange = () => { const f = el.files[0]; if (f) shootUpload(el.dataset.sfu, f).then(() => V.marketing('shoots', d.ym)).catch(fail); });
+  $$('[data-sfo]').forEach(a => a.onclick = e => { e.preventDefault(); const [id, fileId] = a.dataset.sfo.split('|'); toast('جاري فتح الملف…'); call('shoot_file_get', {id, fileId}).then(saveFile).catch(fail); });
+  $$('[data-sfd]').forEach(b => b.onclick = () => { const [id, fileId] = b.dataset.sfd.split('|'); if (confirm('تحذف هذا الملف؟')) call('shoot_file_delete', {id, fileId}).then(() => { toast('انحذف'); V.marketing('shoots', d.ym); }).catch(fail); });
   $$('[data-ms]').forEach(sel => sel.onchange = () => { const p = Object.assign({}, d.posts.find(x => x.id === sel.dataset.ms), {status: sel.value}); call('mkt_save', p).then(() => toast('اتحدثت الحالة')).catch(e => { fail(e); V.marketing('plan', d.ym); }); });
 };
 
