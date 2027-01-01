@@ -1489,7 +1489,9 @@ V.acc = async (ym) => {
 V.tardy = async (ym) => {
   const d = await call('late_report', {ym: ym || V.tardy._ym}); V.tardy._ym = d.ym;
   const late = d.staff.filter(x => x.lateMin > 0);
+  if (!d.visible) { page('<div class="top"><div><h1>الحضور والانصراف: ' + mlab(d.ym) + '</h1></div><div class="row">' + monthSel('tdYm', d.months, d.ym) + '</div></div><div class="alert a">ما ترحّل حضور هذا الشهر بعد. يوصلك لما ترحّله أبرار أو مشاعل.</div>'); $('#tdYm').addEventListener('change', e => V.tardy(e.target.value)); return; }
   page('<div class="top"><div><h1>الحضور والانصراف: ' + mlab(d.ym) + '</h1><p class="lede">اللي سجلته أبرار ومشاعل. كل يوم له ' + d.grace + ' دقائق سماح، وكل دقيقة زيادة تنقص ' + d.perMin + ' من نسبة الالتزام. للعرض بس.</p></div><div class="row">' + monthSel('tdYm', d.months, d.ym) + '</div></div>'
+    + '<div class="alert ' + (d.sent ? 'ok' : 'a') + '">' + (d.sent ? 'ترحّل للمحاسب: ' + esc(d.sent.by) + ' في ' + d.sent.at : 'ما ترحّل للمحاسب بعد. الترحيل من «تقييم الموظفات» ثم «الحضور والتأخير».') + '</div>'
     + '<div class="kpis"><div class="kpi lead"><small>تأخرن هذا الشهر</small><b>' + late.length + ' من ' + d.staff.length + '</b></div><div class="kpi"><small>مجموع الدقائق</small><b>' + d.staff.reduce((a, x) => a + x.lateMin, 0) + '</b></div><div class="kpi"><small>المحسوب بعد السماح</small><b>' + d.staff.reduce((a, x) => a + x.counted, 0) + '</b></div></div>'
     + '<div class="scroll panel"><table><thead><tr><th>الموظفة</th><th class="n">أيام التأخير</th><th class="n">مجموع الدقائق</th><th class="n">المحسوب</th><th class="n">الالتزام</th><th>التفاصيل</th></tr></thead><tbody>'
     + d.staff.map(x => '<tr><td><b>' + esc(x.name) + '</b><br><span class="note">' + esc(x.job || '') + '</span></td><td class="n">' + x.lateDays + '</td><td class="n">' + x.lateMin + '</td><td class="n">' + x.counted + '</td><td class="n">' + scoreTag(x.v) + '</td><td>' + (x.days.length ? '<details><summary>الأيام</summary>' + x.days.map(r => '<div class="note">' + r.d + ' · ' + r.m + ' دقيقة' + (r.i ? ' · دخول ' + esc(r.i) : '') + (r.o ? ' · خروج ' + esc(r.o) : '') + (r.n ? ' · ' + esc(r.n) : '') + '</div>').join('') + '</details>' : '—') + '</td></tr>').join('') + '</tbody></table></div>');
@@ -2277,12 +2279,14 @@ async function evLate(ym) {
   const d = await call('late_list', {ym: ym || V.evals._lym}); V.evals._lym = d.ym;
   const late = d.staff.filter(x => x.lateMin > 0);
   page(evHead('l') + '<div class="top"><div><h1>الحضور والتأخير: ' + mlab(d.ym) + '</h1><p class="lede">سجّلي من جيماوي يوم التأخير ومدته بالدقائق، في أي وقت بعده. كل يوم له <b>' + d.grace + '</b> دقائق سماح، وكل دقيقة زيادة تنقص <b>' + d.perMin + '</b> من نسبة الالتزام (تبدأ 100 كل شهر).</p></div><div class="row">' + monthSel('ltYm', d.months, d.ym) + '</div></div>'
+    + '<div class="alert ' + (d.sent ? 'ok' : 'a') + '"><b>' + (d.sent ? 'ترحّل للمحاسب: ' + esc(d.sent.by) + ' في ' + d.sent.at : 'ما ترحّل للمحاسب') + '</b> <button class="btn sm' + (d.sent ? ' ghost' : '') + '" id="ltSend">' + (d.sent ? 'ترحيل من جديد' : 'ترحيل للمحاسب') + '</button><div class="note">المحاسب ما يشوف الشهر إلا بعد الترحيل، وأي تعديل بعده يحتاج ترحيل من جديد.</div></div>'
     + '<div class="kpis"><div class="kpi lead"><small>تأخرن هذا الشهر</small><b>' + late.length + ' من ' + d.staff.length + '</b></div><div class="kpi"><small>مجموع الدقائق</small><b>' + d.staff.reduce((a, x) => a + x.lateMin, 0) + '</b></div></div>'
     + '<div class="scroll panel"><table><thead><tr><th>الموظفة</th><th class="n">أيام التأخير</th><th class="n">مجموع الدقائق</th><th class="n">المحسوب</th><th class="n">نسبة الالتزام</th><th></th></tr></thead><tbody>'
     + d.staff.map(x => '<tr><td><b>' + esc(x.name) + '</b><br><span class="note">' + esc(x.job || '') + (x.dept ? ' · ' + esc(x.dept) : '') + (x.rated ? '' : ' · بدون بطاقة تقييم') + '</span></td><td class="n">' + x.lateDays + '</td><td class="n">' + x.lateMin + '</td><td class="n">' + x.counted + '</td><td class="n">' + scoreTag(x.v) + '</td><td>' + (x.self ? '' : '<button class="btn sm ghost" data-lt="' + esc(x.empId) + '">تسجيل</button>') + '</td></tr>').join('')
     + '</tbody></table></div>');
   evTabs();
   $('#ltYm').addEventListener('change', e => evLate(e.target.value));
+  $('#ltSend').addEventListener('click', () => { if (confirm('ترحيل حضور ' + mlab(d.ym) + ' للمحاسب؟')) call('late_send', {ym: d.ym}).then(() => { toast('ترحّل للمحاسب'); evLate(d.ym); }).catch(fail); });
   $$('[data-lt]').forEach(b => b.addEventListener('click', () => lateForm(d, b.dataset.lt)));
 }
 function lateForm(d, empId) {
