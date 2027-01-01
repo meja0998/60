@@ -1396,6 +1396,29 @@ function readPayFile(sheets) {
   }
   return [];
 }
+function accFillRow() {
+  return '<div class="row" data-afr style="gap:8px;margin-bottom:6px;align-items:flex-end"><label style="flex:2;min-width:11em">البيان<input data-afd></label><label>المورد (اختياري)<input data-afs></label><label>المبلغ<input data-afa type="number" min="0" step="0.01" style="width:8em"></label><label>النوع<select data-afc><option value="club">مصروف النادي</option><option value="rent">الإيجار</option><option value="villa">الفيلا والعقارات</option><option value="loan">قسط القرض</option></select></label></div>';
+}
+function accFillHtml(d) {
+  const miss = []; if (!d.lines.length && !d.cc.exp_club) miss.push('المصروفات'); if (!d.cc.exp_rent) miss.push('الإيجار (إن وجد)'); if (!d.salaries) miss.push('الرواتب'); if (!d.fees) miss.push('الرسوم والعمولات');
+  return '<div class="panel" id="acFill"><h2 style="margin-top:0">إدخال الناقص لشهر ' + mlab(d.ym) + '</h2>'
+    + (d.closed ? '<div class="alert a">الشهر مقفل. التعديل للمالك بس.</div>' : '')
+    + '<p class="note">' + (miss.length ? 'الناقص: <b>' + miss.join('، ') + '</b>. ' : '') + 'اكتب اللي عندك واترك الباقي فاضي. البنود تنضاف على الموجود، والتقرير يتحدث على طول.</p>'
+    + '<div id="afRows">' + accFillRow() + accFillRow() + accFillRow() + '</div><button class="btn ghost sm" id="afMore">+ سطر مصروف</button>'
+    + '<div class="row" style="gap:10px;margin-top:10px"><label>رسوم وعمولات الشهر (تمارا وتابي وغيرها)<input id="afF" type="number" min="0" step="0.01" placeholder="' + (d.fees ? 'المسجل ' + d.fees : '') + '"></label>'
+    + (d.detailedPay ? '<p class="note">الرواتب من المسير المفصل. عدّلها من «مسير الرواتب».</p>' : '<label>إجمالي صافي الرواتب (إذا ما عندك المسير مفصل)<input id="afP" type="number" min="0" step="0.01" placeholder="' + (d.salaries ? 'المسجل ' + d.salaries : '') + '"></label>') + '</div>'
+    + '<div class="row" style="margin-top:10px"><button class="btn" id="afGo">حفظ المدخلات</button></div>'
+    + (d.lines.length ? '<details style="margin-top:10px"><summary>بنود المصروفات المسجلة (' + d.lines.length + ')</summary><div class="scroll"><table><thead><tr><th>البيان</th><th>المورد</th><th class="n">المبلغ</th><th>النوع</th><th></th></tr></thead><tbody>'
+      + d.lines.map(x => '<tr><td>' + esc(x.d) + '</td><td class="note">' + esc(x.s) + '</td><td class="n">' + fmt(x.a, 2) + '</td><td>' + esc(x.c) + '</td><td><button class="btn ghost sm" data-afx="' + x.i + '">حذف</button></td></tr>').join('') + '</tbody></table></div></details>' : '') + '</div>';
+}
+function accFillBind(d) {
+  if (!$('#acFill')) return;
+  $('#afMore').addEventListener('click', () => $('#afRows').insertAdjacentHTML('beforeend', accFillRow()));
+  const send = (p, msg) => call('acc_fill', Object.assign({ym: d.ym}, p)).then(() => { toast(msg); V.acc(d.ym); }).catch(fail);
+  $('#afGo').addEventListener('click', () => send({rows: $$('[data-afr]').map(r => ({d: r.querySelector('[data-afd]').value, s: r.querySelector('[data-afs]').value, a: r.querySelector('[data-afa]').value, c: r.querySelector('[data-afc]').value})),
+    fees: $('#afF').value, payroll: $('#afP') ? $('#afP').value : ''}, 'انحفظت المدخلات'));
+  $$('[data-afx]').forEach(b => b.addEventListener('click', () => { const x = d.lines.find(l => l.i === +b.dataset.afx); if (confirm('تحذف «' + x.d + '»؟')) send({del: {i: x.i, d: x.d, a: x.a}}, 'انحذف'); }));
+}
 V.acc = async (ym) => {
   const d = await call('acc_report', {ym: ym || V.acc._ym}); V.acc._ym = d.ym;
   const line = (lab, v, strong) => '<tr><td>' + (strong ? '<b>' + lab + '</b>' : lab) + '</td><td class="n">' + (strong ? '<b>' + fmt(v, 2) + '</b>' : fmt(v, 2)) + '</td></tr>';
@@ -1406,6 +1429,7 @@ V.acc = async (ym) => {
     + '<div class="kpi' + (d.profit < 0 ? ' bad' : '') + '"><small>صافي ربح النادي</small><b class="' + (d.profit < 0 ? 'neg' : '') + '">' + fmt(d.profit, 2) + '</b><em>بعد خصم الضريبة</em></div></div>'
     + (d.checks.length ? '<div class="alert a"><b>قبل ما تعتمد التقرير:</b><br>' + d.checks.map(esc).join('<br>') + '</div>' : '<div class="alert ok">كل أجزاء الشهر مكتملة.</div>')
     + '<div class="row" style="margin:10px 0;gap:8px">' + go1('expenses', 'إدخال المصروفات') + go1('payroll', 'مسير الرواتب') + go1('dues', 'مستحقات التدريب الشخصي') + go1('bank', 'رفع كشف البنك ومطابقته') + '</div>'
+    + (ME.perms.includes('finance') && d.ym <= thisYm() ? accFillHtml(d) : '')
     + '<div class="split"><div class="panel"><h2 style="margin-top:0">الإيرادات</h2><table><tbody>' + line('نقدي', d.by.cash) + line('شبكة', d.by.network) + line('تحويل', d.by.transfer) + line('تابي', d.by.tabby) + line('تمارا', d.by.tamara) + line('الإجمالي', d.revenue, 1) + line('ضريبة القيمة المضافة', d.vat) + line('الإيراد بدون ضريبة', d.netRev, 1) + '</tbody></table></div>'
     + '<div class="panel"><h2 style="margin-top:0">المصروفات</h2><table><tbody>' + line('مصروفات النادي', d.cc.exp_club) + line('الإيجار', d.cc.exp_rent) + line('صافي الرواتب', d.salaries) + line('مستحقات التدريب الشخصي', d.dues) + line('مكافآت', d.bonus) + line('رسوم وعمولات', d.fees) + line('الإجمالي', d.costs, 1)
     + line('خارج أرباح النادي: الفيلا والقرض', d.outside) + '</tbody></table><p class="note">البنك: ' + (d.bank.lines ? 'إيداعات ' + fmt(d.bank.in, 2) + '، مسحوبات ' + fmt(d.bank.out, 2) : 'ما انرفع كشف') + '</p></div></div>'
@@ -1415,6 +1439,7 @@ V.acc = async (ym) => {
     + '<div class="row" style="gap:8px"><label>نوع الملف<select id="acK">' + Object.keys(d.kinds).map(k => '<option value="' + k + '">' + d.kinds[k] + '</option>').join('') + '</select></label><input type="file" id="acF" accept="' + ACC_ACCEPT + '"></div>'
     + (d.files.length ? '<div class="scroll"><table><thead><tr><th>الملف</th><th>النوع</th><th>رفعه</th><th></th></tr></thead><tbody>' + d.files.map(f => '<tr><td><a href="#" data-aco="' + f.id + '">' + esc(f.name) + '</a></td><td>' + esc(f.kind) + '</td><td>' + esc(f.by) + ' · ' + f.at + '</td><td>' + (d.owner || f.userId === d.me ? '<button class="btn ghost sm" data-acd="' + f.id + '">حذف</button>' : '') + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="note">ما انرفع ملف لهذا الشهر.</p>') + '</div>');
   $('#acYm').addEventListener('change', e => V.acc(e.target.value));
+  accFillBind(d);
   $('#acX').addEventListener('click', e => { const b = e.currentTarget; xlsDown(b, 'acc_export', {ym: d.ym}).then(() => { b.disabled = false; }); });
   $$('[data-acg]').forEach(b => b.addEventListener('click', () => { const v = b.dataset.acg; if (v === 'expenses') { V.expenses._ym = d.ym; V.finance._t = 'expenses'; V.expenses(d.ym).catch(fail); } else { V[v]._ym = d.ym; go(v); } }));
   $('#acF').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; if (f.size > 15 * 1024 * 1024) return toast('الملف أكبر من 15 ميجا', true);
@@ -1972,13 +1997,14 @@ V.finsum = async (year) => {
     + '<div class="kpi"><small>المصاريف التشغيلية</small><b>' + fmt(sum(R, 'cost')) + '</b></div><div class="kpi' + (opSum < 0 ? ' bad' : '') + '"><small>الربح التشغيلي</small><b class="' + (opSum < 0 ? 'neg' : '') + '">' + fmt(opSum) + '</b><em>' + ops.length + ' شهر مكتمل</em></div>'
     + '<div class="kpi"><small>طلبات صرف مفتوحة</small><b>' + d.spend.open + '</b><em>' + fmt(d.spend.openAmount) + ' ريال' + (d.spend.toPay ? ' · ' + d.spend.toPay + ' تنتظر الدفع' : '') + '</em></div></div>';
   h += '<div class="scroll"><table><thead><tr><th>الشهر</th><th class="n">الهدف</th><th class="n">المبيعات</th><th class="n">الصافي</th><th class="n">النادي</th><th class="n">الإيجار</th><th class="n">الرواتب</th><th class="n">الرسوم</th><th class="n">المصاريف</th><th class="n">الموازنة</th><th class="n">الفرق</th><th class="n">الربح التشغيلي</th><th class="n">هدايا</th></tr></thead><tbody>'
-    + R.map(r => '<tr' + (r.current ? ' style="background:var(--gsoft)"' : '') + '><td style="white-space:nowrap">' + mlab(r.ym) + '</td><td class="n">' + fmt(r.target) + '</td><td class="n">' + fmt(r.sales) + (r.sales != null && r.target ? '<br><span class="note ' + (r.sales < r.target ? 'neg' : '') + '">' + Math.round(r.sales / r.target * 100) + '%</span>' : '') + '</td><td class="n">' + fmt(r.net) + '</td>'
+    + R.map(r => '<tr' + (r.current ? ' style="background:var(--gsoft)"' : '') + '><td style="white-space:nowrap">' + mlab(r.ym) + (r.ym <= thisYm() && (!r.payroll || !r.club) ? ' <button class="btn ghost sm" data-fill="' + r.ym + '">إكمال</button>' : '') + '</td><td class="n">' + fmt(r.target) + '</td><td class="n">' + fmt(r.sales) + (r.sales != null && r.target ? '<br><span class="note ' + (r.sales < r.target ? 'neg' : '') + '">' + Math.round(r.sales / r.target * 100) + '%</span>' : '') + '</td><td class="n">' + fmt(r.net) + '</td>'
       + ['club', 'rent', 'payroll', 'fees', 'cost'].map(k => '<td class="n">' + (r[k] ? fmt(r[k]) : '—') + '</td>').join('') + '<td class="n">' + fmt(r.budgetCost) + '</td><td class="n ' + (r.variance < 0 ? 'neg' : '') + '">' + (r.variance == null ? '—' : fmt(r.variance)) + '</td><td class="n ' + (r.op < 0 ? 'neg' : '') + '"><b>' + fmt(r.op) + '</b></td><td class="n">' + (r.giftUsed ? fmt(r.giftUsed) : '') + '</td></tr>').join('')
     + '<tr><th>المجموع</th><th class="n">' + fmt(sum(R, 'target')) + '</th><th class="n">' + fmt(sum(done, 'sales')) + '</th><th class="n">' + fmt(sum(done, 'net')) + '</th>' + ['club', 'rent', 'payroll', 'fees', 'cost'].map(k => '<th class="n">' + fmt(sum(R, k)) + '</th>').join('') + '<th class="n">' + fmt(sum(R, 'budgetCost')) + '</th><th></th><th class="n">' + fmt(opSum) + '</th><th class="n">' + fmt(sum(R, 'giftUsed')) + '</th></tr></tbody></table></div>'
     + '<p class="note">الصافي = المبيعات ÷ ' + (1 + d.budget.vat) + '. المصاريف = النادي + الإيجار + الرواتب + الرسوم (الفيلا والقرض منفصلة). الموازنة = الثابت الشهري + ' + Math.round(d.budget.variable * 1000) / 10 + '% من المبيعات. الفرق الموجب يعني صرفنا أقل من الموازنة. المصروف ينحسب في الشهر اللي اندفع فيه، فلو الإيجار السنوي اندفع مرة وحدة يطلع الشهر خسارة كبيرة.</p>';
   if (d.events.length) h += '<h2>تكلفة الفعاليات ' + d.year + '</h2><div class="scroll"><table><thead><tr><th>الفعالية</th><th>التاريخ</th><th class="n">الميزانية</th><th class="n">الهدايا المسلّمة</th></tr></thead><tbody>' + d.events.map(e => '<tr><td>' + esc(e.title) + '</td><td>' + dshort(e.date) + '</td><td class="n">' + fmt(e.budget) + '</td><td class="n">' + fmt(e.gifts) + '</td></tr>').join('') + '</tbody></table></div>';
   page(h);
   $('#fy').onchange = () => V.finsum(+$('#fy').value);
+  $$('[data-fill]').forEach(b => b.onclick = () => { V.finance._t = 'acc'; V.acc(b.dataset.fill).then(() => { const x = $('#acFill'); if (x && x.scrollIntoView) x.scrollIntoView({block: 'start'}); }).catch(fail); });
   $('#fB').onclick = () => { const b = d.budget;
     modal('<h2 style="margin-top:0">الموازنة الشهرية</h2><p class="note">' + esc(b.note || '') + '</p><h3>البنود الثابتة (شهريًا)</h3><table><tbody id="bL">' + b.lines.map(l => '<tr><td><input data-bn value="' + esc(l[0]) + '"></td><td><input type="number" data-bv value="' + l[1] + '"></td></tr>').join('') + '</tbody></table><button class="btn ghost sm" id="bAdd" style="margin-top:6px">إضافة بند</button>'
       + '<p class="note">مجموع البنود: <b id="bSum"></b> ريال</p><h3>الثابت لكل شهر</h3><div class="split">' + AR_MON.map((m, i) => fld(m + '<input type="number" data-bm="' + i + '" value="' + (b.fixedByMonth[i] || 0) + '">')).join('') + '</div>'
