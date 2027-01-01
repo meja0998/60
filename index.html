@@ -472,7 +472,7 @@ const METHODS = {cash: 'نقدي', network: 'شبكة', transfer: 'تحويل', 
 /* ================= الاتصال بالخادم ================= */
 let TOKEN = LS.get('tok'), ME = null, META = null;
 const READS = new Set(['today', 'dashboard', 'shifts_list', 'recon_days', 'attendance', 'pt', 'class_list', 'class_stats', 'expenses', 'payroll', 'dues', 'employees', 'employee_get', 'my_profile',
-  'sched_get', 'surveys_list', 'survey_results', 'spend_list', 'evals_list', 'eval_history', 'eval_mine', 'permits_list', 'permits_mine', 'late_list', 'evalq_list', 'featured_get', 'goals_get', 'ops_list', 'payroll_gosi', 'meetings_list', 'notices_list', 'hr_home',
+  'sched_get', 'surveys_list', 'survey_results', 'spend_list', 'evals_list', 'eval_history', 'eval_mine', 'permits_list', 'permits_mine', 'late_list', 'late_report', 'evalq_list', 'featured_get', 'goals_get', 'ops_list', 'payroll_gosi', 'meetings_list', 'notices_list', 'hr_home',
   'prices_get', 'acc_report', 'mkt_get', 'gifts_get', 'org_get', 'finance_get', 'leave_my', 'leaves_all', 'members', 'users_list', 'log_list', 'settings_get', 'backups_list']);
 const MEM = {}, clone = d => d == null ? d : JSON.parse(JSON.stringify(d));
 let LASTV = null, RKEYS = new Set();
@@ -560,17 +560,18 @@ function logout(silent) {
 const VIEWS = [
   ['today', 'اليوم', null],
   ['goals', 'الأهداف والمؤشرات', ['goals']], ['shift', 'إقفال الوردية', ['shift_submit']], ['review', 'مطابقة الورديات', ['shift_review']],
-  ['bank', 'مطابقة البنك', ['bank']], ['pt', 'التدريب الشخصي', ['pt_all', 'pt_own']],
+  ['bank', 'مطابقة البنك', ['bank']], ['tardy', 'الحضور والانصراف', ['attendance']], ['pt', 'التدريب الشخصي', ['pt_all', 'pt_own']],
   ['classes', 'الكلاسات', ['classes_run', 'classes_all']], ['schedule', 'جدول الكلاسات', ['schedule', 'classes_all', 'classes_run']], ['class_stats', 'تحليل الكلاسات', ['classes_stats']],
   ['dues', 'مستحقات المدربات', ['dues']], ['payroll', 'مسيرات الرواتب', ['payroll']], ['employees', 'ملفات الموظف', ['employees']], ['evals', 'تقييم الموظفات', ['evals', 'evals_approve', 'evals_dept', 'late_entry']],
   ['profile', 'ملفي', ['profile']], ['hr', 'الموارد البشرية', null], ['meetings', 'الاجتماعات والمحاضر', null], ['notices', 'التعاميم والإشعارات', null], ['leaves', 'الإجازات', ['leaves_own', 'leaves_manage']], ['ops', 'البلاغات والصيانة', ['ops_report', 'ops_manage']], ['surveys', 'الاستبيانات والرضا', ['surveys']], ['spend', 'طلبات الصرف', ['spend_request', 'spend_approve', 'expenses']], ['finance', 'المالية والحسابات', ['finance', 'dashboard', 'expenses']], ['prices', 'الأسعار والعروض', ['prices', 'prices_edit']], ['events', 'الفعاليات والمناسبات', ['events']], ['marketing', 'التسويق والتصوير', ['marketing']], ['gifts', 'هدايا المشتركات', ['gifts']], ['org', 'الهيكل التنظيمي', ['org']],
   ['month', 'ملف الشهر', ['month']], ['users', 'المستخدمون', ['users']], ['backup', 'النسخ الاحتياطي والاسترداد', 'owner'], ['log', 'سجل النشاط', ['log']], ['settings', 'الإعدادات والمزامنة', ['settings']]
 ];
-const allowed = () => VIEWS.filter(v => !v[2] || (v[2] === 'owner' ? ME.role === 'owner' : v[2].some(p => ME.perms.includes(p))));
-const ICON = {month: 'calendar-stats', finance: 'chart-pie', prices: 'tag', events: 'calendar-event', marketing: 'camera', gifts: 'gift', org: 'hierarchy-2', hr: 'briefcase', meetings: 'users-group', notices: 'speakerphone', today: 'sun', dashboard: 'chart-bar', goals: 'target-arrow', shift: 'cash', review: 'checks', bank: 'building-bank', attendance: 'clock-hour-4', pt: 'barbell', classes: 'qrcode', class_stats: 'chart-dots', dues: 'coins', payroll: 'report-money', employees: 'id-badge-2', profile: 'user-circle', leaves: 'calendar-off', ops: 'tool', expenses: 'receipt', spend: 'file-invoice', schedule: 'calendar-week', evals: 'award', surveys: 'mood-smile', members: 'users-group', users: 'user-cog', backup: 'database-export', log: 'history', settings: 'settings'};
-const GROUPS = [['', ['today']], ['الإدارة والأهداف', ['goals', 'month']], ['التسويق والفعاليات', ['prices', 'events', 'marketing', 'gifts']], ['التشغيل اليومي', ['shift', 'review', 'ops', 'surveys']], ['التدريب والكلاسات', ['classes', 'schedule', 'class_stats', 'pt']], ['الموظفات', ['hr', 'profile', 'notices', 'meetings', 'leaves', 'employees', 'evals', 'org']], ['المالية', ['finance', 'spend', 'bank', 'payroll', 'dues']], ['النظام', ['users', 'backup', 'log', 'settings']]];
+const ACC_HIDE = ['hr', 'profile', 'meetings', 'notices', 'org'];
+const allowed = () => VIEWS.filter(v => !(ME.role === 'accountant' && ACC_HIDE.includes(v[0]))).filter(v => !v[2] || (v[2] === 'owner' ? ME.role === 'owner' : v[2].some(p => ME.perms.includes(p))));
+const ICON = {month: 'calendar-stats', finance: 'chart-pie', prices: 'tag', events: 'calendar-event', marketing: 'camera', gifts: 'gift', org: 'hierarchy-2', hr: 'briefcase', meetings: 'users-group', notices: 'speakerphone', today: 'sun', dashboard: 'chart-bar', goals: 'target-arrow', shift: 'cash', review: 'checks', bank: 'building-bank', attendance: 'clock-hour-4', pt: 'barbell', classes: 'qrcode', class_stats: 'chart-dots', dues: 'coins', payroll: 'report-money', employees: 'id-badge-2', profile: 'user-circle', leaves: 'calendar-off', ops: 'tool', tardy: 'clock-hour-4', expenses: 'receipt', spend: 'file-invoice', schedule: 'calendar-week', evals: 'award', surveys: 'mood-smile', members: 'users-group', users: 'user-cog', backup: 'database-export', log: 'history', settings: 'settings'};
+const GROUPS = [['', ['today']], ['الإدارة والأهداف', ['goals', 'month']], ['التسويق والفعاليات', ['prices', 'events', 'marketing', 'gifts']], ['التشغيل اليومي', ['shift', 'review', 'ops', 'surveys']], ['التدريب والكلاسات', ['classes', 'schedule', 'class_stats', 'pt']], ['الموظفات', ['hr', 'profile', 'notices', 'meetings', 'leaves', 'employees', 'evals', 'org']], ['المالية', ['finance', 'spend', 'bank', 'payroll', 'dues', 'tardy']], ['النظام', ['users', 'backup', 'log', 'settings']]];
 const BPRI = ['classes', 'shift', 'goals', 'review', 'hr', 'ops', 'leaves', 'pt', 'profile', 'finance'];
-const BADGE = {}, SHORT = {finance: 'المالية', prices: 'الأسعار', events: 'الفعاليات', marketing: 'التسويق', gifts: 'الهدايا', org: 'الهيكل', hr: 'الموارد', meetings: 'الاجتماعات', notices: 'التعاميم', today: 'اليوم', shift: 'الوردية', classes: 'الكلاسات', goals: 'الأهداف', review: 'المطابقة', ops: 'البلاغات', leaves: 'الإجازات', pt: 'التدريب', profile: 'ملفي', dashboard: 'اللوحة', spend: 'الصرف', schedule: 'الجدول', surveys: 'الرضا', evals: 'التقييم'};
+const BADGE = {}, SHORT = {finance: 'المالية', prices: 'الأسعار', events: 'الفعاليات', marketing: 'التسويق', gifts: 'الهدايا', org: 'الهيكل', hr: 'الموارد', meetings: 'الاجتماعات', notices: 'التعاميم', today: 'اليوم', shift: 'الوردية', classes: 'الكلاسات', goals: 'الأهداف', review: 'المطابقة', ops: 'البلاغات', tardy: 'الحضور', leaves: 'الإجازات', pt: 'التدريب', profile: 'ملفي', dashboard: 'اللوحة', spend: 'الصرف', schedule: 'الجدول', surveys: 'الرضا', evals: 'التقييم'};
 const navItem = v => `<a data-v="${v[0]}"><i class="ti ti-${ICON[v[0]] || 'point'}" aria-hidden="true"></i><span>${v[1]}</span>${BADGE[v[0]] ? `<span class="bdg">${BADGE[v[0]]}</span>` : ''}</a>`;
 function renderNav() {
   const list = allowed(), byId = Object.fromEntries(list.map(v => [v[0], v])), seen = new Set();
@@ -1347,6 +1348,22 @@ function monthCloseForm(d) {
 }
 
 /* ================= مستحقات المدربات ================= */
+function duesFlow(d) {
+  const x = d.dues, st = x.status || 'draft', has = (x.trainers || []).concat(x.bonuses || []).length, boss = ME.role === 'owner' || ME.role === 'accountant';
+  const NAME = {draft: 'مسودة، ما أُرسلت للمحاسب', submitted: 'أرسلها ' + (x.sentBy || '') + ' وبانتظار اعتماد المحاسب', approved: 'اعتمدها ' + (x.approvedBy || '') + ' في ' + (x.approvedAt || '') + (x.seenAt ? '، واطلع عليها المالك' : '، ووصلت للمالك'), returned: 'مرجعة: ' + (x.note || '')};
+  const b = (step, label, ghost) => '<button class="btn sm ' + (ghost ? 'ghost' : '') + '" data-dfl="' + step + '">' + label + '</button>';
+  let acts = '';
+  if (has && (st === 'draft' || st === 'returned')) acts += b('submit', 'إرسال للمحاسب');
+  if (boss && st === 'submitted') acts += b('approve', 'اعتماد وإرسال للمالك');
+  if (boss && (st === 'submitted' || st === 'approved')) acts += b('return', 'إرجاع بملاحظة', 1);
+  if (ME.role === 'owner' && st === 'approved' && !x.seenAt) acts += b('seen', 'اطلعت');
+  const box = document.createElement('div'); box.className = 'alert ' + (st === 'approved' ? 'ok' : 'a'); box.id = 'dFlow';
+  box.innerHTML = '<b>' + esc(NAME[st]) + '</b><div class="row" style="gap:8px;margin-top:6px">' + acts + '</div><div class="note">احفظ أي تعديل قبل الإرسال أو الاعتماد.</div>';
+  $('#main').insertBefore(box, $('#dBody'));
+  $$('[data-dfl]').forEach(el => el.addEventListener('click', () => { const step = el.dataset.dfl; let note = '';
+    if (step === 'return') { note = prompt('سبب الإرجاع:', ''); if (note === null) return; }
+    call('dues_flow', {ym: d.ym, step, note}).then(() => { toast('تم'); V.dues(d.ym); }).catch(fail); }));
+}
 V.dues = async (ym) => {
   const d = await call('dues', {ym: ym || V.dues._ym}); V.dues._ym = d.ym;
   const D = {trainers: (d.dues.trainers || []).map(x => Object.assign({}, x)), bonuses: (d.dues.bonuses || []).map(x => Object.assign({}, x))};
@@ -1379,6 +1396,7 @@ V.dues = async (ym) => {
   <datalist id="dlCls">${d.classes.map(c => `<option value="${esc(c.name)}">`).join('')}</datalist><datalist id="dlNames">${d.gymTrainers.map(t => t.name).concat(d.added).map(n => `<option value="${esc(n)}">`).join('')}</datalist>
   <div id="dBody"></div>`);
   render();
+  duesFlow(d);
   $('#dYm').addEventListener('change', e => V.dues(e.target.value));
   $('#dAddT').addEventListener('click', () => modal('<h2 style="margin-top:0">إضافة مدربة</h2><label>اسم المدربة<input id="atN" maxlength="60"></label><p class="note">ينضاف لها سطر في مستحقات هذا الشهر. اكتب الباقة والمبلغ واضغط «حفظ».</p><div class="row" style="margin-top:10px"><button class="btn" id="atGo">إضافة</button><button class="btn ghost" data-x>إلغاء</button></div>', () => {
     $('#atGo').onclick = () => { const name = $('#atN').value.trim(); call('dues_trainer_add', {name}).then(list => { d.added = list; closeModal(); D.trainers.push({name, type: '', member: '', price: 0, pct: '', amount: 0}); $('#dlNames').insertAdjacentHTML('beforeend', '<option value="' + esc(name) + '">'); render(); toast('انضافت. عبّي سطرها واضغط حفظ'); }).catch(fail); };
@@ -1465,6 +1483,17 @@ V.acc = async (ym) => {
         + r.list.slice().sort((a, b) => (a.diff === 0 ? 1 : 0) - (b.diff === 0 ? 1 : 0)).map(x => '<tr><td>' + esc(x.name) + '</td><td class="n">' + (x.file == null ? '<span class="tag w">مو في الملف</span>' : fmt(x.file, 2)) + '</td><td class="n">' + (x.sys == null ? '<span class="tag w">مو في البوابة</span>' : fmt(x.sys, 2)) + '</td><td class="n ' + (x.diff ? 'neg' : '') + '">' + (x.diff == null ? '—' : fmt(x.diff, 2)) + '</td></tr>').join('') + '</tbody></table></div>';
     } catch (err) { box.innerHTML = '<div class="alert">' + esc(err.message) + '</div>'; }
   });
+};
+
+/* ================= الحضور والانصراف (عرض) ================= */
+V.tardy = async (ym) => {
+  const d = await call('late_report', {ym: ym || V.tardy._ym}); V.tardy._ym = d.ym;
+  const late = d.staff.filter(x => x.lateMin > 0);
+  page('<div class="top"><div><h1>الحضور والانصراف: ' + mlab(d.ym) + '</h1><p class="lede">اللي سجلته أبرار ومشاعل. كل يوم له ' + d.grace + ' دقائق سماح، وكل دقيقة زيادة تنقص ' + d.perMin + ' من نسبة الالتزام. للعرض بس.</p></div><div class="row">' + monthSel('tdYm', d.months, d.ym) + '</div></div>'
+    + '<div class="kpis"><div class="kpi lead"><small>تأخرن هذا الشهر</small><b>' + late.length + ' من ' + d.staff.length + '</b></div><div class="kpi"><small>مجموع الدقائق</small><b>' + d.staff.reduce((a, x) => a + x.lateMin, 0) + '</b></div><div class="kpi"><small>المحسوب بعد السماح</small><b>' + d.staff.reduce((a, x) => a + x.counted, 0) + '</b></div></div>'
+    + '<div class="scroll panel"><table><thead><tr><th>الموظفة</th><th class="n">أيام التأخير</th><th class="n">مجموع الدقائق</th><th class="n">المحسوب</th><th class="n">الالتزام</th><th>التفاصيل</th></tr></thead><tbody>'
+    + d.staff.map(x => '<tr><td><b>' + esc(x.name) + '</b><br><span class="note">' + esc(x.job || '') + '</span></td><td class="n">' + x.lateDays + '</td><td class="n">' + x.lateMin + '</td><td class="n">' + x.counted + '</td><td class="n">' + scoreTag(x.v) + '</td><td>' + (x.days.length ? '<details><summary>الأيام</summary>' + x.days.map(r => '<div class="note">' + r.d + ' · ' + r.m + ' دقيقة' + (r.i ? ' · دخول ' + esc(r.i) : '') + (r.o ? ' · خروج ' + esc(r.o) : '') + (r.n ? ' · ' + esc(r.n) : '') + '</div>').join('') + '</details>' : '—') + '</td></tr>').join('') + '</tbody></table></div>');
+  $('#tdYm').addEventListener('change', e => V.tardy(e.target.value));
 };
 
 /* ================= مسيرات الرواتب ================= */
@@ -2789,6 +2818,17 @@ function finTabs(cur) {
   const tabs = finAllowed(); if (tabs.length < 2) return;
   $('#main').insertAdjacentHTML('afterbegin', '<div class="evtabs fintabs">' + tabs.map(t => `<button class="btn ${t[0] === cur ? '' : 'ghost'} sm" data-ft="${t[0]}">${t[1]}</button>`).join('') + '</div>');
   $$('#main [data-ft]').forEach(b => b.onclick = () => { V.finance._t = b.dataset.ft; V[b.dataset.ft]().catch(fail); });
+}
+const XL_PAGES = {payroll: 'payroll', dues: 'dues', expenses: 'expenses', bank: 'bank', tardy: 'late', spend: 'spend', finsum: 'year'};
+Object.keys(XL_PAGES).forEach(k => { const f = V[k]; V[k] = async (...a) => { const r = await f(...a); xlBar(k); return r; }; });
+function xlBar(k) {
+  if (!ME.perms.includes('finance') || $('#xlBar') || !$('#main h1')) return;
+  const bar = document.createElement('div'); bar.id = 'xlBar'; bar.className = 'row'; bar.style.margin = '0 0 10px';
+  bar.innerHTML = '<button class="btn ghost sm" id="xlGo">تحميل Excel</button>';
+  const top = $('#main .top'); if (top) top.insertAdjacentElement('afterend', bar); else $('#main').prepend(bar);
+  $('#xlGo').addEventListener('click', e => { const b = e.currentTarget, y = $('#fy') ? $('#fy').value : '';
+    const ym = k === 'finsum' ? y + '-01' : k === 'spend' ? thisYm() : V[k]._ym;
+    xlsDown(b, 'acc_export', {ym, only: XL_PAGES[k]}).then(() => { b.disabled = false; }); });
 }
 ['acc', 'finsum', 'dashboard', 'expenses'].forEach(k => { const f = V[k]; V[k] = async (...a) => { const r = await f(...a); finTabs(k); return r; }; });
 V.finance = async () => { const tabs = finAllowed(); let t = V.finance._t; if (!tabs.some(x => x[0] === t)) t = tabs[0][0]; V.finance._t = t; return V[t](); };
