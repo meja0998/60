@@ -473,7 +473,7 @@ const METHODS = {cash: 'نقدي', network: 'شبكة', transfer: 'تحويل', 
 let TOKEN = LS.get('tok'), ME = null, META = null;
 const READS = new Set(['today', 'dashboard', 'shifts_list', 'recon_days', 'attendance', 'pt', 'class_list', 'class_stats', 'expenses', 'payroll', 'dues', 'employees', 'employee_get', 'my_profile',
   'sched_get', 'surveys_list', 'survey_results', 'spend_list', 'evals_list', 'eval_history', 'eval_mine', 'permits_list', 'permits_mine', 'late_list', 'evalq_list', 'featured_get', 'goals_get', 'ops_list', 'payroll_gosi', 'meetings_list', 'notices_list', 'hr_home',
-  'prices_get', 'mkt_get', 'gifts_get', 'org_get', 'finance_get', 'leave_my', 'leaves_all', 'members', 'users_list', 'log_list', 'settings_get', 'backups_list']);
+  'prices_get', 'acc_report', 'mkt_get', 'gifts_get', 'org_get', 'finance_get', 'leave_my', 'leaves_all', 'members', 'users_list', 'log_list', 'settings_get', 'backups_list']);
 const MEM = {}, clone = d => d == null ? d : JSON.parse(JSON.stringify(d));
 let LASTV = null, RKEYS = new Set();
 const busyUI = () => !!$('#modalRoot').innerHTML || !!(document.activeElement && document.activeElement.closest && document.activeElement.closest('#main') && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName));
@@ -1380,6 +1380,59 @@ V.dues = async (ym) => {
   render();
   $('#dYm').addEventListener('change', e => V.dues(e.target.value));
   $('#dSave').addEventListener('click', () => call('dues_save', {ym: d.ym, dues: D}).then(() => toast('تم حفظ المستحقات')).catch(fail));
+};
+
+/* ================= تقرير المحاسب ================= */
+const ACC_ACCEPT = '.xlsx,.xls,.csv,.pdf,.doc,.docx,.jpg,.jpeg,.png';
+function readPayFile(sheets) {
+  const txt = c => String(c == null ? '' : c).replace(/\s+/g, ' ').trim(), num = c => typeof c === 'number' ? c : parseFloat(txt(c).replace(/,/g, ''));
+  for (const sh of sheets) {
+    let hi = -1, iN = -1, iV = -1;
+    for (let i = 0; i < sh.length && hi < 0; i++) { const h = (sh[i] || []).map(txt), a = h.findIndex(c => c === 'الاسم' || c === 'اسم الموظف' || c === 'اسم الموظفة'), b = h.findIndex(c => c.indexOf('صافي') >= 0); if (a >= 0 && b >= 0) { hi = i; iN = a; iV = b; } }
+    if (hi < 0) continue;
+    const out = [];
+    sh.slice(hi + 1).forEach(r => { const name = txt((r || [])[iN]), net = num((r || [])[iV]); if (name && !isNaN(net) && isNaN(num(name)) && !/إجمال|اجمال|المجموع|^الاسم$/.test(name)) out.push({name, net}); });
+    if (out.length) return out;
+  }
+  return [];
+}
+V.acc = async (ym) => {
+  const d = await call('acc_report', {ym: ym || V.acc._ym}); V.acc._ym = d.ym;
+  const line = (lab, v, strong) => '<tr><td>' + (strong ? '<b>' + lab + '</b>' : lab) + '</td><td class="n">' + (strong ? '<b>' + fmt(v, 2) + '</b>' : fmt(v, 2)) + '</td></tr>';
+  const go1 = (v, label) => ME.perms.includes(v) ? '<button class="btn ghost sm" data-acg="' + v + '">' + label + '</button>' : '';
+  page('<div class="top"><div><h1>تقرير المحاسب: ' + mlab(d.ym) + '</h1><p class="lede">إيرادات الشهر ومصروفاته والصافي، من مبيعات جيماوي والمصروفات ومسير الرواتب ومستحقات المدربات وكشف البنك.</p></div>'
+    + '<div class="row">' + monthSel('acYm', d.months, d.ym) + '<button class="btn" id="acX">تحميل Excel</button></div></div>'
+    + '<div class="kpis"><div class="kpi lead"><small>الإيراد</small><b>' + fmt(d.revenue, 2) + '</b><em>شامل الضريبة</em></div><div class="kpi"><small>مصروفات النادي</small><b>' + fmt(d.costs, 2) + '</b><em>تشمل الرواتب</em></div>'
+    + '<div class="kpi' + (d.profit < 0 ? ' bad' : '') + '"><small>صافي ربح النادي</small><b class="' + (d.profit < 0 ? 'neg' : '') + '">' + fmt(d.profit, 2) + '</b><em>بعد خصم الضريبة</em></div></div>'
+    + (d.checks.length ? '<div class="alert a"><b>قبل ما تعتمد التقرير:</b><br>' + d.checks.map(esc).join('<br>') + '</div>' : '<div class="alert ok">كل أجزاء الشهر مكتملة.</div>')
+    + '<div class="row" style="margin:10px 0;gap:8px">' + go1('expenses', 'إدخال المصروفات') + go1('payroll', 'مسير الرواتب') + go1('dues', 'مستحقات التدريب الشخصي') + go1('bank', 'رفع كشف البنك ومطابقته') + '</div>'
+    + '<div class="split"><div class="panel"><h2 style="margin-top:0">الإيرادات</h2><table><tbody>' + line('نقدي', d.by.cash) + line('شبكة', d.by.network) + line('تحويل', d.by.transfer) + line('تابي', d.by.tabby) + line('تمارا', d.by.tamara) + line('الإجمالي', d.revenue, 1) + line('ضريبة القيمة المضافة', d.vat) + line('الإيراد بدون ضريبة', d.netRev, 1) + '</tbody></table></div>'
+    + '<div class="panel"><h2 style="margin-top:0">المصروفات</h2><table><tbody>' + line('مصروفات النادي', d.cc.exp_club) + line('الإيجار', d.cc.exp_rent) + line('صافي الرواتب', d.salaries) + line('مستحقات التدريب الشخصي', d.dues) + line('مكافآت', d.bonus) + line('رسوم وعمولات', d.fees) + line('الإجمالي', d.costs, 1)
+    + line('خارج أرباح النادي: الفيلا والقرض', d.outside) + '</tbody></table><p class="note">البنك: ' + (d.bank.lines ? 'إيداعات ' + fmt(d.bank.in, 2) + '، مسحوبات ' + fmt(d.bank.out, 2) : 'ما انرفع كشف') + '</p></div></div>'
+    + '<div class="panel"><h2 style="margin-top:0">تشييك ملف الرواتب</h2><p class="note">ارفع ملف المسير (Excel فيه عمود «الاسم» وعمود «الصافي»)، وتقارنه البوابة بالمسير المحفوظ عندها. ما يغيّر أي شيء.</p>'
+    + (ME.perms.includes('payroll') ? '<input type="file" id="acP" accept=".xlsx,.xls,.csv">' : '<p class="note">تحتاج صلاحية مسيرات الرواتب.</p>') + '<div id="acPr"></div></div>'
+    + '<div class="panel"><h2 style="margin-top:0">ملفات الشهر (' + d.files.length + ')</h2><p class="note">ارفع أي ملف يخص الشهر (Excel أو PDF أو Word أو صورة، لين 15 ميجا)، وينحفظ في درايف.</p>'
+    + '<div class="row" style="gap:8px"><label>نوع الملف<select id="acK">' + Object.keys(d.kinds).map(k => '<option value="' + k + '">' + d.kinds[k] + '</option>').join('') + '</select></label><input type="file" id="acF" accept="' + ACC_ACCEPT + '"></div>'
+    + (d.files.length ? '<div class="scroll"><table><thead><tr><th>الملف</th><th>النوع</th><th>رفعه</th><th></th></tr></thead><tbody>' + d.files.map(f => '<tr><td><a href="#" data-aco="' + f.id + '">' + esc(f.name) + '</a></td><td>' + esc(f.kind) + '</td><td>' + esc(f.by) + ' · ' + f.at + '</td><td>' + (d.owner || f.userId === d.me ? '<button class="btn ghost sm" data-acd="' + f.id + '">حذف</button>' : '') + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="note">ما انرفع ملف لهذا الشهر.</p>') + '</div>');
+  $('#acYm').addEventListener('change', e => V.acc(e.target.value));
+  $('#acX').addEventListener('click', e => { const b = e.currentTarget; xlsDown(b, 'acc_export', {ym: d.ym}).then(() => { b.disabled = false; }); });
+  $$('[data-acg]').forEach(b => b.addEventListener('click', () => { const v = b.dataset.acg; if (v === 'expenses') { V.expenses._ym = d.ym; V.finance._t = 'expenses'; V.expenses(d.ym).catch(fail); } else { V[v]._ym = d.ym; go(v); } }));
+  $('#acF').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; if (f.size > 15 * 1024 * 1024) return toast('الملف أكبر من 15 ميجا', true);
+    const rd = new FileReader(); rd.onload = () => { toast('جاري الرفع…'); call('acc_file_add', {ym: d.ym, kind: $('#acK').value, fileName: f.name, mime: f.type || 'application/pdf', base64: String(rd.result).split(',')[1]}).then(() => { toast('انرفع الملف وانحفظ'); V.acc(d.ym); }).catch(fail); }; rd.readAsDataURL(f); });
+  $$('[data-aco]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toast('جاري فتح الملف…'); call('acc_file_get', {id: a.dataset.aco}).then(dlB64).catch(fail); }));
+  $$('[data-acd]').forEach(b => b.addEventListener('click', () => { if (confirm('تحذف هذا الملف؟')) call('acc_file_delete', {id: b.dataset.acd}).then(() => { toast('انحذف'); V.acc(d.ym); }).catch(fail); }));
+  if ($('#acP')) $('#acP').addEventListener('change', async e => {
+    const f = e.target.files[0], box = $('#acPr'); if (!f) return; box.innerHTML = '<div class="loading">جاري قراءة الملف…</div>';
+    try {
+      await lib('XLSX'); const wb = XLSX.read(await f.arrayBuffer(), {type: 'array'});
+      const rows = readPayFile(wb.SheetNames.map(n => XLSX.utils.sheet_to_json(wb.Sheets[n], {header: 1, raw: true, defval: ''})));
+      if (!rows.length) throw new Error('ما لقيت عمود «الاسم» وعمود «الصافي» في الملف');
+      const r = await call('payroll_check', {ym: d.ym, rows});
+      box.innerHTML = '<div class="alert ' + (r.bad ? 'a' : 'ok') + '">' + (r.bad ? r.bad + ' اسم يحتاج مراجعة' : 'الملف مطابق لمسير البوابة') + ' · مجموع الملف ' + fmt(r.fileTotal, 2) + '، مجموع البوابة ' + fmt(r.sysTotal, 2) + '</div>'
+        + '<div class="scroll"><table><thead><tr><th>الاسم</th><th class="n">في الملف</th><th class="n">في البوابة</th><th class="n">الفرق</th></tr></thead><tbody>'
+        + r.list.slice().sort((a, b) => (a.diff === 0 ? 1 : 0) - (b.diff === 0 ? 1 : 0)).map(x => '<tr><td>' + esc(x.name) + '</td><td class="n">' + (x.file == null ? '<span class="tag w">مو في الملف</span>' : fmt(x.file, 2)) + '</td><td class="n">' + (x.sys == null ? '<span class="tag w">مو في البوابة</span>' : fmt(x.sys, 2)) + '</td><td class="n ' + (x.diff ? 'neg' : '') + '">' + (x.diff == null ? '—' : fmt(x.diff, 2)) + '</td></tr>').join('') + '</tbody></table></div>';
+    } catch (err) { box.innerHTML = '<div class="alert">' + esc(err.message) + '</div>'; }
+  });
 };
 
 /* ================= مسيرات الرواتب ================= */
@@ -2696,7 +2749,7 @@ V.settings = async () => {
 };
 
 /* ================= المالية: الملخص والمبيعات الشهرية والمصروفات في صفحة وحدة ================= */
-const FIN_TABS = [['finsum', 'الملخص والموازنة', 'finance'], ['dashboard', 'المبيعات الشهرية', 'dashboard'], ['expenses', 'المصروفات', 'expenses']];
+const FIN_TABS = [['acc', 'تقرير المحاسب', 'finance'], ['finsum', 'الملخص والموازنة', 'finance'], ['dashboard', 'المبيعات الشهرية', 'dashboard'], ['expenses', 'المصروفات', 'expenses']];
 const finAllowed = () => FIN_TABS.filter(t => ME.perms.includes(t[2]));
 function finTabs(cur) {
   const old = $('#main .fintabs'); if (old) old.remove();
@@ -2704,7 +2757,7 @@ function finTabs(cur) {
   $('#main').insertAdjacentHTML('afterbegin', '<div class="evtabs fintabs">' + tabs.map(t => `<button class="btn ${t[0] === cur ? '' : 'ghost'} sm" data-ft="${t[0]}">${t[1]}</button>`).join('') + '</div>');
   $$('#main [data-ft]').forEach(b => b.onclick = () => { V.finance._t = b.dataset.ft; V[b.dataset.ft]().catch(fail); });
 }
-['finsum', 'dashboard', 'expenses'].forEach(k => { const f = V[k]; V[k] = async (...a) => { const r = await f(...a); finTabs(k); return r; }; });
+['acc', 'finsum', 'dashboard', 'expenses'].forEach(k => { const f = V[k]; V[k] = async (...a) => { const r = await f(...a); finTabs(k); return r; }; });
 V.finance = async () => { const tabs = finAllowed(); let t = V.finance._t; if (!tabs.some(x => x[0] === t)) t = tabs[0][0]; V.finance._t = t; return V[t](); };
 
 /* ================= البدء ================= */
