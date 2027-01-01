@@ -1373,12 +1373,16 @@ V.dues = async (ym) => {
     $$('#dBody [data-add]').forEach(b => b.addEventListener('click', () => { D[b.dataset.add].push({name: '', type: '', member: '', price: 0, pct: '', amount: 0}); render(); }));
   };
   page(`<div class="top"><div><h1>مستحقات المدربات · ${mlab(d.ym)}</h1><p class="lede">نفس ورقة «استحقاق أخرى» في مسير المحاسب. مجموع كل اسم يظهر جنب راتبها في المسير ويدخل في إجمالي التحويل.</p></div>
-  <div class="row">${monthSel('dYm', [...new Set(d.months.concat([d.ym, thisYm()]))].sort(), d.ym)}<button class="btn" id="dSave">حفظ</button></div></div>
+  <div class="row">${monthSel('dYm', [...new Set(d.months.concat([d.ym, thisYm()]))].sort(), d.ym)}<button class="btn ghost" id="dAddT">+ إضافة مدربة</button><button class="btn" id="dSave">حفظ</button></div></div>
+  ${d.added.length ? `<p class="note">مدربات أضفتيهن: ${d.added.map(esc).join('، ')}</p>` : ''}
   ${d.gymTrainers.length ? `<div class="alert a">للمقارنة، العمولة المعلقة في جيماوي: ${d.gymTrainers.map(t => esc(t.name) + ' ' + fmt(t.due, 2)).join(' · ')}</div>` : ''}
-  <datalist id="dlCls">${d.classes.map(c => `<option value="${esc(c.name)}">`).join('')}</datalist><datalist id="dlNames">${d.gymTrainers.map(t => `<option value="${esc(t.name)}">`).join('')}</datalist>
+  <datalist id="dlCls">${d.classes.map(c => `<option value="${esc(c.name)}">`).join('')}</datalist><datalist id="dlNames">${d.gymTrainers.map(t => t.name).concat(d.added).map(n => `<option value="${esc(n)}">`).join('')}</datalist>
   <div id="dBody"></div>`);
   render();
   $('#dYm').addEventListener('change', e => V.dues(e.target.value));
+  $('#dAddT').addEventListener('click', () => modal('<h2 style="margin-top:0">إضافة مدربة</h2><label>اسم المدربة<input id="atN" maxlength="60"></label><p class="note">ينضاف لها سطر في مستحقات هذا الشهر. اكتب الباقة والمبلغ واضغط «حفظ».</p><div class="row" style="margin-top:10px"><button class="btn" id="atGo">إضافة</button><button class="btn ghost" data-x>إلغاء</button></div>', () => {
+    $('#atGo').onclick = () => { const name = $('#atN').value.trim(); call('dues_trainer_add', {name}).then(list => { d.added = list; closeModal(); D.trainers.push({name, type: '', member: '', price: 0, pct: '', amount: 0}); $('#dlNames').insertAdjacentHTML('beforeend', '<option value="' + esc(name) + '">'); render(); toast('انضافت. عبّي سطرها واضغط حفظ'); }).catch(fail); };
+  }));
   $('#dSave').addEventListener('click', () => call('dues_save', {ym: d.ym, dues: D}).then(() => toast('تم حفظ المستحقات')).catch(fail));
 };
 
